@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1: Strait of Hormuz and Fertilizer Markets</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+<style>
+  :root{
+    --blue:#185FA5; --blue-d:#0C447C; --blue-dd:#042C53; --blue-l:#E6F1FB; --blue-ll:#B5D4F4;
+    --teal:#1D9E75; --teal-d:#0F6E56; --teal-l:#E1F5EE;
+    --coral:#D85A30; --coral-d:#993C1D; --coral-l:#FAECE7;
+    --green-l:#EAF3DE; --green-d:#27500A; --green-b:#C0DD97;
+    --amber-l:#FAEEDA; --amber-d:#412402; --amber-b:#FAC775; --amber-t:#633806;
+    --bg:#F2F4F7; --surface:#fff; --surface-2:#F5F7FA;
+    --text:#172033; --text-2:#536070; --text-3:#8993A0; --border:#DDE4EE; --border-2:#B9C4D2;
+    --ink:#101827; --radius:8px; --radius-lg:12px; --shadow:0 16px 40px rgba(16,24,39,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171B22; --surface:#202631; --surface-2:#2A3140;
+      --text:#F0F4FA; --text-2:#B9C3D1; --text-3:#7F8B9B; --border:#384252; --border-2:#566273;
+      --ink:#0F141D; --shadow:0 16px 40px rgba(0,0,0,.35);
+      --blue-l:#0C447C; --blue-d:#85B7EB; --blue-dd:#B5D4F4;
+      --teal-l:#085041; --teal-d:#9FE1CB;
+      --coral-l:#4A1B0C; --coral-d:#F0997B;
+      --green-l:#173404; --green-d:#C0DD97; --green-b:#3B6D11;
+      --amber-l:#412402; --amber-d:#FAC775; --amber-b:#854F0B; --amber-t:#FAC775;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(180deg,#EAF1F9 0,#F2F4F7 260px,var(--bg) 620px);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  @media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#111827 0,#171B22 340px,var(--bg) 720px)}}
+  .app{max-width:900px;margin:0 auto;padding:1rem}
+  .hdr{background:linear-gradient(135deg,var(--ink),#173C68 52%,#0F6E56);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-lg);padding:1.35rem 1.5rem 1.25rem!important;margin-top:.5rem;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hdr:after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--coral))}
+  .hdr-tag{font-size:11px;font-weight:800;color:#BFE7FF;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:4px}
+  .hdr h1{font-size:clamp(30px,4vw,44px);font-weight:850;margin-bottom:8px;line-height:1.05;letter-spacing:0}
+  .hdr p{font-size:16px;color:#DDEAF8;max-width:680px}
+  .meta-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .meta-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.20);border-radius:var(--radius);padding:8px 14px;backdrop-filter:blur(10px)}
+  .meta-chip .a{font-size:12px;font-weight:700;color:#BFE7FF}
+  .meta-chip .b{font-size:13px;color:#fff}
+  .prog-wrap{background:rgba(255,255,255,.88);border:1px solid rgba(185,196,210,.75);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin:1.5rem 0;position:sticky;top:8px;z-index:100;box-shadow:0 10px 28px rgba(16,24,39,.10);backdrop-filter:blur(14px)}
+  @media (prefers-color-scheme: dark){.prog-wrap{background:rgba(32,38,49,.88)}}
+  .prog-label{font-size:13px;color:var(--text-2);margin-bottom:8px;display:flex;justify-content:space-between}
+  .prog-track{height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--coral));border-radius:999px;transition:width 0.4s}
+  .prog-dots{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+  .prog-dot{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--border-2);color:var(--text-2);background:var(--surface);white-space:nowrap;cursor:default}
+  .prog-dot.done{background:linear-gradient(135deg,var(--blue-l),var(--teal-l));border-color:var(--teal);color:var(--teal-d)}
+  .card{--acc:var(--blue);--acc-l:var(--blue-l);--acc-d:var(--blue-d);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 12px 30px rgba(16,24,39,.07);position:relative;overflow:hidden}
+  .card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--acc),var(--acc-d))}
+  .card:after{content:'';position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--acc);opacity:.05;pointer-events:none}
+  .app>.card:nth-child(4){--acc:var(--teal);--acc-l:var(--teal-l);--acc-d:var(--teal-d)}
+  .app>.card:nth-child(5){--acc:var(--coral);--acc-l:var(--coral-l);--acc-d:var(--coral-d)}
+  .app>.card:nth-child(6){--acc:var(--blue);--acc-l:var(--blue-l);--acc-d:var(--blue-d)}
+  .app>.card:nth-child(7){--acc:var(--teal);--acc-l:var(--teal-l);--acc-d:var(--teal-d)}
+  .app>.card:nth-child(8){--acc:var(--coral);--acc-l:var(--coral-l);--acc-d:var(--coral-d)}
+  .app>.card:nth-child(9){--acc:var(--blue);--acc-l:var(--blue-l);--acc-d:var(--blue-d)}
+  .app>.card:nth-child(10){--acc:var(--teal);--acc-l:var(--teal-l);--acc-d:var(--teal-d)}
+  .app>.card:nth-child(11){--acc:var(--coral);--acc-l:var(--coral-l);--acc-d:var(--coral-d)}
+  .stag{font-size:11px;font-weight:800;color:var(--acc-d);background:var(--acc-l);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:10px;padding:4px 11px;border-radius:20px;display:inline-block}
+  .card h2{font-size:22px;font-weight:800;margin-bottom:6px;letter-spacing:0}
+  .card h3{font-size:16px;font-weight:800;margin:1.25rem 0 6px;letter-spacing:0}
+  .concept-box{background:var(--surface-2);border-radius:var(--radius);padding:1rem 1.25rem;margin:1rem 0;font-size:14px;line-height:1.75;border-left:3px solid var(--blue)}
+  .q-text{font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.55}
+  .choices{display:flex;flex-direction:column;gap:7px}
+  .cbtn{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:10px 14px;text-align:left;cursor:pointer;font-size:14px;line-height:1.5;font-family:inherit;color:var(--text);transition:background .12s,transform .12s,box-shadow .12s}
+  .cbtn:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,24,39,.08)}
+  .cbtn:disabled{cursor:default}
+  .cbtn.correct{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d)}
+  .cbtn.wrong{background:var(--coral-l);border-color:var(--coral-d);color:var(--coral-d)}
+  .fb{font-size:13px;margin-top:10px;padding:10px 14px;border-radius:var(--radius);line-height:1.6}
+  .fb.correct{background:var(--blue-l);color:var(--blue-d)}
+  .fb.wrong{background:var(--coral-l);color:var(--coral-d)}
+  .fb.info{background:var(--green-l);color:var(--green-d)}
+  .fb.warn{background:var(--amber-l);color:var(--amber-t)}
+  .score-pips{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap}
+  .pip{width:18px;height:18px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+  .pip.hit{background:var(--blue)}.pip.miss{background:var(--coral)}
+  .btn{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;border-radius:var(--radius);padding:9px 20px;cursor:pointer;font-size:14px;font-weight:800;font-family:inherit;margin-top:1rem;box-shadow:0 10px 20px rgba(24,95,165,.22);transition:transform .12s,box-shadow .12s}
+  .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 24px rgba(24,95,165,.28)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-2{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--text);margin-top:8px;transition:background .12s,transform .12s,box-shadow .12s}
+  .btn-2:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,24,39,.08)}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13.5px}
+  th{text-align:left;padding:7px 10px;border-bottom:2px solid var(--border-2);font-weight:600;font-size:12px;color:var(--text-2)}
+  td{padding:7px 10px;border-bottom:1px solid var(--border)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .chain-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);margin-bottom:6px;font-size:14px}
+  .chain-item.drag{cursor:grab}
+  .chain-item.dragging{opacity:0.45;cursor:grabbing}
+  .chain-item.dragover{border-color:var(--blue);box-shadow:0 -2px 0 var(--blue) inset}
+  .drag-handle{color:var(--text-3);font-size:14px;letter-spacing:-2px;flex-shrink:0;user-select:none;line-height:1}
+  .chain-item.cp{border-color:var(--blue);background:var(--blue-l)}
+  .chain-item.wp{border-color:var(--coral-d);background:var(--coral-l)}
+  .cnum{width:24px;height:24px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+  .cmv{display:flex;flex-direction:column;gap:2px}
+  .cmvb{background:var(--surface);border:1px solid var(--border);border-radius:4px;width:26px;height:20px;cursor:pointer;font-size:11px;color:var(--text)}
+  .cmvb:hover:not(:disabled){background:var(--surface-2)}
+  .cmvb:disabled{opacity:.3;cursor:default}
+  .callout{background:linear-gradient(135deg,var(--blue-l),var(--surface));border:1px solid var(--blue-ll);border-radius:var(--radius);padding:12px 16px;margin:1rem 0;font-size:14px;color:var(--blue-dd);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .callout.warn{background:var(--amber-l);border-color:var(--amber-b);color:var(--amber-t)}
+  .callout.success{background:var(--green-l);border-color:var(--green-b);color:var(--green-d)}
+  .callout.neutral{background:var(--surface-2);border-color:var(--border-2);color:var(--text)}
+  .tarea{width:100%;border:1px solid var(--border-2);border-radius:var(--radius);padding:10px 12px;font-size:14px;min-height:90px;resize:vertical;font-family:inherit;background:var(--surface);color:var(--text)}
+  .tarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+  .pathway-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
+  .pbtn{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:11px;cursor:pointer;font-size:13px;text-align:left;font-family:inherit;color:var(--text)}
+  .pbtn:hover{background:var(--surface-2)}
+  .pbtn.sel{background:var(--blue-l);border-color:var(--blue);color:var(--blue-dd)}
+  .rubric-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .rpts{color:var(--blue);font-weight:600;white-space:nowrap;margin-left:1rem}
+  .check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--border)}
+  .cbox{width:20px;height:20px;border:1px solid var(--border-2);border-radius:4px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;background:var(--surface)}
+  .cbox.chk{background:var(--blue);border-color:var(--blue)}
+  .inst-wrap{margin-top:2rem;border-top:2px solid var(--border-2);padding-top:1rem}
+  .itgl{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:9px 16px;cursor:pointer;font-size:14px;color:var(--text-2);font-family:inherit}
+  .itgl:hover{background:var(--surface-2)}
+  .inst-body{background:var(--amber-l);border:1px solid var(--amber-b);border-radius:var(--radius);padding:1.25rem;margin-top:1rem;font-size:14px;color:var(--amber-d)}
+  .inst-body h4{font-size:14px;font-weight:600;margin:1rem 0 5px}
+  .inst-body ul,.inst-body ol{padding-left:1.25rem}
+  .inst-body li{margin-bottom:4px}
+  .reset-btn{background:var(--surface);border:1px solid var(--coral-d);color:var(--coral-d);border-radius:var(--radius);padding:7px 14px;cursor:pointer;font-size:13px;font-family:inherit;margin-top:1rem}
+  .reset-btn:hover{background:var(--coral-l)}
+  .rlink{display:block;padding:10px 0;border-bottom:1px solid var(--border);color:var(--blue-d);text-decoration:none;font-size:14px;font-weight:600}
+  .rlink:hover{color:var(--blue-dd);text-decoration:underline}
+  .rsrc{font-size:12px;color:var(--text-3);margin-top:2px}
+  .rtitle{display:inline}
+  .rvisited{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:#1d7a4f;background:rgba(29,122,79,0.13);padding:1px 8px;border-radius:10px;vertical-align:middle;letter-spacing:.02em}
+  @media (prefers-color-scheme: dark){.rvisited{color:#7ddca8;background:rgba(125,220,168,.15)}}
+  .optdrop{margin-top:2px}
+  .optdrop>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:800;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 8px;display:flex;align-items:center;gap:8px;user-select:none}
+  .optdrop>summary::-webkit-details-marker{display:none}
+  .optdrop>summary::before{content:'\25B8';font-size:11px;transition:transform .15s ease}
+  .optdrop[open]>summary::before{transform:rotate(90deg)}
+  .optdrop>summary:hover{color:var(--text)}
+  .subbox{background:var(--ink);border:1px solid #314158;border-radius:var(--radius);padding:1rem;margin:1rem 0;font-size:13px;white-space:pre-wrap;line-height:1.7;color:#EAF1F9;font-family:'SF Mono',Menlo,Consolas,monospace;box-shadow:0 12px 24px rgba(16,24,39,.16)}
+  .copybtn{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:7px 14px;cursor:pointer;font-size:13px;font-family:inherit;color:var(--text)}
+  .fert-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .ftab{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:7px 13px;cursor:pointer;font-size:13px;font-family:inherit;color:var(--text)}
+  .ftab.active{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d)}
+  .analytic-q{background:var(--surface-2);border-radius:var(--radius);padding:1rem;margin:10px 0;font-size:14px}
+  .analytic-q p{margin-bottom:8px;font-weight:600;line-height:1.5}
+  .inline-input{border:1px solid var(--border-2);border-radius:var(--radius);padding:6px 10px;font-size:14px;background:var(--surface);color:var(--text);width:90px;font-family:inherit}
+  .row-gap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .target-chart{border:1px solid var(--border-2);border-radius:var(--radius);padding:1rem;margin:1rem 0;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .drag-hint{font-size:12px;color:var(--text-2);margin-bottom:8px;font-style:italic}
+  svg text{font-family:inherit}
+  /* ---- Chokepoint map (orientation) ---- */
+  @media(min-width:1000px){.map-card-wide{width:min(1180px,calc(100vw - 2rem));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+  .map-layout{display:grid;grid-template-columns:1fr;gap:16px;margin:1rem 0;align-items:start}
+  @media(min-width:760px){.map-layout{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
+  .map-stage{align-self:start}
+  .map-stage{position:relative;border:1px solid var(--border-2);border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(180deg,#dcebf8,#cfe3f5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+  @media(prefers-color-scheme:dark){.map-stage{background:linear-gradient(180deg,#16314c,#102538)}}
+  .map-svg{display:block;width:100%;height:auto}
+  .map-pin{cursor:pointer;outline:none}
+  .map-pin .pin-dot{transition:r .12s,fill .12s}
+  .map-pin:hover .pin-dot,.map-pin:focus-visible .pin-dot{fill:var(--coral)}
+  .map-pin.visited .pin-dot{fill:var(--teal)}
+  .map-pin.active .pin-dot{fill:var(--coral-d)}
+  .map-pin .pin-ring{fill:none;stroke:#fff;stroke-width:2;opacity:.9}
+  .map-pin .pin-num{fill:#fff;font-size:11px;font-weight:800;pointer-events:none}
+  .map-pin .pin-label{fill:var(--ink);font-size:11px;font-weight:700;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px}
+  @media(prefers-color-scheme:dark){.map-pin .pin-label{fill:#EAF1F9;stroke:rgba(8,20,32,.85)}}
+  .map-sea-label{fill:#2f6da3;font-size:12.5px;font-weight:800;font-style:italic;letter-spacing:.04em;opacity:.8;pointer-events:none}
+  @media(prefers-color-scheme:dark){.map-sea-label{fill:#9cc6ec}}
+  .map-land-label{fill:#7a5a2a;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.75;pointer-events:none}
+  @media(prefers-color-scheme:dark){.map-land-label{fill:#caa86a}}
+  .map-info{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;min-height:128px;align-self:start}
+  .map-info .mi-job{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--coral-d);background:var(--coral-l);padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:8px}
+  .map-info h4{font-size:16px;font-weight:800;margin-bottom:6px}
+  .map-info p{font-size:13.5px;line-height:1.6;color:var(--text-2)}
+  .map-info .mi-empty{color:var(--text-3);font-size:13.5px;font-style:italic}
+  .map-progress{font-size:12px;font-weight:700;color:var(--text-2);margin:4px 0 0}
+  .map-progress b{color:var(--teal-d)}
+  .nutrient-panel{margin-top:14px}
+  .nutrient-panel h3{font-size:15px;font-weight:800;margin:6px 0 8px}
+  .ncards-grid{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+  @media(min-width:760px){.ncards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .ncard{border:1px solid var(--border);border-left:4px solid var(--acc,var(--blue));border-radius:var(--radius);padding:10px 13px;margin-bottom:8px;background:var(--surface)}
+  .ncard .nc-name{font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ncard .nc-name>span:first-child{flex:0 0 auto}
+  .ncard .nc-exp{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:normal;text-align:right;flex:0 1 auto;min-width:0;line-height:1.3}
+  .ncard .nc-body{font-size:13px;line-height:1.55;color:var(--text-2);margin-top:5px}
+  .exp-high{background:var(--coral-l);color:var(--coral-d)}
+  .exp-mod{background:var(--amber-l);color:var(--amber-t)}
+  .exp-mix{background:var(--blue-l);color:var(--blue-d)}
+  .map-takeaway{background:var(--green-l);border-left:3px solid var(--green-d);border-radius:var(--radius);padding:12px 15px;margin:14px 0;font-size:13.5px;line-height:1.65;color:var(--green-d)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef}=React;
+
+/* ============================================================
+   PERSISTENCE
+   ============================================================ */
+const LS={
+  get:(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch{return d}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+function shortAnswerOk(item,norm){
+  if(!norm)return false;
+  if(item.numericRange){
+    const n=Number(norm.replace(/[^0-9.\-]/g,''));
+    return Number.isFinite(n) && n>=item.numericRange[0] && n<=item.numericRange[1];
+  }
+  return item.accept.some(a=>norm.includes(a.toLowerCase()));
+}
+
+/* ============================================================
+   WEEK 1 CONTENT
+   To build Week 2: copy this file, swap the constants below
+   (SECTIONS labels are fixed; the data, questions, chain,
+   pathways, and rubric are the swap points), and update the
+   header title in <App>.
+   ============================================================ */
+const SECTIONS=['Learn the Tool','Trace the Shock','Work with the Data','Move the Market','Why You Felt This at Home','Explain the Outcome'];
+const PROGRESS_ITEMS=['Reading Check',...SECTIONS];
+
+/* Learn the Tool bank — tagged by level (1–4) and topic.
+   Level 1 Basic mechanism | Level 2 Applied corn/fertilizer reasoning
+   Level 3 Elasticity/incidence/welfare | Level 4 Advanced synthesis
+   tf:true marks true/false; sa:true marks short-answer (accept[] = accepted substrings). */
+const QUESTIONS=[
+  /* ---------- LEVEL 1 — Basic mechanism (10) ---------- */
+  {level:1,topic:'Supply vs demand',q:'A rise in fertilizer prices (say, after a shipping-chokepoint disruption) affects which side of the corn market first?',
+   choices:['Demand — consumers buy less corn','Supply — production costs rise for farmers','Both sides equally and simultaneously','Neither — fertilizer is a separate market'],ans:1,
+   exp:'Fertilizer is an input to corn production. A cost increase raises marginal cost and shifts supply. The demand curve — consumer willingness to pay — is not directly affected.'},
+  {level:1,topic:'Input-cost shock',q:'A fertilizer price increase is best described as what type of shock?',
+   choices:['An aggregate demand shock','A technology shock to total factor productivity','An input-cost (supply-side) shock','A monetary shock through credit markets'],ans:2,
+   exp:'Fertilizer is a variable input. A price increase raises marginal cost and shifts supply left — the textbook definition of a supply-side / input-cost shock.'},
+  {level:1,topic:'Supply shift',q:'If corn production costs rise by 20%, what happens to the corn supply curve?',
+   choices:['It rotates clockwise around the origin','It shifts leftward — less supplied at every price','It shifts rightward as producers chase revenue','It becomes perfectly inelastic'],ans:1,
+   exp:'A cost increase raises the minimum price at which producers will supply any quantity — a leftward shift. At every price, the profit-maximizing quantity falls.'},
+  {level:1,topic:'Equilibrium',q:'When supply shifts left and demand is unchanged, equilibrium price and quantity:',
+   choices:['Price rises, quantity rises','Price falls, quantity falls','Price rises, quantity falls','Price falls, quantity rises'],ans:2,
+   exp:'A leftward supply shift reduces quantity supplied at every price. Price rises until the lower quantity supplied equals quantity demanded at the new higher price.'},
+  {level:1,topic:'Marginal cost',q:'Why does a higher input price shift the supply curve rather than move along it?',
+   choices:['It changes quantity demanded','It raises marginal cost at every output level','It changes consumer tastes','It only matters in the long run'],ans:1,
+   exp:'Supply reflects marginal cost. A higher input price raises MC at every quantity, so the whole curve shifts up/left — not a movement along a fixed curve.'},
+  {level:1,topic:'Supply shift',q:'True or false: a leftward shift of supply means producers are willing to supply less at every price.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. A leftward (upward) supply shift means that at any given price, the quantity producers are willing to supply is lower than before.'},
+  {level:1,topic:'Equilibrium',q:'True or false: if only the supply curve shifts left, the demand curve also moves.',
+   tf:true,choices:['True','False'],ans:1,
+   exp:'False. A supply-side shock moves only the supply curve. The demand curve stays put; the equilibrium slides along the unchanged demand curve.'},
+  {level:1,topic:'Marginal cost',q:'In a competitive market, a firm\u2019s supply curve is essentially its:',
+   choices:['Average fixed cost curve','Marginal cost curve above average variable cost','Demand curve','Total revenue curve'],ans:1,
+   exp:'A competitive firm supplies where price equals marginal cost, so its supply curve is the MC curve above the shutdown point (average variable cost).'},
+  {level:1,topic:'Supply vs demand',q:'Short answer: which curve does an input-cost shock shift? (one word)',
+   sa:true,accept:['supply'],ans:0,
+   exp:'Supply. Input costs are a determinant of supply, so a cost shock shifts the supply curve, not demand.'},
+  {level:1,topic:'Equilibrium',q:'After a leftward supply shift, the new equilibrium is found where:',
+   choices:['The new supply curve crosses the unchanged demand curve','The old supply curve crosses a new demand curve','Price equals zero','Quantity is maximized'],ans:0,
+   exp:'Equilibrium is always the intersection of the operative supply and demand curves — here, the new (shifted) supply with the unchanged demand.'},
+
+  /* ---------- LEVEL 2 — Applied corn/fertilizer reasoning (10) ---------- */
+  {level:2,topic:'Corn vs soybeans',q:'Soybeans fix atmospheric nitrogen and need far less synthetic fertilizer than corn. A urea/ammonia cost shock (such as the current Hormuz disruption) most likely causes:',
+   choices:['Equal leftward shifts in corn and soybean supply','A larger leftward shift in corn supply, encouraging substitution toward soybeans','No substitution, since switching is impossible mid-season','Soybean prices to fall from extra acreage'],ans:1,
+   exp:'The differential cost impact creates planting-time incentives to substitute toward soybeans, because corn is far more nitrogen-intensive and therefore more exposed to a nitrogen-fertilizer cost shock.'},
+  {level:2,topic:'Crop switching',q:'A farmer switches 20% of acres from corn to soybeans after a fertilizer cost shock. This is best described as:',
+   choices:['A change in quantity supplied of corn','A change in corn supply from a change in the price of a related good in production','A demand-side response','An exogenous shock to soybeans'],ans:1,
+   exp:'Soybeans are a substitute in production. When fertilizer raises corn\u2019s relative cost, acreage shifts — a supply-side change driven by relative profitability.'},
+  {level:2,topic:'Nitrogen dependence',q:'Which farm type is least directly exposed to a nitrogen fertilizer price shock?',
+   choices:['Large conventional corn operations with high nitrogen rates','Certified organic farms not using synthetic nitrogen','Farms with on-site ammonia storage','Highly leveraged farms with thin margins'],ans:1,
+   exp:'Certified organic farms avoid synthetic nitrogen, so they are least directly exposed — though they may face indirect cost increases via compost, manure, labor, or fuel.'},
+  {level:2,topic:'Variable input',q:'Fertilizer is best classified as which kind of input for corn production?',
+   choices:['A fixed cost like land rent','A variable input that scales with production','A sunk cost','A complementary output'],ans:1,
+   exp:'Fertilizer use scales with planted acreage and yield goals, making it a variable input — so its price feeds directly into marginal cost.'},
+  {level:2,topic:'Short vs long run',q:'Why might the supply response to high fertilizer prices be larger in the long run than the short run?',
+   choices:['Farmers cannot change anything in the long run','In the long run farmers can switch crops, adopt efficient practices, and adjust acreage','Prices are fixed in the long run','The long run has no fertilizer'],ans:1,
+   exp:'Short-run choices are constrained by the current planting cycle. Over the long run, farmers can switch crops, adopt variable-rate application, and reallocate acreage.'},
+  {level:2,topic:'Planting decisions',q:'High and uncertain urea/ammonia prices just before planting most directly affect a farmer\u2019s decision about:',
+   choices:['Which streaming service to use','How many acres to plant in corn vs soybeans, how much N to apply, and when to commit to fertilizer purchases','The color of the tractor','Off-farm tax policy'],ans:1,
+   exp:'Pre-planting input-price risk drives the corn/soybean acreage mix, per-acre nitrogen application rates, and the timing of fertilizer purchases \u2014 the key purchasing-risk margins.'},
+  {level:2,topic:'Nitrogen dependence',q:'True or false: corn is generally more nitrogen-intensive than soybeans.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. Corn requires substantial applied nitrogen, while soybeans fix much of their own nitrogen biologically — a key reason corn is more exposed to N price shocks.'},
+  {level:2,topic:'Crop switching',q:'True or false: switching acreage from corn to soybeans in response to fertilizer prices is a movement along the corn supply curve, not a shift.',
+   tf:true,choices:['True','False'],ans:1,
+   exp:'False. Reallocating acreage because a related good\u2019s relative profitability changed shifts the corn supply curve; it is not a movement along it.'},
+  {level:2,topic:'Variable input',q:'Short answer: corn requires roughly how much nitrogen per bushel, in pounds? (enter a number near 0.85)',
+   sa:true,accept:['0.8','0.85','0.9','.85','.8','.9'],numericRange:[0.75,0.95],ans:0,
+   exp:'Roughly 0.85 lbs of nitrogen per bushel is a common rule of thumb, though it varies with yield goals and management.'},
+  {level:2,topic:'Short vs long run',q:'Which is a SHORT-run rather than long-run adaptation to high fertilizer prices?',
+   choices:['Building new fertilizer plants','Reducing application rates this season using soil tests','Permanently switching the farm to organic','Breeding new low-nitrogen corn varieties'],ans:1,
+   exp:'Trimming application rates with soil testing can happen within a season. New plants, organic conversion, and breeding programs are long-run responses.'},
+
+  /* ---------- LEVEL 3 — Elasticity, incidence, welfare (10) ---------- */
+  {level:3,topic:'Elasticity',q:'With a price elasticity of demand for corn of −0.3, a 10% reduction in quantity supplied raises equilibrium price by about:',
+   choices:['3%','10%','33%','0.3%'],ans:2,
+   exp:'|%ΔP| ≈ |%ΔQ| / |ε| = 10% / 0.3 ≈ 33%. Inelastic demand forces a large price move to clear the market.'},
+  {level:3,topic:'Pass-through',q:'Pass-through to consumers tends to be higher when:',
+   choices:['Demand is elastic and supply inelastic','Demand is inelastic and supply relatively elastic','Both are perfectly inelastic','The market is monopolistic'],ans:1,
+   exp:'When demand is inelastic (buyers can\u2019t cut back) and supply is elastic (producers adjust quantity), more of a cost increase is passed forward as higher prices.'},
+  {level:3,topic:'Consumer surplus',q:'After a leftward supply shift with downward-sloping demand, consumer surplus:',
+   choices:['Rises','Falls','Is unchanged','Becomes negative'],ans:1,
+   exp:'A higher equilibrium price and lower quantity shrink the area between the demand curve and price — consumer surplus falls.'},
+  {level:3,topic:'Producer surplus',q:'Why is the effect of an input-cost shock on producer surplus ambiguous?',
+   choices:['Producers always gain','Higher output price raises revenue on inframarginal units, but higher costs and lower volume cut into it','Producer surplus cannot be measured','Demand determines producer surplus'],ans:1,
+   exp:'A higher price helps on units still sold, but higher marginal cost and reduced quantity work against producers. The net effect depends on magnitudes and elasticities.'},
+  {level:3,topic:'Incidence',q:'The statutory vs economic incidence of a cost shock differ because:',
+   choices:['Whoever first pays always bears the full burden','The burden is split by relative elasticities regardless of who writes the check','Incidence is set by law','Only producers ever bear costs'],ans:1,
+   exp:'Economic incidence is governed by relative elasticities of supply and demand, not by who nominally pays first.'},
+  {level:3,topic:'Elasticity',q:'Along a linear demand curve, demand is more inelastic:',
+   choices:['At low prices / high quantities','At high prices / low quantities','It is constant everywhere','Only if income rises'],ans:0,
+   exp:'On a straight-line demand curve, elasticity falls as you move down-right toward low prices and high quantities. The lower-right region is more inelastic; the upper-left (high price, low quantity) region is more elastic.'},
+  {level:3,topic:'Burden',q:'If demand is perfectly inelastic, a supply-side cost increase is borne:',
+   choices:['Entirely by producers','Entirely by consumers through higher price','Equally by both','By neither'],ans:1,
+   exp:'With perfectly inelastic demand, quantity does not fall; price rises by the full cost increase, so consumers bear essentially all of it.'},
+  {level:3,topic:'Consumer surplus',q:'True or false: the deadweight loss from a supply contraction reflects mutually beneficial trades that no longer occur.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. Units that would have been produced and sold above cost but below willingness-to-pay are lost — that forgone surplus is the deadweight loss.'},
+  {level:3,topic:'Pass-through',q:'Short answer: the fraction of a cost increase passed to consumers as higher prices is called the ____ rate.',
+   sa:true,accept:['pass-through','passthrough','pass through'],ans:0,
+   exp:'Pass-through rate. It depends jointly on supply and demand elasticities and on market structure.'},
+  {level:3,topic:'Supply elasticity',q:'Holding demand fixed, a more elastic supply curve means a given leftward supply shift produces:',
+   choices:['A larger price increase','A smaller price increase and larger quantity change','No change in price','A demand shift'],ans:1,
+   exp:'More elastic (flatter) supply spreads the adjustment toward quantity, so price rises less and quantity falls more for the same shift.'},
+
+  /* ---------- LEVEL 4 — Advanced synthesis (10) ---------- */
+  {level:4,topic:'Double shift',q:'Fertilizer costs rise while ethanol demand for corn also rises. Equilibrium price:',
+   choices:['Falls unambiguously','Rises unambiguously','Is ambiguous','Stays fixed'],ans:1,
+   exp:'Supply left and demand right both push price up, so price rises unambiguously. It is quantity that becomes ambiguous.'},
+  {level:4,topic:'Relative shift size',q:'In that double shift, you observe quantity ROSE. This implies:',
+   choices:['The supply shift dominated','The demand (rightward) shift dominated','Neither curve moved','Demand shifted left'],ans:1,
+   exp:'When the demand increase outweighs the supply contraction, quantity rises even though both forces lift price.'},
+  {level:4,topic:'Relative shift size',q:'In a simultaneous supply-left, demand-right shock, you observe quantity FELL. This implies:',
+   choices:['The supply (leftward) shift dominated','The demand shift dominated','Price must have fallen','Supply shifted right'],ans:0,
+   exp:'A falling quantity with rising price means the supply contraction outweighed the demand expansion.'},
+  {level:4,topic:'Policy',q:'A per-unit input subsidy exactly equal to the fertilizer price increase would:',
+   choices:['Shift supply further left','Restore supply to its pre-shock position, restoring price and quantity','Shift demand right','Have no effect because fertilizer is global'],ans:1,
+   exp:'Offsetting the cost increase one-for-one restores the original cost structure and the pre-shock equilibrium — the standard incidence result.'},
+  {level:4,topic:'Multiple shocks',q:'A Strait of Hormuz disruption raises energy costs and the prices of urea and ammonia at the same time. This is best modeled as:',
+   choices:['A single demand shock','Multiple simultaneous supply shocks across input markets','A monetary shock','An output quota'],ans:1,
+   exp:'Several input markets are hit together, compounding the cost shock and making it more severe than any single-market disruption.'},
+  {level:4,topic:'Contracts/hedging',q:'A grain buyer locked into a fixed output price who must purchase corn on the spot market after a price spike faces:',
+   choices:['No risk','Price (basis) risk from the gap between contract and spot prices','A demand shock','A subsidy'],ans:1,
+   exp:'Fixed-price commitments against volatile spot purchases create price/basis risk — a core motivation for hedging in commodity markets.'},
+  {level:4,topic:'Long-run adaptation',q:'Which is the clearest LONG-run market adaptation to sustained high nitrogen prices?',
+   choices:['Panic-buying fertilizer this week','Investment in precision agriculture and new fertilizer capacity entry','Ignoring the price change','A one-day futures trade'],ans:1,
+   exp:'Over the long run, high prices induce efficiency-enhancing technology adoption and eventually new production capacity — genuine supply-side adjustment.'},
+  {level:4,topic:'Supply-chain pass-through',q:'Why might retail food prices rise only modestly and with a lag after a corn price spike?',
+   choices:['Corn is a large share of retail food cost','The farm value is a small share of retail price, and contracts/inventories create lags','Retailers never change prices','Demand fell'],ans:1,
+   exp:'The farm commodity is a small slice of retail food cost; processing, packaging, labor, and contracts buffer and delay pass-through to the shelf.'},
+  {level:4,topic:'Market structure',q:'True or false: with imperfectly competitive processors, pass-through of an input shock can exceed or fall short of the competitive benchmark.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. Market power changes pass-through; depending on demand curvature, it can be more or less than 100% relative to the competitive case.'},
+  {level:4,topic:'Double shift',q:'Short answer: when supply shifts left and demand shifts right by equal force, which variable is ambiguous — price or quantity?',
+   sa:true,accept:['quantity','q'],ans:0,
+   exp:'Quantity. Both shifts raise price (unambiguous), but they push quantity in opposite directions, so the quantity outcome depends on relative shift sizes.'},
+];
+
+const CORRECT_CHAIN=[
+  {text:'Conflict and shipping risk disrupt transit through the Strait of Hormuz.',orig:0},
+  {text:'Energy and fertilizer shipments become riskier, slower, and costlier to move.',orig:1},
+  {text:'Global urea and ammonia markets respond as supply tightens and uncertainty rises.',orig:2},
+  {text:'Fertilizer prices and purchasing risk rise for buyers.',orig:3},
+  {text:'Farmers face higher and more uncertain fertilizer costs before planting.',orig:4},
+  {text:'Crop production costs and marginal costs increase.',orig:5},
+  {text:'Crop supply shifts left, or producer margins compress.',orig:6},
+  {text:'Effects move through feed, food, fuel, and dining costs — often with delays.',orig:7},
+];
+const DISTRACTORS=[
+  {text:'Consumers buy less food because grocery prices are higher, shifting crop demand left.',orig:99},
+  {text:'Crop yields rise immediately because fertilizer prices increased.',orig:99},
+];
+
+/* Scenario-based dataset. Indexed to the February 2026 pre-crisis benchmark = 100.
+   Urea is derived from sourced NOLA $/st figures (see UREA_NOLA); the other three
+   series are ILLUSTRATIVE, scaled to reflect reported relative exposure
+   (nitrogen most exposed, phosphate intermediate, potash least). Do not treat the
+   illustrative series as exact reported data. */
+const FERT_PERIODS=['Pre-crisis benchmark','Three weeks after','Quick reopening','Contested transit','Extended conflict'];
+const FERT_PERIODS_SHORT=['Pre-crisis','+3 weeks','Quick reopen','Contested','Extended'];
+const FERT_DATASET=[
+  {name:'Urea',vals:[100,138,166,167,212]},
+  {name:'Ammonia',vals:[100,134,150,158,196]},
+  {name:'DAP/MAP',vals:[100,118,128,132,152]},
+  {name:'Potash',vals:[100,106,110,112,122]},
+];
+/* Sourced urea NOLA prices ($/short ton). The "+3 weeks" value is illustrative;
+   the benchmark and the three scenario peaks are reported figures. */
+const UREA_NOLA=[470,650,782,784,996];
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+/* ============================================================
+   SMARTSCORE (IXL-style 0–100 mastery scoring)
+   - Correct gains more when the score is low, less near the top.
+   - Wrong loses proportionally to the current score, so guessing
+     near the top is costly.
+   - Section completes only when BOTH the target score AND a
+     minimum number of answered questions are reached.
+   To tune difficulty, edit the constants below.
+   ============================================================ */
+const SMARTSCORE={
+  drill:{target:85, minQuestions:12},
+  reading:{target:80, minQuestions:8},
+};
+function ssGain(score){return Math.round(4 + (100-score)*0.18);}     // +~22 at 0, +~5 at 95
+function ssLoss(score){return Math.round(8 + score*0.12);}            // -8 at 0, -20 at 100
+function applySmartScore(score, correct){
+  if(correct) return Math.min(100, score + ssGain(score));
+  return Math.max(0, score - ssLoss(score));
+}
+function ssBand(score){
+  if(score>=90) return {label:'Excellent', color:'var(--teal-d)'};
+  if(score>=70) return {label:'Proficient', color:'var(--blue)'};
+  if(score>=40) return {label:'Developing', color:'var(--amber-t)'};
+  return {label:'Getting started', color:'var(--text-2)'};
+}
+
+/* ---- Difficulty band from current score (for the Learn the Tool drill) ----
+   0–39 mostly L1 | 40–64 mostly L2 | 65–79 L2–L3 | 80–100 L3–L4 */
+function targetLevels(score){
+  if(score<40) return [1,1,1,2];
+  if(score<65) return [2,2,1,3];
+  if(score<80) return [2,3,3,2];
+  return [3,4,4,3];
+}
+function levelName(l){return ['','Basic mechanism','Applied reasoning','Elasticity & welfare','Advanced synthesis'][l]||'';}
+
+/* ----------------------------------------------------------------
+   useAdaptiveBank — shared adaptive selection engine.
+   opts: { bank, mode:'level'|'source', getTarget(score), demote(item),
+           coverageKey(item), persistPrefix }
+   Returns current item, answer handler, and rich status for the UI.
+   Rules implemented:
+   - pick from the target band/pool by current score
+   - never repeat an item until most of its band/pool has been seen
+   - on a miss, queue an easier (or same-source) follow-up next
+   - track coverage (levels seen / sources seen, correct-by-level)
+   ---------------------------------------------------------------- */
+function useAdaptiveBank(opts){
+  const {bank, persistPrefix}=opts;
+  const [score,setScore]=useState(()=>LS.get(persistPrefix+'Score',0));
+  const [answered,setAnswered]=useState(()=>LS.get(persistPrefix+'Answered',0));
+  const [streak,setStreak]=useState(()=>LS.get(persistPrefix+'Streak',0));
+  const [seen,setSeen]=useState(()=>LS.get(persistPrefix+'Seen',[]));          // indices seen
+  const [coverage,setCoverage]=useState(()=>LS.get(persistPrefix+'Cov',{}));   // tallies
+  const [cur,setCur]=useState(null);     // current item index
+  const [forced,setForced]=useState(null); // forced next-pick constraint after a miss
+
+  useEffect(()=>{LS.set(persistPrefix+'Score',score)},[score]);
+  useEffect(()=>{LS.set(persistPrefix+'Answered',answered)},[answered]);
+  useEffect(()=>{LS.set(persistPrefix+'Streak',streak)},[streak]);
+  useEffect(()=>{LS.set(persistPrefix+'Seen',seen)},[seen]);
+  useEffect(()=>{LS.set(persistPrefix+'Cov',coverage)},[coverage]);
+
+  function poolFor(constraint, curSeen){
+    // constraint: {levels:[...]} or {sources:[...]} or null
+    let pool=bank.map((q,i)=>({q,i}));
+    if(constraint&&constraint.levels) pool=pool.filter(x=>constraint.levels.includes(x.q.level));
+    if(constraint&&constraint.sources) pool=pool.filter(x=>constraint.sources.includes(x.q.src));
+    // prefer unseen within the constrained pool
+    const unseen=pool.filter(x=>!curSeen.includes(x.i));
+    return {pool, unseen};
+  }
+
+  function choose(scoreNow, curSeen, forceConstraint){
+    let constraint=forceConstraint;
+    if(!constraint){
+      if(opts.mode==='level') constraint={levels:targetLevels(scoreNow)};
+      else constraint=null; // reading: draw across all sources, coverage handled separately
+    }
+    let {pool,unseen}=poolFor(constraint, curSeen);
+    // if the constrained pool is exhausted of unseen, relax to whole bank unseen
+    if(unseen.length===0){
+      const all=poolFor(null,curSeen);
+      unseen=all.unseen; pool=all.pool;
+      // if literally everything seen, reset seen memory (keep current out)
+      if(unseen.length===0){ unseen=pool.filter(x=>x.i!==cur); if(unseen.length===0)unseen=pool; }
+    }
+    const pickArr=unseen.length?unseen:pool;
+    return pickArr[Math.floor(Math.random()*pickArr.length)].i;
+  }
+
+  // initialise first question
+  useEffect(()=>{
+    if(cur===null) setCur(choose(score, seen, null));
+  },[]); // eslint-disable-line
+
+  function answer(correct, item){
+    const newScore=applySmartScore(score, correct);
+    const newStreak=correct?streak+1:0;
+    const newSeen=seen.includes(cur)?seen:[...seen,cur];
+    // coverage tallies
+    const cov={...coverage};
+    if(opts.mode==='level'){
+      cov['lvlSeen_'+item.level]=(cov['lvlSeen_'+item.level]||0)+1;
+      if(correct) cov['lvlCorrect_'+item.level]=(cov['lvlCorrect_'+item.level]||0)+1;
+    }else{
+      cov['srcSeen_'+item.src]=(cov['srcSeen_'+item.src]||0)+1;
+      if(correct) cov['srcCorrect_'+item.src]=(cov['srcCorrect_'+item.src]||0)+1;
+    }
+    setScore(newScore); setStreak(newStreak); setAnswered(a=>a+1);
+    setSeen(newSeen); setCoverage(cov);
+
+    // decide next constraint
+    let nextConstraint=null, reason='';
+    if(opts.mode==='level'){
+      if(!correct && item.level>=3){
+        const easier=Math.max(1,item.level-1);
+        nextConstraint={levels:[easier]};
+        reason='You missed a '+levelName(item.level).toLowerCase()+' question, so the next one steps down to '+levelName(easier).toLowerCase()+' to rebuild.';
+      }else{
+        const lv=targetLevels(newScore);
+        const span=[...new Set(lv)].sort();
+        reason=correct
+          ? 'Correct — your score rose, so the next question targets '+span.map(levelName).join('/').toLowerCase()+'.'
+          : 'Your score dipped, so the next question targets '+span.map(levelName).join('/').toLowerCase()+'.';
+      }
+    }else{
+      if(!correct){
+        nextConstraint={sources:[item.src]};
+        reason='You missed a '+item.src.toUpperCase()+' question, so the next one comes from the same source to reinforce it.';
+      }else{
+        reason='Correct — drawing the next question from across the readings.';
+      }
+    }
+    setForced(nextConstraint);
+    // schedule next pick
+    return {newScore, newStreak, reason, nextPick:()=>setCur(choose(newScore, newSeen, nextConstraint))};
+  }
+
+  const item = cur===null?null:bank[cur];
+  return {score,answered,streak,seen,coverage,item,answer,setCur};
+}
+
+/* Enhanced SmartScore meter — score, target, attempted, streak,
+   current level/topic. Used by both adaptive sections. */
+function SmartScoreMeter({score, target, answered, minQ, streak, levelLabel, topic}){
+  const band=ssBand(score);
+  const reached=score>=target && answered>=minQ;
+  const chip=(label,val)=>(
+    <div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'6px 10px',minWidth:0}}>
+      <div style={{fontSize:10,color:'var(--text-2)',textTransform:'uppercase',letterSpacing:'0.04em'}}>{label}</div>
+      <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{val}</div>
+    </div>
+  );
+  return (
+    <div style={{background:'var(--surface-2)',borderRadius:'var(--radius)',padding:'12px 14px',margin:'0 0 1rem'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:6}}>
+        <span style={{fontSize:12,fontWeight:600,color:'var(--text-2)',textTransform:'uppercase',letterSpacing:'0.05em'}}>SmartScore</span>
+        <span style={{fontSize:24,fontWeight:700,color:band.color,fontVariantNumeric:'tabular-nums'}}>{score}</span>
+      </div>
+      <div style={{position:'relative',height:10,background:'var(--surface)',borderRadius:6,overflow:'hidden',border:'1px solid var(--border)'}}>
+        <div style={{width:score+'%',height:'100%',background:band.color,borderRadius:6,transition:'width 0.45s cubic-bezier(.4,0,.2,1)'}}/>
+        <div style={{position:'absolute',top:-3,bottom:-3,left:`calc(${target}% - 1px)`,width:2,background:'var(--coral)',opacity:0.8}} title={'Target: '+target}/>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(86px,1fr))',gap:6,marginTop:10}}>
+        {chip('Target', target)}
+        {chip('Attempted', answered+'/'+minQ)}
+        {chip('Streak', streak+(streak>=3?' \u2605':''))}
+        {levelLabel && chip('Level', levelLabel)}
+        {topic && chip('Topic', topic)}
+      </div>
+      <div style={{marginTop:8,fontSize:12,color:'var(--text-2)'}}>{reached?'Mastery reached \u2713':band.label}</div>
+    </div>
+  );
+}
+
+/* ============================================================
+   READING CHECK — targeted questions drawn from the three
+   assigned readings + the dataset. Low-stakes but required.
+   ============================================================ */
+/* Reading Check bank — tagged by src (ers | farmdoc | choices) and topic.
+   tf:true = true/false; sa:true = short answer (accept[] substrings).
+   "which article said this?" items are tagged to their source. */
+const READING_QS=[
+  /* ---------- Hormuz / fertilizer supply risk (8) ---------- */
+  {src:'supply',topic:'Reading: Supply Risk',q:'Why does the Strait of Hormuz matter for global fertilizer trade?',
+   choices:['It is the only place fertilizer is manufactured','It is a narrow shipping chokepoint that large volumes of energy and fertilizer-related cargo pass through','It sets U.S. corn prices directly','It is irrelevant to fertilizer'],ans:1,
+   exp:'The Strait of Hormuz is a narrow maritime chokepoint. A large share of energy and fertilizer-related shipments transits it, so disruption there raises supply risk far downstream.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'A "chokepoint" in a supply chain is best described as:',
+   choices:['A point where demand collapses','A narrow passage that many shipments must use, so blocking it disrupts large flows','A government tax on imports','A place where prices are set by farmers'],ans:1,
+   exp:'A chokepoint is a narrow passage that concentrates flows. Because so much cargo depends on it, a disruption there propagates widely through the supply chain.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'Which fertilizers does the reading flag as MOST exposed to a Hormuz disruption?',
+   choices:['Potash and lime','Urea and ammonia (nitrogen products tied to regional energy and trade)','Only phosphate','None are exposed'],ans:1,
+   exp:'Nitrogen products such as urea and ammonia are most exposed, because their production and trade are tied to the energy supplies and shipping routes affected by the strait.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'Why are nitrogen fertilizers more sensitive to an energy-and-shipping shock than potash?',
+   choices:['Nitrogen is mined like potash','Nitrogen synthesis is energy-intensive and tied to natural gas, so energy disruptions hit it hardest','Potash needs more natural gas','They are equally sensitive'],ans:1,
+   exp:'Nitrogen fertilizer is made from ammonia using natural gas as feedstock and energy. Potash is mined, so it is less directly exposed to an energy-price-and-shipping shock.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'Natural gas matters to this shock because it is:',
+   choices:['A substitute farmers buy instead of fertilizer','The primary feedstock and energy source for synthesizing ammonia','Only used to ship fertilizer','Unrelated to fertilizer'],ans:1,
+   exp:'Natural gas is the feedstock and energy source for ammonia (Haber-Bosch). A geopolitical shock that raises energy costs or shipping risk feeds straight into nitrogen fertilizer costs.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'Ranking by direct exposure to the Hormuz energy-and-shipping shock, the order is roughly:',
+   choices:['Potash > phosphate > nitrogen','Nitrogen (urea/ammonia) most exposed, phosphate intermediate, potash least','All identical','Phosphate most, nitrogen least'],ans:1,
+   exp:'Nitrogen products are most exposed through the energy and shipping channels; phosphate (DAP/MAP) is intermediate; potash, which is mined, is least directly exposed.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'True or false: a shipping-chokepoint disruption can raise fertilizer supply risk even if no physical shortage has occurred yet.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. The risk and uncertainty of disrupted transit raises prices and precaution before any actual shortage materializes — expectations move markets.'},
+  {src:'supply',topic:'Reading: Supply Risk',q:'Short answer: the narrow shipping passage at the center of this week’s case is the Strait of ______. (one word)',
+   sa:true,accept:['hormuz'],ans:0,
+   exp:'Hormuz. The Strait of Hormuz is the chokepoint whose disruption drives the current fertilizer supply-risk case.'},
+
+  /* ---------- Hormuz scenarios / purchasing risk (7) ---------- */
+  {src:'scenario',topic:'Reading: Scenarios',q:'The scenario reading frames the disruption around which set of outcomes?',
+   choices:['One single certain outcome','A range: quick reopening, contested transit, and extended conflict','Only an extended conflict','Only a quick reopening'],ans:1,
+   exp:'The reading lays out a range of scenarios — quick reopening, contested transit, and extended conflict — so producers can reason about a distribution of outcomes, not one forecast.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'Why does the reading present scenarios instead of a single price forecast?',
+   choices:['Forecasting is illegal','Because the outcome is genuinely uncertain, and purchasing decisions must weigh a range of possibilities','To confuse farmers','Because prices never change'],ans:1,
+   exp:'The outcome is uncertain. Scenarios let producers weigh purchasing decisions against a range of possible price paths rather than betting on one number.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'Across the scenarios, the most severe fertilizer price outcome is associated with:',
+   choices:['A quick reopening','An extended conflict that keeps transit disrupted','No disruption at all','A contested transit that resolves fast'],ans:1,
+   exp:'An extended conflict keeps the chokepoint disrupted longest, producing the largest and most persistent fertilizer price increases of the scenarios.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'"Purchasing risk" for a crop producer in this context means:',
+   choices:['The risk that crops will not grow','The risk of committing to fertilizer purchases under uncertain, possibly rising prices before planting','The risk of selling crops','A tax on purchases'],ans:1,
+   exp:'Purchasing risk is the danger of locking in (or delaying) fertilizer buys when future prices are uncertain — buying early may overpay, waiting may face a spike.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'Why is the TIMING of the shock relative to planting central to purchasing risk?',
+   choices:['Planting timing is irrelevant to fertilizer','Producers must commit to fertilizer before planting, so a pre-planting shock forces decisions under maximum uncertainty','Fertilizer is bought only after harvest','Timing affects only consumers'],ans:1,
+   exp:'Fertilizer is purchased ahead of planting. A shock that lands before planting forces costly commitments exactly when price uncertainty is highest.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'True or false: under the scenarios, even a quick reopening can leave fertilizer prices elevated above the pre-crisis benchmark.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. A quick reopening still produces a price spike relative to the pre-crisis benchmark, because the disruption and risk premium do not vanish instantly.'},
+  {src:'scenario',topic:'Reading: Scenarios',q:'Comparing scenarios, the spread between a quick reopening and an extended conflict mainly reflects:',
+   choices:['Measurement error','How long and how severely transit and supply stay disrupted','Changes in consumer taste','The size of the U.S. corn crop'],ans:1,
+   exp:'The scenario spread reflects the duration and severity of the disruption: longer, more contested transit means higher and more persistent prices.'},
+
+  /* ---------- Reuters / policy response (5) ---------- */
+  {src:'policy',topic:'Reading: Policy Response',q:'According to the Reuters reporting, how did China respond to the fertiliser crisis?',
+   choices:['It banned all fertilizer use','It allowed fresh urea exports','It seized the Strait of Hormuz','It raised tariffs on corn'],ans:1,
+   exp:'Reuters reports China allowed fresh urea exports amid the crisis — a policy lever that adds to global urea supply.'},
+  {src:'policy',topic:'Reading: Policy Response',q:'Allowing more urea exports from a major producer tends to:',
+   choices:['Reduce global urea supply','Increase global urea supply and ease upward price pressure','Have no effect on price','Raise urea prices everywhere'],ans:1,
+   exp:'Releasing export quotas adds supply to the world market, which works against the price spike — a partial offset to the disruption.'},
+  {src:'policy',topic:'Reading: Policy Response',q:'What policy did the EU adopt in response, per Reuters?',
+   choices:['A ban on farming','Suspending duties on fertilizers to ease the impact on farmers','A new fertilizer tax','Closing its ports'],ans:1,
+   exp:'The EU suspended import duties on fertilizers, lowering the landed cost to farmers to cushion the crisis.'},
+  {src:'policy',topic:'Reading: Policy Response',q:'Suspending an import duty on fertilizer is intended to:',
+   choices:['Raise the price farmers pay','Lower the effective price of imported fertilizer for farmers','Reduce fertilizer imports','Help fertilizer producers, not farmers'],ans:1,
+   exp:'Removing the duty lowers the price farmers pay for imported fertilizer, directly targeting relief at producers facing higher input costs.'},
+  {src:'policy',topic:'Reading: Policy Response',q:'True or false: the China export move and the EU duty suspension both work to offset, not amplify, the fertilizer price spike.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. Both are supply-easing or cost-lowering responses — they push against the disruption-driven price increase rather than adding to it.'},
+
+  /* ---------- Historical comparison: 2021–22 (5) ---------- */
+  {src:'history',topic:'Reading: 2021–22 Comparison',q:'In the 2021–22 historical case, which fertilizer showed the largest reported price increase?',
+   choices:['Potash','Anhydrous ammonia','DAP','Lime'],ans:1,
+   exp:'Anhydrous ammonia rose the most in 2021–22 (an index near 335 by Dec 2021, later approaching 480), reflecting its tight link to natural gas.'},
+  {src:'history',topic:'Reading: 2021–22 Comparison',q:'What did the 2021–22 spike and the current Hormuz case have in common?',
+   choices:['Both were caused by a corn surplus','Both were energy-and-conflict-driven supply shocks that hit nitrogen fertilizers hardest','Both were demand-driven','Neither involved natural gas'],ans:1,
+   exp:'Both are supply-side shocks tied to energy prices and geopolitical conflict, and in both, energy-intensive nitrogen fertilizers were the most affected.'},
+  {src:'history',topic:'Reading: 2021–22 Comparison',q:'A key DIFFERENCE between the 2021–22 spike and the current case is:',
+   choices:['The current case is driven by a specific shipping chokepoint (Hormuz) rather than primarily a producer-country conflict','There is no difference','2021–22 involved no energy prices','The current case has no fertilizer effect'],ans:0,
+   exp:'The 2021–22 spike centered on the Russia-Ukraine conflict and gas prices; the current case centers on a maritime chokepoint disruption, though both raise nitrogen costs.'},
+  {src:'history',topic:'Reading: 2021–22 Comparison',q:'Why is the 2021–22 episode useful as a BENCHMARK for the current case?',
+   choices:['It tells us the exact future price','It shows how a comparable supply shock moved through fertilizer and crop costs, setting expectations for magnitude and timing','It proves prices never recover','It is unrelated'],ans:1,
+   exp:'The historical episode is a reference point: it shows the rough magnitude, timing, and propagation of a similar shock, helping us reason about the current one.'},
+  {src:'history',topic:'Reading: 2021–22 Comparison',q:'True or false: in 2021–22, fertilizer prices eventually came down from their peak, showing such spikes can be partly transitory.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. After peaking in 2022, fertilizer indexes fell back substantially by 2023 — a reminder that supply-shock spikes can partly reverse as conditions ease.'},
+
+  /* ---------- Cross-source synthesis (5) ---------- */
+  {src:'synth',topic:'Reading: Synthesis',q:'Putting the readings together, the transmission runs roughly:',
+   choices:['Consumers \u2192 grocery prices \u2192 fertilizer','Hormuz/shipping disruption \u2192 energy & fertilizer supply risk \u2192 urea/ammonia prices \u2192 crop costs \u2192 food prices','Corn yields \u2192 fertilizer \u2192 Hormuz','Fertilizer demand \u2192 conflict'],ans:1,
+   exp:'The synthesis is a supply-side chain: the chokepoint disruption raises energy and fertilizer supply risk, lifting urea/ammonia prices, raising crop production costs, and eventually food prices.'},
+  {src:'synth',topic:'Reading: Synthesis',q:'Which channel is a SUPPLY-side effect rather than a demand-side effect?',
+   choices:['Consumers buy less food because grocery prices rose','Higher fertilizer costs raise farmers\u2019 production costs','Households shift spending to cheaper goods','Restaurants face fewer diners'],ans:1,
+   exp:'Higher input (fertilizer) costs shift the supply side of the crop market. The other options describe demand-side responses by consumers.'},
+  {src:'synth',topic:'Reading: Synthesis',q:'The policy responses (China exports, EU duty cut) and the disruption itself pull crop costs in:',
+   choices:['The same direction','Opposite directions — the disruption pushes costs up, the policies push back down','No direction','Only up, always'],ans:1,
+   exp:'The disruption raises fertilizer costs while the policy responses ease them. The net effect depends on which force dominates — a key synthesis point.'},
+  {src:'synth',topic:'Reading: Synthesis',q:'Why might the effect on everyday food prices be partial, delayed, or muted?',
+   choices:['Fertilizer is a small share of some food prices, and supply chains and contracts add lags','Food prices are fixed by law','Fertilizer has no effect on food','Consumers set crop prices'],ans:0,
+   exp:'Fertilizer is only one cost among many in food, and processing, retail margins, contracts, and inventories add lags — so pass-through to groceries is partial and delayed.'},
+  {src:'synth',topic:'Reading: Synthesis',q:'True or false: comparing the current case to 2021–22 strengthens analysis by giving a benchmark for plausible magnitude and persistence.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. The historical benchmark disciplines expectations about how large and how lasting the current shock is likely to be.'},
+];
+
+/* ============================================================
+   PROGRESS TRACKER
+   ============================================================ */
+function ProgressTracker({completed,readDone,mapDone,onReset}){
+  const items=['Map the Chokepoint','Reading Check',...SECTIONS];
+  const progressDone=[mapDone,readDone,...completed];
+  const pct=Math.round(progressDone.filter(Boolean).length/items.length*100);
+  return (
+    <div className="prog-wrap">
+      <div className="prog-label"><span>Module progress</span><span style={{fontWeight:600}}>{pct}% complete</span></div>
+      <div className="prog-track"><div className="prog-fill" style={{width:pct+'%'}}/></div>
+      <div className="prog-dots">
+        {items.map((s,i)=><span key={i} className={'prog-dot'+(progressDone[i]?' done':'')}>{(progressDone[i]?'\u2713 ':'')+(s.length>18?s.slice(0,18)+'\u2026':s)}</span>)}
+      </div>
+      <button className="reset-btn" onClick={onReset}>Reset progress</button>
+    </div>
+  );
+}
+
+/* ============================================================
+   HOW THIS MODULE WORKS — graded vs. practice framing
+   ============================================================ */
+const TIME_BREAKDOWN=[
+  ['Map orientation','10–15 min'],
+  ['Readings + Reading Check','45–60 min'],
+  ['SmartScore practice','30–45 min'],
+  ['Transmission chain','15–20 min'],
+  ['Data / Excel work','75 min'],
+  ['Market graph activities','55–60 min'],
+  ['Aisle Economics grocery widget','15–20 min'],
+  ['Final video + graph submission','75 min'],
+];
+
+const MODULE_STEPS=[
+  ['book','Short instruction'],
+  ['pencil','Guided practice'],
+  ['people','Interactive activities'],
+  ['table','Data work'],
+  ['check','Applied assessment'],
+];
+function VIcon({name,size=22}){
+  const c={width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'};
+  switch(name){
+    case 'book': return <svg {...c}><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h12"/></svg>;
+    case 'pencil': return <svg {...c}><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>;
+    case 'people': return <svg {...c}><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-5-5.9"/></svg>;
+    case 'table': return <svg {...c}><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>;
+    case 'check': return <svg {...c}><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>;
+    case 'bulb': return <svg {...c}><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>;
+    default: return null;
+  }
+}
+function ModuleVisual(){
+  return (
+    <div style={{margin:'10px 0 4px'}}>
+      <p style={{margin:'0 0 14px',fontSize:14.5,color:'var(--text-2)',lineHeight:1.6}}>This module is your full week of coursework for the class, gathered into one structured sequence. It moves through five kinds of work:</p>
+      <div style={{border:'1px solid var(--border)',borderRadius:12,overflow:'hidden'}}>
+        <div style={{background:'var(--blue)',color:'#fff',fontWeight:700,padding:'10px 14px',textAlign:'center'}}>One Weekly Module</div>
+        {MODULE_STEPS.map(([icon,label],i)=>(
+          <div key={label} style={{display:'flex',alignItems:'center',gap:12,padding:'10px 14px',borderTop:i?'1px solid var(--border)':'none'}}>
+            <span style={{color:'var(--blue)',display:'flex'}}><VIcon name={icon}/></span>
+            <span style={{width:22,height:22,borderRadius:'50%',background:'var(--blue)',color:'#fff',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:12.5,fontWeight:700,flex:'0 0 auto'}}>{i+1}</span>
+            <span style={{fontSize:14.5}}>{label}</span>
+          </div>
+        ))}
+      </div>
+      <div className="callout neutral" style={{marginTop:14,display:'flex',gap:12,alignItems:'flex-start'}}>
+        <span style={{color:'var(--blue)',flex:'0 0 auto',marginTop:2}}><VIcon name="bulb" size={24}/></span>
+        <div style={{fontSize:14.5,lineHeight:1.55}}><strong>This module includes practice checks, interactive graphs, data work, and a final submission.</strong> The in-app activities help you build fluency and prepare for the graded assignment. Your graded Week 1 submission is the video explanation and uploaded annotated graph submitted through Moodle — the app does not collect your video or graph.</div>
+      </div>
+    </div>
+  );
+}
+function HowItWorks(){
+  return (
+    <div className="card">
+      <div className="stag">Start here</div>
+      <h2>How this module works</h2>
+      <p style={{fontSize:14.5,lineHeight:1.6,color:'var(--text-2)',margin:'0 0 1rem'}}>This first week is a full compressed unit. It reviews tools you learned in introductory economics, but the work here is not introductory. You will apply those tools to a current agricultural market shock using readings, data, graphs, and a short synthesis video. Because this is a five-week course, this module represents about 20% of the course and is designed to approximate several class meetings&rsquo; worth of content, practice, and application.</p>
+      <ModuleVisual/>
+      <div className="callout neutral" style={{marginTop:'0.75rem'}}><strong>Recommended pacing:</strong> complete this module over more than one sitting.</div>
+      <div className="callout neutral">
+        <div style={{fontWeight:600,marginBottom:6}}>Plan for about 7.5–8 hours total this week</div>
+        <div style={{fontSize:13.5,color:'var(--text-2)',marginBottom:12,lineHeight:1.6}}>That includes the assigned readings, building your Excel file, study and review, and recording your final video — much of which happens outside this app. Because this is a condensed summer course, spread the work across the week as it fits your schedule so you stay steady and avoid cramming.</div>
+        <div style={{fontWeight:600,margin:'0 0 6px',fontSize:13.5}}>Estimated time inside this module: about 5–6 hours</div>
+        {TIME_BREAKDOWN.map(([label,t])=>(
+          <div key={label} style={{display:'flex',justifyContent:'space-between',gap:12,padding:'4px 0',borderBottom:'1px solid var(--border)',fontSize:13.5}}>
+            <span>{label}</span><span style={{color:'var(--text-2)',whiteSpace:'nowrap'}}>{t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   READINGS
+   ============================================================ */
+const READINGS_CORE=[
+  {id:'closure',href:'https://farmdocdaily.illinois.edu/2026/03/strait-of-hormuz-closure-and-fertilizer-supply-risks-for-us-agriculture.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Closure and Fertilizer Supply Risks for U.S. Agriculture',note:'As you read, focus on why the Strait of Hormuz matters for fertilizer trade and which fertilizers are most exposed.'},
+  {id:'scenarios',href:'https://farmdocdaily.illinois.edu/2026/04/strait-of-hormuz-disruption-scenarios-and-fertilizer-purchasing-risks-for-u-s-crop-producers.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Disruption Scenarios and Fertilizer Purchasing Risks for U.S. Crop Producers',note:'As you read, focus on how the reopening, contested-transit, and extended-conflict scenarios differ for prices and purchasing decisions.'},
+  {id:'china',href:'https://www.reuters.com/world/asia-pacific/china-allows-fresh-urea-exports-amid-iran-war-fuelled-fertiliser-crisis-sources-2026-05-27/',src:'reuters.com',title:'Reuters: China allows fresh urea exports amid Iran war-fuelled fertiliser crisis, sources say',note:'As you read, focus on how China’s urea export quotas change global supply and why the timing matters.'},
+  {id:'euduty',href:'https://www.reuters.com/world/eu-suspends-duties-fertilizers-ease-impact-hormuz-crisis-farmers-2026-05-22/',src:'reuters.com',title:'Reuters: EU suspends duties on fertilizers to ease impact of Hormuz crisis on farmers',note:'As you read, focus on how a government policy response (suspending import duties) tries to cushion farmers from the price spike.'}
+];
+const READINGS_HIST=[
+  {id:'erschart',href:'https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=103194',src:'ers.usda.gov',title:'USDA ERS: Fertilizer prices spike in leading U.S. market in late 2021, just ahead of 2022 planting season',note:'As you read, focus on how the 2021–22 spike compares to the current case — what is similar and what is different. (This is a recurring mechanism, not a one-off.)'},
+  {id:'ukraine',href:'https://farmdocdaily.illinois.edu/2022/04/nitrogen-fertilizer-prices-and-supply-in-light-of-the-ukraine-russia-conflict.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Nitrogen Fertilizer Prices and Supply in Light of the Ukraine-Russia Conflict',note:'As you read, focus on the natural gas → ammonia → nitrogen link from the 2021–22 episode that also drives the current shock.'}
+];
+const READINGS_OPT=[
+  {id:'texasam',href:'https://agrilifetoday.tamu.edu/2026/04/21/fertilizer-price-surge-squeezes-texas-producers/',src:'agrilifetoday.tamu.edu',title:'Texas A&M AgriLife: Fertilizer price surge squeezes Texas producers',note:'Optional: how the price shock hits producer timing, margins, and borrowing decisions before planting.'},
+  {id:'nextyear',href:'https://www.reuters.com/world/china/iran-war-fertiliser-squeeze-could-spell-trouble-next-years-grain-harvests-2026-04-27/',src:'reuters.com',title:'Reuters: Iran war fertiliser squeeze could spell trouble for next year’s grain harvests',note:'Optional: how a fertilizer shock today can affect future harvests through urea, sulfur, and ammonia.'},
+  {id:'worldbank',href:'https://blogs.worldbank.org/en/opendata/fertilizer-prices-surge-as-strait-of-hormuz-disruptions-tighten-',src:'blogs.worldbank.org',title:'World Bank: Fertilizer prices surge as Strait of Hormuz disruptions tighten supply',note:'Optional: a global market and data perspective, including the projected 2026 fertilizer price index.'}
+];
+function ReadingsCard(){
+  const [visited,setVisited]=useState(()=>LS.get('readVisited',{}));
+  useEffect(()=>{LS.set('readVisited',visited)},[visited]);
+  const mark=id=>setVisited(v=>v[id]?v:Object.assign({},v,{[id]:true}));
+  const hdr={fontSize:13,fontWeight:800,color:'var(--text-2)',textTransform:'uppercase',letterSpacing:'0.06em',margin:'2px 0 8px'};
+  function row(r,last){
+    return (
+      <React.Fragment key={r.id}>
+        <a className="rlink" href={r.href} target="_blank" rel="noopener noreferrer" onClick={()=>mark(r.id)}>
+          <span className="rtitle">{r.title}</span>
+          {visited[r.id] && <span className="rvisited">&#10003; opened</span>}
+          <div className="rsrc">{r.src}</div>
+        </a>
+        <div style={{fontSize:13,color:'var(--text-2)',margin:'4px 0 '+last,fontStyle:'italic'}}>{r.note}</div>
+      </React.Fragment>
+    );
+  }
+  const optDone=READINGS_OPT.filter(r=>visited[r.id]).length;
+  return (
+    <div className="card">
+      <div className="stag">Readings &amp; Data</div>
+      <h2>Resources for this week</h2>
+      <div className="callout neutral" style={{margin:'0 0 14px',fontSize:13.5,lineHeight:1.6}}>This week&rsquo;s case is unfolding now. The required readings combine current news, applied farm economics, and one historical comparison. As you read, focus on the chain: <strong>Hormuz disruption &rarr; energy/shipping/fertilizer markets &rarr; farm input costs &rarr; crop supply decisions &rarr; food and grocery pass-through.</strong></div>
+
+      <div style={hdr}>Required core readings &mdash; 2026 Strait of Hormuz disruption</div>
+      {READINGS_CORE.map((r,i)=>row(r,i===READINGS_CORE.length-1?'14px':'10px'))}
+
+      <div style={hdr}>Historical comparison &mdash; required (read one)</div>
+      {READINGS_HIST.map((r,i)=>row(r,i===READINGS_HIST.length-1?'14px':'10px'))}
+
+      <details className="optdrop">
+        <summary>Optional / current update &mdash; not required ({optDone}/{READINGS_OPT.length} opened)</summary>
+        <div style={{marginTop:8}}>
+          {READINGS_OPT.map((r,i)=>row(r,i===READINGS_OPT.length-1?'0':'10px'))}
+        </div>
+      </details>
+    </div>
+  );
+}
+
+/* ============================================================
+   READING CHECK (SmartScore-gated, required, low-stakes)
+   ============================================================ */
+function ReadingCheck({onComplete,alreadyDone}){
+  const cfg=SMARTSCORE.reading;
+  const bank=useAdaptiveBank({bank:READING_QS, mode:'source', persistPrefix:'read'});
+  const [chosen,setChosen]=useState(null);
+  const [sa,setSa]=useState('');
+  const [fb,setFb]=useState(null);     // {ok, exp, delta, reason}
+  const [nextFn,setNextFn]=useState(null);
+  const [marked,setMarked]=useState(alreadyDone);
+
+  const item=bank.item;
+  // completion: score>=target, >=minQ attempted, >=1 from each of the five source groups
+  const SRC_TAGS=['supply','scenario','policy','history','synth'];
+  const srcSeen=SRC_TAGS.filter(s=>(bank.coverage['srcSeen_'+s]||0)>0).length;
+  const reached = bank.score>=cfg.target && bank.answered>=cfg.minQuestions && srcSeen>=SRC_TAGS.length;
+
+  function commit(correct){
+    const res=bank.answer(correct,item);
+    setFb({ok:correct, exp:item.exp, delta:res.newScore-bank.score, reason:res.reason});
+    setNextFn(()=>res.nextPick);
+  }
+  function goNext(){ if(nextFn)nextFn(); setChosen(null); setSa(''); setFb(null); setNextFn(null); }
+  function pick(ci){ if(chosen!==null||fb)return; setChosen(ci); commit(ci===item.ans); }
+  function submitSa(){
+    if(fb)return;
+    const norm=sa.trim().toLowerCase();
+    const ok=shortAnswerOk(item,norm);
+    setChosen(ok?item.ans:-1); commit(ok);
+  }
+
+  if(marked) return <div className="card"><div className="stag">Reading check — ~15 min</div><h2>Reading and Data Check — Current Case</h2><div className="fb correct" style={{marginTop:'1rem'}}>Reading check complete.</div></div>;
+  if(!item) return <div className="card"><div className="stag">Reading check</div><h2>Loading…</h2></div>;
+
+  const SRC_LABEL={supply:'Hormuz supply risk',scenario:'Hormuz scenarios',policy:'Policy response',history:'2021–22 comparison',synth:'Synthesis'};
+  const SRC_SHORT={supply:'Supply risk',scenario:'Scenarios',policy:'Policy',history:'2021–22',synth:'Synthesis'};
+  const srcLabel=SRC_LABEL[item.src];
+  return (
+    <div className="card">
+      <div className="stag">Reading check — ~15 min</div>
+      <h2>Reading and Data Check — Current Case</h2>
+      <p style={{fontSize:14,color:'var(--text-2)',margin:'6px 0 1rem'}}>Targeted questions drawn from this week&rsquo;s readings — the current Hormuz case and the 2021&ndash;22 historical comparison. The bank is adaptive: miss a question and you get another from the same source group. Reach {cfg.target}, attempt at least {cfg.minQuestions}, and answer at least one question from each source group to complete.</p>
+      <SmartScoreMeter score={bank.score} target={cfg.target} answered={bank.answered} minQ={cfg.minQuestions} streak={bank.streak} topic={item.topic}/>
+      <div style={{fontSize:12,color:'var(--text-2)',marginBottom:10}}>Source coverage: {SRC_TAGS.map(s=>{
+        const got=(bank.coverage['srcSeen_'+s]||0)>0;
+        return <span key={s} style={{marginRight:10,color:got?'var(--teal-d)':'var(--text-3)'}}>{got?'\u2713':'\u25CB'} {SRC_SHORT[s]}</span>;
+      })}</div>
+      {!reached ? (
+        <div>
+          <div style={{fontSize:12,fontWeight:600,color:'var(--blue)',marginBottom:6}}>{srcLabel}{item.tf?' · True/False':item.sa?' · Short answer':''}</div>
+          <p className="q-text">{item.q}</p>
+          {item.sa ? (
+            <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center'}}>
+              <input className="inline-input" style={{width:200}} value={sa} onChange={e=>setSa(e.target.value)} disabled={!!fb} placeholder="Type your answer" onKeyDown={e=>{if(e.key==='Enter')submitSa();}} aria-label="Short answer"/>
+              <button className="btn-2" style={{marginTop:0}} onClick={submitSa} disabled={!!fb}>Submit</button>
+            </div>
+          ) : (
+            <div className="choices">
+              {item.choices.map((c,ci)=>(
+                <button key={ci} disabled={!!fb}
+                  className={'cbtn'+(fb?(ci===item.ans?' correct':ci===chosen?' wrong':''):'')}
+                  onClick={()=>pick(ci)}>{c}</button>
+              ))}
+            </div>
+          )}
+          {fb && <div className={'fb '+(fb.ok?'correct':'wrong')} style={{marginTop:10}}>
+            <div>{(fb.ok?'Correct. ':'Incorrect. ')+fb.exp}</div>
+            <div style={{marginTop:6,fontWeight:600}}>SmartScore {fb.delta>=0?'+':''}{fb.delta}. {fb.reason}</div>
+          </div>}
+          {fb && <button className="btn" style={{marginTop:10}} onClick={goNext}>Next question →</button>}
+        </div>
+      ) : (
+        <div>
+          <div className="fb correct" style={{marginBottom:'1rem'}}>SmartScore {bank.score} across {bank.answered} questions, all five source groups covered. Reading check passed.</div>
+          {!marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark complete</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================
+   SECTION 1 — MASTERY DRILL
+   ============================================================ */
+function MasteryDrill({onComplete,alreadyDone}){
+  const cfg=SMARTSCORE.drill;
+  const bank=useAdaptiveBank({bank:QUESTIONS, mode:'level', persistPrefix:'drill'});
+  const [chosen,setChosen]=useState(null);
+  const [sa,setSa]=useState('');
+  const [fb,setFb]=useState(null);
+  const [nextFn,setNextFn]=useState(null);
+  const [marked,setMarked]=useState(alreadyDone);
+
+  const item=bank.item;
+  // completion: score>=85, >=12 attempted, >=1 correct at level 3 or 4
+  const hardCorrect=(bank.coverage['lvlCorrect_3']||0)+(bank.coverage['lvlCorrect_4']||0);
+  const reached = bank.score>=cfg.target && bank.answered>=cfg.minQuestions && hardCorrect>=1;
+
+  function commit(correct){
+    const res=bank.answer(correct,item);
+    setFb({ok:correct, exp:item.exp, delta:res.newScore-bank.score, reason:res.reason});
+    setNextFn(()=>res.nextPick);
+  }
+  function goNext(){ if(nextFn)nextFn(); setChosen(null); setSa(''); setFb(null); setNextFn(null); }
+  function pick(ci){ if(chosen!==null||fb)return; setChosen(ci); commit(ci===item.ans); }
+  function submitSa(){
+    if(fb)return;
+    const norm=sa.trim().toLowerCase();
+    const ok=shortAnswerOk(item,norm);
+    setChosen(ok?item.ans:-1); commit(ok);
+  }
+
+  if(marked) return <div className="card"><div className="stag">Section 1 — ~30 min</div><h2>Learn the Tool</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+  if(!item) return <div className="card"><div className="stag">Section 1</div><h2>Loading…</h2></div>;
+
+  return (
+    <div className="card">
+      <div className="stag">Section 1 — ~30 min</div>
+      <h2>Learn the Tool</h2>
+      <div className="concept-box">An adaptive question bank tests supply-demand mechanics, applied fertilizer/crop reasoning (including the current Hormuz supply-risk case), elasticity and welfare, and advanced synthesis. Question difficulty tracks your SmartScore: climb and the questions get harder; miss a hard one and it steps back down. To complete, reach {cfg.target}, attempt at least {cfg.minQuestions}, and correctly answer at least one Level 3 or 4 question.</div>
+      <div style={{borderTop:'1px solid var(--border)',paddingTop:'1rem',marginTop:'1rem'}}>
+        <SmartScoreMeter score={bank.score} target={cfg.target} answered={bank.answered} minQ={cfg.minQuestions} streak={bank.streak} levelLabel={'L'+item.level+' · '+levelName(item.level)} topic={item.topic}/>
+        <div style={{fontSize:12,color:'var(--text-2)',marginBottom:10}}>Advanced credit: {hardCorrect>=1?<span style={{color:'var(--teal-d)'}}>\u2713 Level 3/4 question answered correctly</span>:<span style={{color:'var(--text-3)'}}>\u25CB answer one Level 3 or 4 question correctly</span>}</div>
+        {!reached ? (
+          <div>
+            <div style={{fontSize:12,fontWeight:600,color:'var(--blue)',marginBottom:6}}>{item.topic}{item.tf?' · True/False':item.sa?' · Short answer':''}</div>
+            <p className="q-text">{item.q}</p>
+            {item.sa ? (
+              <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center'}}>
+                <input className="inline-input" style={{width:200}} value={sa} onChange={e=>setSa(e.target.value)} disabled={!!fb} placeholder="Type your answer" onKeyDown={e=>{if(e.key==='Enter')submitSa();}} aria-label="Short answer"/>
+                <button className="btn-2" style={{marginTop:0}} onClick={submitSa} disabled={!!fb}>Submit</button>
+              </div>
+            ) : (
+              <div className="choices">
+                {item.choices.map((c,ci)=>(
+                  <button key={ci} disabled={!!fb}
+                    className={'cbtn'+(fb?(ci===item.ans?' correct':ci===chosen?' wrong':''):'')}
+                    onClick={()=>pick(ci)}>{c}</button>
+                ))}
+              </div>
+            )}
+            {fb && <div className={'fb '+(fb.ok?'correct':'wrong')} style={{marginTop:10}}>
+              <div>{(fb.ok?'Correct. ':'Incorrect. ')+fb.exp}</div>
+              <div style={{marginTop:6,fontWeight:600}}>SmartScore {fb.delta>=0?'+':''}{fb.delta}. {fb.reason}</div>
+            </div>}
+            {fb && <button className="btn" style={{marginTop:10}} onClick={goNext}>Next question →</button>}
+          </div>
+        ) : (
+          <div>
+            <div className="fb correct" style={{marginBottom:'1rem'}}>SmartScore {bank.score} across {bank.answered} questions, with at least one advanced question correct — mastery threshold met.</div>
+            {!marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark complete</button>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   ORIENTATION — MAP THE CHOKEPOINT
+   Stylized offline SVG map. Pins = place + economic job.
+   Gating: open the 4 required stops, then answer the check.
+   ============================================================ */
+const MAP_PINS=[
+  {id:'hormuz',n:1,name:'Strait of Hormuz',job:'Chokepoint',x:566,y:206,lx:566,ly:188,anchor:'middle',req:true,
+   text:'A narrow shipping chokepoint between the Persian Gulf and the Gulf of Oman. When transit risk rises here, shipping, insurance, energy, and fertilizer trade can all be affected.'},
+  {id:'gulf-water',n:2,name:'Persian Gulf',job:'Inside the bottleneck',x:250,y:198,lx:250,ly:180,anchor:'middle',req:true,
+   text:'Fertilizer, LNG, ammonia, and urea shipments from Gulf producers must move from this “inside” region through the chokepoint to reach global markets.'},
+  {id:'oman-sea',n:3,name:'Gulf of Oman / Arabian Sea',job:'Open-ocean side',x:662,y:250,lx:662,ly:232,anchor:'middle',req:false,
+   text:'Once ships clear Hormuz, they can move into broader global shipping lanes toward Asia, Europe, and beyond.'},
+  {id:'iran',n:4,name:'Iran',job:'Northern shore / conflict risk',x:340,y:88,lx:340,ly:70,anchor:'middle',req:false,
+   text:'Iran borders the northern side of the strait, making conflict or military risk in the region economically important for shipping.'},
+  {id:'oman-uae',n:5,name:"Oman's Musandam / UAE corridor",short:'Oman / UAE corridor',job:'Southern shore / transit corridor',x:452,y:300,lx:452,ly:318,anchor:'middle',req:false,
+   text:'These countries sit along the southern side of the strait and the Gulf of Oman shipping route.'},
+  {id:'qatar',n:6,name:'Qatar: Ras Laffan + Mesaieed/QAFCO',short:'Qatar (Ras Laffan / QAFCO)',job:'LNG + nitrogen fertilizer link',x:308,y:244,lx:308,ly:296,anchor:'middle',req:true,
+   text:'Qatar matters because natural gas supports both LNG exports and nitrogen fertilizer production. Ras Laffan is the major LNG hub; Mesaieed/QAFCO is the major ammonia and urea production hub. A disruption in this region can affect both energy markets and nitrogen fertilizer availability.'},
+  {id:'exporters',n:7,name:'Gulf fertilizer exporters',job:'Regional fertilizer suppliers',x:150,y:300,lx:150,ly:330,anchor:'middle',req:false,
+   text:'The Gulf region is part of the global fertilizer supply network. Disruption affects not only direct shipments but also expectations, prices, and buying behavior.'},
+  {id:'nola',n:8,name:'U.S. Gulf / NOLA benchmark',job:'U.S. fertilizer price benchmark',x:660,y:54,lx:660,ly:96,anchor:'middle',req:true,
+   text:'U.S. farmers may not buy fertilizer directly from Hormuz, but global nitrogen prices and NOLA urea benchmarks can move when global supply tightens.'},
+];
+const MAP_REQUIRED=MAP_PINS.filter(p=>p.req).map(p=>p.id);
+const MAP_NUTRIENTS=[
+  {name:'Nitrogen',cls:'exp-mix',tag:'Mixed: domestic + imports',acc:'var(--blue)',
+   body:'The U.S. produces a lot of nitrogen fertilizer, but nitrogen prices remain linked to global energy and fertilizer markets. Even when import reliance is limited, global shocks can still move U.S. prices. This is the strongest immediate Hormuz link — urea and ammonia tied to Gulf energy and fertilizer trade.'},
+  {name:'Phosphate',cls:'exp-mod',tag:'Moderate: imports + sulfur link',acc:'var(--amber-b)',
+   body:'The U.S. has more domestic phosphate capacity than potash, but phosphate production can be affected by sulfur costs and global shipping disruptions — so its Hormuz exposure sits in between.'},
+  {name:'Potash',cls:'exp-high',tag:'High import dependence; lower Hormuz exposure',acc:'var(--coral)',
+   body:'U.S. potash production is very small relative to domestic use, and Canada is the main supplier. Potash is less directly tied to Hormuz than urea, but it illustrates broader fertilizer trade dependence.'},
+];
+const MAP_CHECK=[
+  {q:'Why does the Strait of Hormuz matter more than an ordinary shipping route?',
+   choices:[
+     'Because it is a narrow chokepoint where disruption can affect shipping risk, insurance, energy markets, expectations, and global prices.',
+     'Because all U.S. fertilizer is produced there.',
+     'Because it directly sets the U.S. corn price.',
+   ],
+   ans:0,
+   exp:'A chokepoint matters because many flows concentrate in one narrow place. Disruption can raise shipping risk, insurance costs, expectations, and global prices even before a physical shortage reaches U.S. farms.'},
+  {q:'Which fertilizer group is most directly tied to this Hormuz shock?',
+   choices:[
+     'Nitrogen fertilizer, especially urea and ammonia.',
+     'Potash, because Canada is the main U.S. supplier.',
+     'Lime, because it moves through every port.',
+   ],
+   ans:0,
+   exp:'Nitrogen is the strongest immediate Hormuz link because urea and ammonia are tied to natural gas, energy markets, and Gulf-region fertilizer trade.'},
+  {q:'True or false: The point of the map is that all U.S. fertilizer physically comes through Hormuz.',
+   choices:['True','False'],
+   ans:1,
+   exp:'False. The point is not that all U.S. fertilizer comes through Hormuz. The point is that global fertilizer prices can move through shipping risk, energy markets, urea/ammonia trade, sulfur supplies, benchmark prices, and buyer expectations.'},
+];
+/* Written-response gate: >=80 chars and >=2 distinct market-mechanism term groups. */
+const MAP_RESP_GROUPS=[
+  /global market|world price|global price/i,
+  /shipping|insurance|transit|freight/i,
+  /energy|natural gas|\bgas\b/i,
+  /urea|ammonia/i,
+  /benchmark|nola/i,
+  /expectation|uncertain/i,
+  /\b(imports?|trade[sd]?|trading)\b/i,
+];
+function mapRespPasses(t){
+  if(t.trim().length<80) return false;
+  let n=0; MAP_RESP_GROUPS.forEach(g=>{ if(g.test(t)) n++; });
+  return n>=2;
+}
+function ChokepointMap({onComplete,alreadyDone}){
+  const [visited,setVisited]=useState(()=>new Set(LS.get('mapVisited',[])));
+  const [active,setActive]=useState(null);
+  const [picks,setPicks]=useState(()=>LS.get('mapPicks',[null,null,null]));
+  const [resp,setResp]=useState(()=>LS.get('mapResp',''));
+  const [marked,setMarked]=useState(alreadyDone);
+  useEffect(()=>{LS.set('mapVisited',[...visited])},[visited]);
+  useEffect(()=>{LS.set('mapPicks',picks)},[picks]);
+  useEffect(()=>{LS.set('mapResp',resp)},[resp]);
+  function openPin(p){
+    setActive(p.id);
+    setVisited(prev=>{const n=new Set(prev);n.add(p.id);return n;});
+  }
+  const reqDone=MAP_REQUIRED.every(id=>visited.has(id));
+  const reqCount=MAP_REQUIRED.filter(id=>visited.has(id)).length;
+  const allQCorrect=MAP_CHECK.every((q,i)=>picks[i]===q.ans);
+  const respOk=mapRespPasses(resp);
+  const cur=MAP_PINS.find(p=>p.id===active);
+
+  if(marked) return <div className="card"><div className="stag">Orientation — ~10–15 min</div><h2>Map the Chokepoint</h2><div className="fb correct" style={{marginTop:'1rem'}}>Orientation complete.</div></div>;
+
+  return (
+    <div className="card map-card-wide">
+      <div className="stag">Orientation — ~10–15 min</div>
+      <h2>Map the Chokepoint: Why Hormuz Matters for Fertilizer</h2>
+      <p style={{fontSize:14,color:'var(--text-2)',margin:'8px 0 4px'}}>Before you trace the economic chain, get oriented. This is not a geography quiz — each stop has an <strong>economic job</strong>. Open the pins to answer one question: <em>why can a conflict in one narrow waterway affect fertilizer prices paid by U.S. farmers?</em></p>
+      <p className="map-progress">Key stops opened: <b>{reqCount}/4</b>{reqDone?' — check unlocked below':' — open the four ringed stops to unlock the check'}</p>
+
+      <div className="map-layout">
+        <div className="map-stage">
+          <svg className="map-svg" viewBox="0 0 760 430" role="img" aria-label="Stylized map of the Strait of Hormuz region">
+            {/* land masses */}
+            <path d="M0,0 H760 V118 C715,138 678,150 642,150 C622,168 600,188 576,196 C566,200 556,196 551,186 C534,150 492,140 446,143 C372,148 312,168 258,152 C198,134 116,152 64,147 C42,145 20,143 0,143 Z" fill="#e3cf9e" stroke="#c9ad6f" strokeWidth="1.5"/>
+            <path d="M0,460 V268 C58,258 118,266 178,262 C236,258 268,258 292,258 C294,240 298,236 306,236 C314,236 318,242 318,258 C346,260 398,258 440,272 C490,289 540,306 586,336 C606,350 600,420 596,460 Z" fill="#e3cf9e" stroke="#c9ad6f" strokeWidth="1.5"/>
+            <path d="M620,460 H760 V250 C726,248 690,246 660,248 C634,250 612,242 596,228 C586,219 576,212 567,216 C556,221 553,238 561,253 C548,266 528,272 514,288 C552,304 600,308 614,338 C622,355 622,420 620,460 Z" fill="#e3cf9e" stroke="#c9ad6f" strokeWidth="1.5"/>
+            {/* land context labels (pins carry the place names) */}
+            <text className="map-land-label" x="120" y="392" textAnchor="middle">Saudi Arabia · UAE</text>
+            <text className="map-land-label" x="700" y="412" textAnchor="middle">Oman</text>
+            {/* NOLA inset */}
+            <rect x="566" y="22" width="188" height="64" rx="8" fill="rgba(255,255,255,.55)" stroke="#9bb7d4" strokeWidth="1.3" strokeDasharray="5 4"/>
+            <text x="660" y="38" textAnchor="middle" style={{fill:'#2f6da3',fontSize:'8.5px',fontWeight:800}}>Inset: U.S. Gulf / NOLA urea benchmark</text>
+            <text x="660" y="78" textAnchor="middle" style={{fill:'#7a5a2a',fontSize:'9px',fontWeight:700}}>(not to scale)</text>
+            {/* pins */}
+            {MAP_PINS.map(p=>{
+              const vis=visited.has(p.id);
+              const cls='map-pin'+(vis?' visited':'')+(active===p.id?' active':'');
+              return (
+                <g key={p.id} className={cls} role="button" tabIndex={0}
+                   aria-label={'Open '+p.name}
+                   aria-pressed={active===p.id}
+                   onClick={()=>openPin(p)}
+                   onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPin(p);}}}>
+                  {p.req && <circle cx={p.x} cy={p.y} r="17" fill="none" stroke="var(--amber-d)" strokeWidth="2" strokeDasharray="3 3"/>}
+                  <circle className="pin-dot" cx={p.x} cy={p.y} r="13" fill="var(--blue)"/>
+                  <circle className="pin-ring" cx={p.x} cy={p.y} r="13"/>
+                  <text className="pin-num" x={p.x} y={p.y+4} textAnchor="middle">{p.n}</text>
+                  <text className="pin-label" x={p.lx} y={p.ly} textAnchor={p.anchor}>{p.short||p.name}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div className="map-info">
+          {cur ? (
+            <div>
+              <span className="mi-job">{cur.job}</span>
+              <h4>{cur.n}. {cur.name}</h4>
+              <p>{cur.text}</p>
+            </div>
+          ) : (
+            <p className="mi-empty">Click any numbered pin to see its place and its economic job in the fertilizer story.</p>
+          )}
+        </div>
+      </div>
+
+      <div className="nutrient-panel">
+        <h3>Where does the U.S. get fertilizer?</h3>
+        <div className="ncards-grid">
+          {MAP_NUTRIENTS.map(nu=>(
+            <div key={nu.name} className="ncard" style={{'--acc':nu.acc}}>
+              <div className="nc-name"><span>{nu.name}</span><span className={'nc-exp '+nu.cls}>{nu.tag}</span></div>
+              <div className="nc-body">{nu.body}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="map-takeaway"><strong>The point is not that all U.S. fertilizer comes through Hormuz.</strong> The point is that a major chokepoint can affect global fertilizer prices through shipping risk, energy markets, urea/ammonia trade, sulfur supplies, and buyer expectations. The strongest immediate Hormuz link is nitrogen (urea/ammonia); potash is highly import-dependent but mainly via Canada; phosphate sits in between through sulfur and shipping.</div>
+
+      {!reqDone ? (
+        <div className="fb warn" style={{marginTop:6}}>Open the four ringed key stops to unlock the Map Check: <strong>Strait of Hormuz, Persian Gulf, Qatar (Ras Laffan / QAFCO),</strong> and <strong>U.S. Gulf / NOLA benchmark</strong>. ({reqCount}/4 opened)</div>
+      ) : (
+        <div style={{marginTop:14}}>
+          <h3 style={{fontSize:16,fontWeight:800,margin:'0 0 4px'}}>Map Check</h3>
+          <p style={{fontSize:13.5,color:'var(--text-2)',margin:'0 0 12px'}}>Use what the pins showed you. Answer all three, then write one sentence to finish.</p>
+          {MAP_CHECK.map((q,qi)=>{
+            const ok=picks[qi]===q.ans;
+            return (
+              <div key={qi} style={{marginBottom:16}}>
+                <p className="q-text">{qi+1}. {q.q}</p>
+                <div className="choices">
+                  {q.choices.map((c,ci)=>(
+                    <button key={ci} disabled={ok}
+                      className={'cbtn'+(picks[qi]===ci?(ci===q.ans?' correct':' wrong'):'')}
+                      onClick={()=>setPicks(prev=>{const n=[...prev];n[qi]=ci;return n;})}>{c}</button>
+                  ))}
+                </div>
+                {picks[qi]!==null && (ok
+                  ? <div className="fb correct">{q.exp}</div>
+                  : <div className="fb wrong">Not quite — re-read the pins and try again.</div>)}
+              </div>
+            );
+          })}
+          {allQCorrect && (
+            <div style={{marginTop:4}}>
+              <p className="q-text">In one sentence, explain why a Hormuz disruption can affect U.S. fertilizer prices.</p>
+              <textarea className="tarea" value={resp} onChange={e=>setResp(e.target.value)}
+                placeholder="One sentence connecting Hormuz to at least two market mechanisms (e.g., global prices, shipping risk, energy/natural gas, urea/ammonia, benchmark/NOLA, expectations, imports/trade)..."/>
+              {resp.trim().length>0 && (respOk
+                ? <div className="fb correct">Good — that connects Hormuz to at least two market mechanisms.</div>
+                : <div className="fb wrong">Your answer should connect Hormuz to at least two market mechanisms, such as global prices, shipping risk, energy markets, urea/ammonia trade, benchmark prices, or expectations.</div>)}
+            </div>
+          )}
+          {reqDone && allQCorrect && respOk && !marked &&
+            <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark orientation complete</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================
+   SECTION 2 — TRANSMISSION CHAIN
+   ============================================================ */
+function TransmissionChain({onComplete,alreadyDone}){
+  const N=CORRECT_CHAIN.length;
+  const [items,setItems]=useState(()=>shuffle([...CORRECT_CHAIN,...DISTRACTORS]));
+  const [fb,setFb]=useState(null);
+  const [attempts,setAttempts]=useState(0);
+  const [showHint,setShowHint]=useState(false);
+  const [solved,setSolved]=useState(false);
+  const [marked,setMarked]=useState(alreadyDone);
+  const [dragIdx,setDragIdx]=useState(null);
+  const [overIdx,setOverIdx]=useState(null);
+  const [why,setWhy]=useState(()=>LS.get('chainWhy',''));
+
+  useEffect(()=>{LS.set('chainWhy',why)},[why]);
+
+  function move(i,d){const a=[...items];const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setItems(a);setFb(null);}
+
+  function reorder(from,to){
+    if(from===to||from==null||to==null)return;
+    const a=[...items];
+    const [moved]=a.splice(from,1);
+    a.splice(to,0,moved);
+    setItems(a);setFb(null);
+  }
+
+  function badIdxs(){
+    return items.map((x,i)=>{
+      if(i<N) return x.orig!==i?i:-1;
+      return x.orig!==99?i:-1;
+    }).filter(i=>i>=0);
+  }
+
+  function check(){
+    const ok=items.every((x,i)=> i<N ? x.orig===i : x.orig===99);
+    if(ok){
+      setSolved(true);
+      setFb({t:'correct',m:'Correct order. You also isolated the two items that do not belong: one is a demand-side feedback effect, and the other reverses cause and effect — neither is part of the supply-side transmission chain.'});
+    }else{
+      const na=attempts+1;setAttempts(na);
+      const bad=badIdxs();
+      setFb({t:'wrong',m:'Step'+(bad.length>1?'s ':' ')+bad.map(i=>i+1).join(', ')+' need adjustment. Two items do not belong in the chain — move both to the bottom, then order the rest from cause to effect.'});
+      if(na>=2)setShowHint(true);
+    }
+  }
+
+  if(marked) return <div className="card"><div className="stag">Section 2 — ~20 min</div><h2>Trace the Shock</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+
+  const bad=fb&&fb.t==='wrong'?badIdxs():[];
+  return (
+    <div className="card">
+      <div className="stag">Section 2 — ~20 min</div>
+      <h2>Trace the Shock</h2>
+      <p style={{fontSize:14,color:'var(--text-2)',margin:'8px 0 6px'}}>Now that you know <em>where</em> the shock starts, put the economic chain in order. Drag the steps into the correct causal order (or use the arrow buttons for keyboard access). Two items do not belong in this supply-side chain — move both to the bottom.</p>
+      {items.map((item,i)=>(
+        <div key={item.text}
+          className={'chain-item drag'+(solved?(item.orig===99?'':' cp'):(bad.includes(i)?' wp':''))+(dragIdx===i?' dragging':'')+(overIdx===i&&dragIdx!==i?' dragover':'')}
+          draggable={!solved}
+          onDragStart={e=>{setDragIdx(i);e.dataTransfer.effectAllowed='move';}}
+          onDragOver={e=>{e.preventDefault();setOverIdx(i);}}
+          onDragLeave={()=>setOverIdx(null)}
+          onDrop={e=>{e.preventDefault();reorder(dragIdx,i);setDragIdx(null);setOverIdx(null);}}
+          onDragEnd={()=>{setDragIdx(null);setOverIdx(null);}}>
+          {!solved && <span className="drag-handle" aria-hidden="true">&#8942;&#8942;</span>}
+          <div className="cnum">{i+1}</div>
+          <div style={{flex:1,fontSize:14,lineHeight:1.5}}>
+            {item.text}
+            {item.orig===99&&solved && <span style={{fontSize:11,color:'var(--coral-d)',marginLeft:8}}>&larr; not part of the supply-side chain</span>}
+          </div>
+          {!solved && <div className="cmv">
+            <button className="cmvb" onClick={()=>move(i,-1)} disabled={i===0} aria-label={'Move step '+(i+1)+' up'}>&uarr;</button>
+            <button className="cmvb" onClick={()=>move(i,1)} disabled={i===items.length-1} aria-label={'Move step '+(i+1)+' down'}>&darr;</button>
+          </div>}
+        </div>
+      ))}
+      {fb && <div className={'fb '+fb.t} style={{marginTop:10}}>{fb.m}</div>}
+      {!solved && <button className="btn" style={{marginTop:10}} onClick={check}>Check my chain</button>}
+      {!solved && showHint && <div className="callout neutral" style={{marginTop:10}}><strong>Hint:</strong> the chain is entirely supply-side and causal. It begins upstream with the shipping disruption at the Strait of Hormuz and ends downstream at feed, food, fuel, and dining costs. Two items do not belong: one claims consumers shift <em>demand</em> (a demand-side effect), and one claims yields <em>rise immediately</em> (which reverses cause and effect). Drag both to the bottom, then order the rest from cause to effect.</div>}
+      {solved && <div style={{marginTop:10}}>
+        <div className="callout success">The shock originates with the Hormuz shipping disruption, raises energy and shipping costs for urea and ammonia, lifts fertilizer prices and purchasing risk, raises farm-level production costs, shifts crop supply left (or compresses margins), and then propagates through feed, food, fuel, and dining costs — often with delays.</div>
+        <label style={{fontSize:14,fontWeight:600,display:'block',margin:'1rem 0 4px'}}>Before you finish: in one sentence, explain why the “consumers buy less food, shifting crop demand left” step is a demand-side effect rather than part of the supply-side chain.</label>
+        <textarea className="tarea" value={why} onChange={e=>setWhy(e.target.value)} placeholder="Write one sentence..."/>
+        {why.trim().length<40 && <div style={{fontSize:12,color:'var(--text-3)',marginTop:2}}>Write at least one full sentence to complete the section.</div>}
+        {!marked && why.trim().length>=40 && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark complete</button>}
+      </div>}
+    </div>
+  );
+}
+
+/* Slicer-driven chart: click a fertilizer chip, the chart updates for it.
+   Mirrors how an Excel PivotChart with a slicer behaves. */
+function SlicerChart({selected,onSelect}){
+  const colors=['#185FA5','#1D9E75','#D85A30','#633806'];
+  const f=FERT_DATASET[selected];
+  const color=colors[selected];
+  const maxV=220;
+  const W=460,H=240,padL=44,padB=46,padT=14,padR=12;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const n=FERT_PERIODS.length;
+  const barW=plotW/n*0.62, gap=plotW/n;
+  const yTicks=[0,50,100,150,200];
+  return (
+    <div className="target-chart">
+      <div style={{fontSize:13,fontWeight:600,marginBottom:4,color:'var(--text-2)'}}>Interactive preview — click a fertilizer to filter (this is your slicer)</div>
+      <div style={{fontSize:11,color:'var(--text-2)',marginBottom:10}}>In Excel, a PivotChart slicer does exactly this: clicking a fertilizer type filters the chart to show only that series. Your final Excel chart should show all four together as clustered bars.</div>
+      <div className="fert-tabs" role="group" aria-label="Fertilizer slicer">
+        {FERT_DATASET.map((ff,i)=>(
+          <button key={ff.name} className={'ftab'+(selected===i?' active':'')} onClick={()=>onSelect(i)} aria-pressed={selected===i}>{ff.name}</button>
+        ))}
+      </div>
+      <div style={{overflowX:'auto'}}>
+        <svg width={W} height={H} role="img" aria-label={'Bar chart of '+f.name+' price index by period'} style={{display:'block'}}>
+          {yTicks.map(t=>{
+            const y=padT+plotH-(t/maxV)*plotH;
+            return (
+              <g key={t}>
+                <line x1={padL} y1={y} x2={W-padR} y2={y} stroke="var(--border)" strokeWidth="1"/>
+                <text x={padL-6} y={y+3} fontSize="10" fill="var(--text-2)" textAnchor="end">{t}</text>
+              </g>
+            );
+          })}
+          {f.vals.map((v,i)=>{
+            const x=padL+gap*i+(gap-barW)/2;
+            const h=(v/maxV)*plotH;
+            const y=padT+plotH-h;
+            const isBase=v===100;
+            return (
+              <g key={i}>
+                <rect x={x} y={y} width={barW} height={h} rx="2" fill={color} opacity={isBase?0.42:1} style={{transition:'all 0.45s cubic-bezier(.4,0,.2,1)'}}/>
+                <text x={x+barW/2} y={y-4} fontSize="10" fill={color} textAnchor="middle" fontWeight="600">{v}</text>
+                <text x={x+barW/2} y={H-padB+14} fontSize="9" fill="var(--text-2)" textAnchor="middle">{FERT_PERIODS_SHORT[i]}</text>
+              </g>
+            );
+          })}
+          <text x={12} y={padT+plotH/2} fontSize="10" fill="var(--text-2)" textAnchor="middle" transform={`rotate(-90 12 ${padT+plotH/2})`}>Index (Feb 2026 = 100)</text>
+        </svg>
+      </div>
+      <div style={{fontSize:11,color:'var(--text-2)',marginTop:6,fontStyle:'italic'}}>Showing: {f.name}. Also build a PivotTable — fertilizer type as rows, period as columns, index as values — with slicers for fertilizer type.</div>
+    </div>
+  );
+}
+
+function DataTask({onComplete,alreadyDone}){
+  const [selFert,setSelFert]=useState(0);
+  const [selYear,setSelYear]=useState(2);
+  const [calcAns,setCalcAns]=useState('');
+  const [calcFb,setCalcFb]=useState(null);
+  const [calcOk,setCalcOk]=useState(false);
+  const [analytic,setAnalytic]=useState(()=>LS.get('dataAnalytic',['','','']));
+  const [analyticFb,setAnalyticFb]=useState([null,null,null]);
+  const [nitro,setNitro]=useState(()=>LS.get('dataNitro',{qr:'',ec:''}));
+  const [nitroFb,setNitroFb]=useState(null);
+  const [nitroOk,setNitroOk]=useState(()=>LS.get('dataNitroOk',false));
+  const [marked,setMarked]=useState(alreadyDone);
+
+  useEffect(()=>{LS.set('dataAnalytic',analytic)},[analytic]);
+  useEffect(()=>{LS.set('dataNitro',nitro)},[nitro]);
+  useEffect(()=>{LS.set('dataNitroOk',nitroOk)},[nitroOk]);
+
+  const fert=FERT_DATASET[selFert];
+  const baseVal=fert.vals[0];
+  const targetVal=fert.vals[selYear];
+  const correctPct=Math.round((targetVal-baseVal)/baseVal*100);
+
+  function checkCalc(){
+    const v=parseFloat(calcAns);
+    if(isNaN(v)){setCalcFb({t:'wrong',m:'Enter a numeric value.'});return;}
+    if(Math.abs(v-correctPct)<=1.5){setCalcFb({t:'correct',m:`Correct. ${fert.name} rises by ${correctPct}% from the pre-crisis benchmark to the ${FERT_PERIODS[selYear]} scenario.`});setCalcOk(true);}
+    else setCalcFb({t:'wrong',m:`Not quite. Formula: (${targetVal} \u2212 ${baseVal}) / ${baseVal} \u00d7 100. Show your work.`});
+  }
+
+  const ANALYTIC_QS=[
+    {q:'Compare the quick-reopening scenario with the extended-conflict scenario for urea. Using both the indexed series and the sourced NOLA $/st figures ($782 vs $996), describe how much worse the extended-conflict outcome is and why duration drives the gap.',
+     kws:['extended','quick','782','996','duration','longer','disrupt','worse','persist','higher'],hint:'Quantify the difference (782 vs 996), then explain that a longer, more contested disruption keeps supply tight and prices higher.'},
+    {q:'Why do scenario-based data matter for a farmer’s purchasing decision in a way that a single point forecast would not? Refer to the spread across the quick-reopening, contested-transit, and extended-conflict columns.',
+     kws:['uncertain','risk','range','scenario','purchas','hedge','timing','commit','spread','plan'],hint:'A range of outcomes lets a producer weigh purchasing and timing decisions against uncertainty, rather than betting on one number.'},
+    {q:'Explain why the current Hormuz shock creates price and purchasing RISK before crop prices themselves have changed. Connect the timing of fertilizer buying (before planting) to the supply-side transmission chain from Section 2.',
+     kws:['before','planting','input','timing','supply','risk','cost','commit','upstream','uncertain'],hint:'Fertilizer is bought ahead of planting; the shock raises input-cost risk upstream, well before any change in the downstream crop price.'},
+  ];
+
+  function checkAnalytic(i){
+    const resp=analytic[i].toLowerCase();
+    const hits=ANALYTIC_QS[i].kws.filter(k=>resp.includes(k)).length;
+    const nb=[...analyticFb];
+    if(resp.length<80){nb[i]={t:'warn',m:'Response is too brief — develop your reasoning further.'};setAnalyticFb(nb);return;}
+    nb[i]=hits>=3?{t:'correct',m:'Response captures key concepts. Saved.'}:{t:'warn',m:'Response may be missing key ideas. Hint: '+ANALYTIC_QS[i].hint};
+    setAnalyticFb(nb);
+  }
+
+  const NITRO_TARGETS=[
+    {key:'qr',label:'% increase in urea NOLA price, pre-crisis $470 → quick-reopening peak $782',target:66,tol:2,unit:'%'},
+    {key:'ec',label:'% increase in urea NOLA price, pre-crisis $470 → extended-conflict peak $996',target:112,tol:2,unit:'%'},
+  ];
+
+  function checkNitro(){
+    const off=[];
+    for(const t of NITRO_TARGETS){
+      const v=parseFloat(nitro[t.key]);
+      if(isNaN(v)||Math.abs(v-t.target)>t.tol) off.push(t.label);
+    }
+    if(off.length===0){
+      setNitroFb({t:'correct',m:'Both figures are in range. Even a quick reopening leaves urea well above its pre-crisis level, and an extended conflict roughly doubles it.'});
+      setNitroOk(true);
+    }else{
+      setNitroFb({t:'warn',m:'Check these figures: '+off.join('; ')+'. Formula for each: (peak − 470) ÷ 470 × 100.'});
+      setNitroOk(false);
+    }
+  }
+
+  const EXCEL_STEPS=[
+    {title:'Enter the scenario table',detail:'Fertilizer types as rows, the five scenarios as columns (Pre-crisis benchmark, Three weeks after, Quick reopening, Contested transit, Extended conflict) — type in the index values from the table below.'},
+    {title:'Add percent-change columns',detail:'With a formula, compute each fertilizer’s percent change from the pre-crisis benchmark (= 100) to each scenario. Do not hard-code the values.'},
+    {title:'Build a PivotTable',detail:'Fertilizer type as rows, scenarios as columns. Add a slicer for fertilizer type.'},
+    {title:'Create a clustered bar chart',detail:'Build it from the PivotTable, comparing all four fertilizers across the five scenarios.'},
+    {title:'Label the chart',detail:'Vertical axis: “Index (Feb 2026 = 100)”. Label the scenarios on the horizontal axis and add a chart title.'},
+    {title:'Write a short interpretation',detail:'In a text box or cell, note which scenario is worst, which fertilizer is most exposed, and why duration of the disruption matters. Then upload your completed .xlsx to the Week 1 assignment link for this section.'},
+  ];
+
+  const allOk=calcOk&&nitroOk&&analytic.every(a=>a.length>80);
+  const yearOptions=[1,2,3,4];
+
+  if(marked) return <div className="card"><div className="stag">Section 3 — ~75 min</div><h2>Work with the Data</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+
+  return (
+    <div className="card">
+      <div className="stag">Section 3 — ~75 min</div>
+      <h2>Work with the Data</h2>
+      <h3 style={{marginTop:0}}>Step 1 — Build the analysis in Excel</h3>
+      <div className="callout" style={{paddingTop:14,paddingBottom:6}}>
+        <div style={{fontWeight:600,marginBottom:14}}>Your Excel assignment — work through these in order:</div>
+        {EXCEL_STEPS.map((s,i)=>{
+          const last=i===EXCEL_STEPS.length-1;
+          return (
+            <div key={i} style={{display:'flex',gap:13,alignItems:'stretch'}}>
+              <div style={{display:'flex',flexDirection:'column',alignItems:'center',flex:'0 0 auto'}}>
+                <div style={{width:28,height:28,borderRadius:'50%',background:last?'var(--acc-d)':'var(--acc)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:14,boxShadow:'0 1px 3px rgba(0,0,0,.18)'}}>{last?'✓':i+1}</div>
+                {!last && <div style={{flex:1,width:2,background:'var(--acc-l)',minHeight:14,margin:'2px 0'}}/>}
+              </div>
+              <div style={{paddingBottom:last?6:14,paddingTop:3}}>
+                <div style={{fontWeight:700,fontSize:14}}>{s.title}</div>
+                <div style={{fontSize:13,color:'var(--text-2)',marginTop:2,lineHeight:1.5}}>{s.detail}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <h3>Scenario dataset (Index, Feb 2026 pre-crisis = 100)</h3>
+      <p style={{fontSize:13,color:'var(--text-2)',marginBottom:6}}>Illustrative indexed dataset based on reported Hormuz-related fertilizer price patterns and scenario descriptions. February 2026 pre-crisis benchmark = 100. Urea index points are anchored to sourced NOLA prices ($/st): pre-crisis $470, quick-reopening peak $782, contested-transit peak $784, extended-conflict peak $996; ammonia, DAP/MAP, and potash columns are illustrative only and do not imply exact data.</p>
+      <table>
+        <thead><tr><th>Fertilizer</th>{FERT_PERIODS.map(y=><th key={y} style={{textAlign:'right'}}>{y}</th>)}</tr></thead>
+        <tbody>{FERT_DATASET.map(f=>(
+          <tr key={f.name}><td>{f.name}</td>{f.vals.map((v,i)=><td key={i} className="num" style={{fontWeight:v>200?600:400,color:v>300?'var(--blue)':'inherit'}}>{v}</td>)}</tr>
+        ))}</tbody>
+      </table>
+      <h3>Interactive chart — click to filter, then match it in Excel</h3>
+      <SlicerChart selected={selFert} onSelect={i=>{setSelFert(i);setCalcAns('');setCalcFb(null);setCalcOk(false);}}/>
+      <h3>Step 2 — Verify your percent-change formula</h3>
+      <p style={{fontSize:14,marginBottom:8}}>The fertilizer selected in the chart above carries down here. Pick a period and check one calculation before uploading.</p>
+      <div className="fert-tabs">{yearOptions.map(ri=><button key={ri} className={'ftab'+(selYear===ri?' active':'')} onClick={()=>{setSelYear(ri);setCalcAns('');setCalcFb(null);setCalcOk(false);}}>{FERT_PERIODS[ri]}</button>)}</div>
+      <div className="row-gap" style={{marginTop:8}}>
+        <span style={{fontSize:14}}>% change, pre-crisis benchmark &rarr; {FERT_PERIODS[selYear]} ({FERT_DATASET[selFert].name}):</span>
+        <input type="number" className="inline-input" value={calcAns} onChange={e=>setCalcAns(e.target.value)} placeholder="e.g. 235" aria-label="Percent change"/>
+        <span style={{fontSize:14,color:'var(--text-2)'}}>%</span>
+        <button className="btn-2" style={{marginTop:0}} onClick={checkCalc}>Check</button>
+      </div>
+      {calcFb && <div className={'fb '+calcFb.t} style={{marginTop:6}}>{calcFb.m}</div>}
+      <h3>Step 3 — Analytical questions</h3>
+      <p style={{fontSize:13,color:'var(--text-2)',marginBottom:10}}>Answer in writing using the dataset and assigned readings. Each response should be at least 3 substantive sentences.</p>
+      {ANALYTIC_QS.map((aq,i)=>(
+        <div key={i} className="analytic-q">
+          <p>{(i+1)+'. '+aq.q}</p>
+          <textarea className="tarea" value={analytic[i]} onChange={ev=>{const n=[...analytic];n[i]=ev.target.value;setAnalytic(n);}} placeholder="Write your analysis here..."/>
+          <div style={{display:'flex',gap:8,marginTop:6,alignItems:'center',flexWrap:'wrap'}}>
+            <button className="btn-2" style={{marginTop:0}} onClick={()=>checkAnalytic(i)}>Check response</button>
+            {analyticFb[i] && <span style={{fontSize:13,color:analyticFb[i].t==='correct'?'var(--blue)':analyticFb[i].t==='warn'?'var(--amber-t)':'var(--coral-d)'}}>{analyticFb[i].m}</span>}
+          </div>
+        </div>
+      ))}
+      <h3>Step 4 — Sourced urea price-change calculation</h3>
+      <p style={{fontSize:14,marginBottom:8}}>Use the sourced urea NOLA prices ($/st): pre-crisis benchmark $470, quick-reopening peak $782, extended-conflict peak $996. Compute each percent increase from the $470 benchmark and enter your two figures.</p>
+      <div className="callout">
+        {NITRO_TARGETS.map(t=>(
+          <div key={t.key} className="row-gap" style={{marginTop:6,alignItems:'center'}}>
+            <span style={{fontSize:14,flex:'1 1 320px'}}>{t.label}:</span>
+            <input type="number" step="any" className="inline-input" value={nitro[t.key]} onChange={e=>{setNitro({...nitro,[t.key]:e.target.value});setNitroFb(null);}} aria-label={t.label}/>
+            <span style={{fontSize:13,color:'var(--text-2)'}}>{t.unit}</span>
+          </div>
+        ))}
+        <button className="btn-2" style={{marginTop:10}} onClick={checkNitro}>Check figures</button>
+        {nitroFb && <div className={'fb '+nitroFb.t} style={{marginTop:8}}>{nitroFb.m}</div>}
+      </div>
+      <div className="callout warn" style={{marginTop:'1rem'}}>Remember to upload your Excel file to the LMS assignment link before marking this section complete.</div>
+      {allOk&&!marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark complete</button>}
+      {!allOk && <div style={{fontSize:12,color:'var(--text-3)',marginTop:8}}>Complete the formula check, the two sourced-urea percent-change figures, and all three analytical questions (80+ characters each) to unlock completion. Excel upload is submitted via the LMS.</div>}
+    </div>
+  );
+}
+
+/* ============================================================
+   SECTION 4 — DRAGGABLE SUPPLY & DEMAND GRAPH
+   ============================================================ */
+
+/* --- TASK 2: Elasticity & pass-through ----------------------
+   Student selects one of three demand conditions (elastic /
+   moderate / inelastic). For the SAME fixed leftward supply
+   shift, a results panel reports price change, quantity change,
+   and the consumer vs producer share of the burden. Two check
+   questions confirm the incidence logic. */
+function ElasticityPassThrough({onDone, done}){
+  const [cond,setCond]=useState(()=>LS.get('elastCond','moderate'));
+  const [q1,setQ1]=useState(()=>LS.get('elastQ1',null));
+  const [q2,setQ2]=useState(()=>LS.get('elastQ2',null));
+  const [fb1,setFb1]=useState(null);
+  const [fb2,setFb2]=useState(null);
+
+  useEffect(()=>{LS.set('elastCond',cond)},[cond]);
+  useEffect(()=>{LS.set('elastQ1',q1)},[q1]);
+  useEffect(()=>{LS.set('elastQ2',q2)},[q2]);
+
+  const W=440,H=270,padL=50,padB=44,padT=14,padR=16;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const QMAX=20, PMAX=120;
+  const X=q=>padL+(q/QMAX)*plotW;
+  const Y=p=>padT+plotH-(p/PMAX)*plotH;
+
+  // Three demand conditions: slope around pivot (Qp=10,Pp=55). Small slope = flat = elastic.
+  const COND={
+    elastic:{slope:2.2, label:'Elastic demand'},
+    moderate:{slope:5,   label:'Moderate (≈unit) demand'},
+    inelastic:{slope:12, label:'Inelastic demand'},
+  };
+  const Qp=10, Pp=55, sSlope=5, sInt0=10, sInt1=40;
+  const slope=COND[cond].slope;
+  const dInt=Pp+slope*Qp;
+  const Dfn=q=>dInt-slope*q;
+  const S0=q=>sInt0+sSlope*q, S1=q=>sInt1+sSlope*q;
+  function visibleLine(fn){
+    const pts=[];
+    const pAt0=fn(0);
+    const delta=fn(1)-pAt0;
+    [0,QMAX].forEach(q=>{
+      const p=fn(q);
+      if(p>=0&&p<=PMAX)pts.push({q,p});
+    });
+    for(const p of [0,PMAX]){
+      if(Math.abs(delta)>1e-9){
+        const q=(p-pAt0)/delta;
+        if(q>=0&&q<=QMAX)pts.push({q,p});
+      }
+    }
+    pts.sort((a,b)=>a.q-b.q);
+    return [pts[0],pts[pts.length-1]];
+  }
+  const dLine=visibleLine(Dfn), s0Line=visibleLine(S0), s1Line=visibleLine(S1);
+  const q0=(dInt-sInt0)/(slope+sSlope), p0=S0(q0);
+  const q1c=(dInt-sInt1)/(slope+sSlope), p1=S1(q1c);
+  const dP=p1-p0, dQ=q1c-q0;
+  // burden split: with linear curves, consumer share of the cost increase ≈ Es/(Es+Ed).
+  // Use a qualitative mapping by condition for clarity.
+  const burden={
+    elastic:{price:'small',qty:'large',cons:'lower',prod:'higher'},
+    moderate:{price:'moderate',qty:'moderate',cons:'moderate',prod:'moderate'},
+    inelastic:{price:'large',qty:'small',cons:'higher',prod:'lower'},
+  }[cond];
+
+  function ask1(v){setQ1(v);setFb1(v==='inelastic'
+    ? {t:'correct',m:'Correct. For the same supply shift, inelastic demand forces the largest price increase — buyers cannot easily cut back, so the market clears mostly through price.'}
+    : {t:'wrong',m:'Not quite. Switch the toggle to inelastic and watch the price change: the steeper (inelastic) curve produces the biggest price jump.'});}
+  function ask2(v){setQ2(v);setFb2(v==='consumers_reduce'
+    ? {t:'correct',m:'Correct. With elastic demand, consumers cut purchases readily when price rises, so price cannot climb far. That limited pass-through leaves producers absorbing more of the cost increase as compressed margins.'}
+    : {t:'wrong',m:'Reconsider. When demand is elastic, the key is that consumers reduce quantity easily, which caps how much price can rise — shifting the burden onto producers.'});}
+
+  const bothChecks=q1==='inelastic'&&q2==='consumers_reduce';
+  const pill=(label,val,tone)=>(
+    <div style={{display:'flex',justifyContent:'space-between',gap:10,padding:'6px 0',borderBottom:'1px solid var(--border)',fontSize:13}}>
+      <span style={{color:'var(--text-2)'}}>{label}</span>
+      <span style={{fontWeight:600,color:tone||'var(--text)'}}>{val}</span>
+    </div>
+  );
+  const toneFor=v=>v==='large'||v==='higher'?'var(--coral-d)':v==='small'||v==='lower'?'var(--teal-d)':'var(--text)';
+
+  return (
+    <div style={{marginTop:'2rem',borderTop:'2px solid var(--border-2)',paddingTop:'1.25rem'}}>
+      <h3 style={{marginTop:0}}>Task 2 — Elasticity and pass-through</h3>
+      <div className="callout">The same leftward supply shift (S&#8320;&rarr;S&#8321;) plays out very differently depending on how elastic demand is. Switch between the three demand conditions and watch the price change, quantity change, and who bears the burden.</div>
+      <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'0 0 12px'}}>
+        {Object.entries(COND).map(([k,v])=>(
+          <button key={k} className={'ftab'+(cond===k?' active':'')} onClick={()=>setCond(k)} aria-pressed={cond===k}>{v.label}</button>
+        ))}
+      </div>
+      <div style={{display:'flex',gap:16,flexWrap:'wrap',alignItems:'flex-start'}}>
+        <div style={{flex:'1 1 300px',overflowX:'auto'}}>
+          <svg width={W} height={H} role="img" aria-label={'Supply-demand under '+COND[cond].label}>
+            <line x1={padL} y1={H-padB} x2={W-6} y2={H-padB} stroke="var(--text-2)" strokeWidth="1"/>
+            <line x1={padL} y1={H-padB} x2={padL} y2="8" stroke="var(--text-2)" strokeWidth="1"/>
+            <text x={W-4} y={H-padB+4} fontSize="11" fill="var(--text-2)" textAnchor="middle">Q</text>
+            <text x={padL} y="12" fontSize="11" fill="var(--text-2)" textAnchor="middle">P</text>
+            <line x1={X(s0Line[0].q)} y1={Y(s0Line[0].p)} x2={X(s0Line[1].q)} y2={Y(s0Line[1].p)} stroke="#bbb" strokeWidth="1.6" strokeDasharray="5 3"/>
+            <text x={X(s0Line[1].q)-2} y={Y(s0Line[1].p)-2} fontSize="11" fill="#aaa" textAnchor="end">S&#8320;</text>
+            <line x1={X(s1Line[0].q)} y1={Y(s1Line[0].p)} x2={X(s1Line[1].q)} y2={Y(s1Line[1].p)} stroke="#1D9E75" strokeWidth="2.2"/>
+            <text x={X(s1Line[1].q)+4} y={Y(s1Line[1].p)+12} fontSize="11" fill="#0F6E56">S&#8321;</text>
+            <line x1={X(dLine[0].q)} y1={Y(dLine[0].p)} x2={X(dLine[1].q)} y2={Y(dLine[1].p)} stroke="#378ADD" strokeWidth="2.4"/>
+            <text x={X(dLine[1].q)-2} y={Y(dLine[1].p)-4} fontSize="11" fill="#185FA5" textAnchor="end">D</text>
+            <circle cx={X(q0)} cy={Y(p0)} r="4.5" fill="#888"/>
+            <line x1={padL} y1={Y(p0)} x2={X(q0)} y2={Y(p0)} stroke="#888" strokeWidth="1" strokeDasharray="3 2"/>
+            <text x={X(q0)+6} y={Y(p0)+12} fontSize="10" fill="#666">E&#8320;</text>
+            <circle cx={X(q1c)} cy={Y(p1)} r="5" fill="#D85A30"/>
+            <line x1={padL} y1={Y(p1)} x2={X(q1c)} y2={Y(p1)} stroke="#D85A30" strokeWidth="1" strokeDasharray="3 2"/>
+            <text x={X(q1c)+6} y={Y(p1)-5} fontSize="10" fill="#993C1D">E&#8321;</text>
+            <line x1={padL-6} y1={Y(p0)} x2={padL-6} y2={Y(p1)} stroke="#D85A30" strokeWidth="2.5"/>
+            <text x={padL-9} y={(Y(p0)+Y(p1))/2+3} fontSize="10" fill="#993C1D" textAnchor="end">&Delta;P</text>
+          </svg>
+        </div>
+        <div style={{flex:'1 1 220px',background:'var(--surface-2)',borderRadius:'var(--radius)',padding:'12px 14px'}}>
+          <div style={{fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'0.04em',color:'var(--text-2)',marginBottom:8}}>Results panel</div>
+          {pill('Demand condition', COND[cond].label.replace(' demand',''))}
+          {pill('Price increase', burden.price+'  ·  ΔP +'+dP.toFixed(1), toneFor(burden.price))}
+          {pill('Quantity decrease', burden.qty+'  ·  ΔQ '+dQ.toFixed(1), toneFor(burden.qty))}
+          {pill('Consumer burden', burden.cons, toneFor(burden.cons))}
+          {pill('Producer burden', burden.prod, toneFor(burden.prod))}
+        </div>
+      </div>
+      <div style={{fontSize:13,color:'var(--text-2)',margin:'10px 0 1rem',lineHeight:1.6}}>
+        Incidence logic: more inelastic demand &rarr; consumers bear more of the shock through higher prices. More elastic demand &rarr; producers bear more, because consumers reduce quantity easily and limit the price increase. Pass-through depends on the relative elasticities of supply and demand.
+      </div>
+
+      <p style={{fontSize:14,fontWeight:600,marginBottom:6}}>Check 1. For the same supply shock, which demand condition creates the largest price increase?</p>
+      <div className="choices">
+        {[['elastic','Elastic demand'],['moderate','Moderate demand'],['inelastic','Inelastic demand']].map(([v,l])=>(
+          <button key={v} className={'cbtn'+(q1===v?(fb1?(v==='inelastic'?' correct':' wrong'):''):'')} style={q1===v&&!fb1?{borderColor:'var(--blue)',background:'var(--blue-l)'}:{}} onClick={()=>ask1(v)}>{l}</button>
+        ))}
+      </div>
+      {fb1 && <div className={'fb '+fb1.t} style={{marginTop:8}}>{fb1.m}</div>}
+
+      <p style={{fontSize:14,fontWeight:600,margin:'1rem 0 6px'}}>Check 2. When demand is elastic, why do producers absorb more of the shock?</p>
+      <div className="choices">
+        {[['consumers_reduce','Consumers reduce purchases easily, limiting the price increase and compressing producer margins'],['producers_choose','Producers voluntarily choose to lower their prices'],['govt','The government caps the price by law']].map(([v,l])=>(
+          <button key={v} className={'cbtn'+(q2===v?(fb2?(v==='consumers_reduce'?' correct':' wrong'):''):'')} style={q2===v&&!fb2?{borderColor:'var(--blue)',background:'var(--blue-l)'}:{}} onClick={()=>ask2(v)}>{l}</button>
+        ))}
+      </div>
+      {fb2 && <div className={'fb '+fb2.t} style={{marginTop:8}}>{fb2.m}</div>}
+
+      {bothChecks && !done && <button className="btn" onClick={onDone}>Task 2 complete &rarr;</button>}
+      {done && <div className="fb correct" style={{marginTop:8}}>Task 2 complete.</div>}
+    </div>
+  );
+}
+
+/* --- TASK 3: Consumer & producer surplus -------------------
+   Toggle shaded regions for CS/PS before and after the supply
+   shift. Conceptual (approximate triangles), with an explanation
+   panel and four incidence/welfare check questions. */
+function SurplusViz({onDone, done}){
+  const [show,setShow]=useState({csBefore:true,csAfter:false,psBefore:true,psAfter:false});
+  const [ans,setAns]=useState(()=>LS.get('surpAns',{q1:null,q2:null,q3:null,q4:null}));
+  const [fb,setFb]=useState({q1:null,q2:null,q3:null,q4:null});
+  useEffect(()=>{LS.set('surpAns',ans)},[ans]);
+  function tog(k){setShow(s=>({...s,[k]:!s[k]}));}
+
+  // Economy: D: P=100-5Q ; S0: P=10+5Q (E0=9,55) ; S1: P=40+5Q (E1=6,70)
+  const W=440,H=300,padL=48,padB=44,padT=14,padR=18;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const QMAX=20, PMAX=110;
+  const X=q=>padL+(q/QMAX)*plotW;
+  const Y=p=>padT+plotH-(p/PMAX)*plotH;
+  const D=q=>100-5*q, S0=q=>10+5*q, S1=q=>40+5*q;
+  const E0={q:9,p:55}, E1={q:6,p:70};
+
+  // surplus regions (triangles)
+  const csBefore=[[X(0),Y(100)],[X(E0.q),Y(E0.p)],[X(0),Y(E0.p)]].map(p=>p.join(',')).join(' ');
+  const csAfter =[[X(0),Y(100)],[X(E1.q),Y(E1.p)],[X(0),Y(E1.p)]].map(p=>p.join(',')).join(' ');
+  const psBefore=[[X(0),Y(10)],[X(E0.q),Y(E0.p)],[X(0),Y(E0.p)]].map(p=>p.join(',')).join(' ');
+  const psAfter =[[X(0),Y(40)],[X(E1.q),Y(E1.p)],[X(0),Y(E1.p)]].map(p=>p.join(',')).join(' ');
+
+  const QS=[
+    {key:'q1',q:'1. What happens to consumer surplus after the fertilizer cost shock?',
+     opts:[['dec','It decreases'],['inc','It increases'],['same','It stays the same']],correct:'dec',
+     ok:'Correct. Price rises and quantity falls, so the area between the demand curve and price shrinks — consumer surplus decreases.',
+     no:'Toggle "CS after" against "CS before": the after-triangle is clearly smaller. Consumer surplus decreases.'},
+    {key:'q2',q:'2. Why is the effect on producer surplus ambiguous?',
+     opts:[['amb','Higher crop prices help producers, but higher fertilizer costs raise marginal cost and compress margins'],['gain','Producers always gain because prices rose'],['loss','Producers always lose because quantity fell']],correct:'amb',
+     ok:'Correct. A higher output price helps on units still sold, but the higher marginal cost and lower volume work against producers — the net effect depends on magnitudes.',
+     no:'Not quite. The ambiguity comes from two opposing forces: a higher output price helps, while higher marginal cost and lower quantity hurt.'},
+    {key:'q3',q:'3. Which group bears more of the shock when demand is inelastic?',
+     opts:[['cons','Consumers'],['prod','Producers'],['none','Neither']],correct:'cons',
+     ok:'Correct. Inelastic demand means buyers cannot cut back, so price rises a lot and consumers bear more of the burden.',
+     no:'Recall Task 2: inelastic demand concentrates the adjustment in price, so consumers bear more.'},
+    {key:'q4',q:'4. Which group bears more of the shock when demand is elastic?',
+     opts:[['prod','Producers'],['cons','Consumers'],['none','Neither']],correct:'prod',
+     ok:'Correct. Elastic demand limits how far price can rise, so producers absorb more through compressed margins.',
+     no:'Recall Task 2: when demand is elastic, consumers cut back easily, capping the price rise and shifting burden to producers.'},
+  ];
+  function answer(k,v,correct,okMsg,noMsg){
+    setAns(a=>({...a,[k]:v}));
+    setFb(f=>({...f,[k]:v===correct?{t:'correct',m:okMsg}:{t:'wrong',m:noMsg}}));
+  }
+  const allRight=QS.every(x=>ans[x.key]===x.correct);
+
+  const toggleBtn=(k,label,color)=>(
+    <button onClick={()=>tog(k)} aria-pressed={show[k]}
+      style={{background:show[k]?color.bg:'var(--surface)',border:'1px solid '+(show[k]?color.bd:'var(--border-2)'),color:show[k]?color.tx:'var(--text)',borderRadius:'var(--radius)',padding:'7px 12px',cursor:'pointer',fontSize:13,fontFamily:'inherit'}}>
+      {show[k]?'\u2713 ':''}{label}
+    </button>
+  );
+
+  return (
+    <div style={{marginTop:'2rem',borderTop:'2px solid var(--border-2)',paddingTop:'1.25rem'}}>
+      <h3 style={{marginTop:0}}>Task 3 — Consumer &amp; producer surplus</h3>
+      <div className="callout">Toggle the shaded regions to compare welfare before and after the supply shift. Consumer surplus is the area under demand and above price; producer surplus is the area above the supply curve and below price.</div>
+      <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>
+        {toggleBtn('csBefore','CS before',{bg:'#E6F1FB',bd:'#185FA5',tx:'#0C447C'})}
+        {toggleBtn('csAfter','CS after',{bg:'#E6F1FB',bd:'#185FA5',tx:'#0C447C'})}
+        {toggleBtn('psBefore','PS before',{bg:'#E1F5EE',bd:'#0F6E56',tx:'#085041'})}
+        {toggleBtn('psAfter','PS after',{bg:'#E1F5EE',bd:'#0F6E56',tx:'#085041'})}
+      </div>
+      <div style={{overflowX:'auto'}}>
+        <svg width={W} height={H} role="img" aria-label="Consumer and producer surplus before and after the supply shift">
+          {[0,20,40,60,80,100].map(p=>(<g key={'p'+p}><line x1={padL} y1={Y(p)} x2={W-padR} y2={Y(p)} stroke="var(--border)" strokeWidth="1"/><text x={padL-6} y={Y(p)+3} fontSize="10" fill="var(--text-2)" textAnchor="end">{p}</text></g>))}
+          {[0,4,8,12,16,20].map(q=>(<text key={'q'+q} x={X(q)} y={H-padB+14} fontSize="10" fill="var(--text-2)" textAnchor="middle">{q}</text>))}
+          <line x1={padL} y1={H-padB} x2={W-6} y2={H-padB} stroke="var(--text-2)" strokeWidth="1"/>
+          <line x1={padL} y1={H-padB} x2={padL} y2="8" stroke="var(--text-2)" strokeWidth="1"/>
+          <text x={W-4} y={H-padB+4} fontSize="11" fill="var(--text-2)" textAnchor="middle">Q</text>
+          <text x={padL} y="12" fontSize="11" fill="var(--text-2)" textAnchor="middle">P</text>
+          {show.csBefore && <polygon points={csBefore} fill="#378ADD" opacity="0.16"/>}
+          {show.csAfter && <polygon points={csAfter} fill="#185FA5" opacity="0.30"/>}
+          {show.psBefore && <polygon points={psBefore} fill="#1D9E75" opacity="0.16"/>}
+          {show.psAfter && <polygon points={psAfter} fill="#0F6E56" opacity="0.32"/>}
+          <line x1={X(0)} y1={Y(D(0))} x2={X(20)} y2={Y(D(20))} stroke="#378ADD" strokeWidth="2.4"/>
+          <text x={X(20)-2} y={Y(D(20))+12} fontSize="11" fill="#185FA5" textAnchor="end">D</text>
+          <line x1={X(0)} y1={Y(S0(0))} x2={X(18)} y2={Y(S0(18))} stroke="#bbb" strokeWidth="1.8" strokeDasharray="5 3"/>
+          <text x={X(18)} y={Y(S0(18))-3} fontSize="11" fill="#aaa">S&#8320;</text>
+          <line x1={X(0)} y1={Y(S1(0))} x2={X(14)} y2={Y(S1(14))} stroke="#1D9E75" strokeWidth="2.2"/>
+          <text x={X(14)} y={Y(S1(14))-3} fontSize="11" fill="#0F6E56">S&#8321;</text>
+          <circle cx={X(E0.q)} cy={Y(E0.p)} r="4.5" fill="#888"/><text x={X(E0.q)+6} y={Y(E0.p)+13} fontSize="10" fill="#666">E&#8320;(9,55)</text>
+          <circle cx={X(E1.q)} cy={Y(E1.p)} r="5" fill="#D85A30"/><text x={X(E1.q)+6} y={Y(E1.p)-5} fontSize="10" fill="#993C1D">E&#8321;(6,70)</text>
+        </svg>
+      </div>
+      <div className="callout neutral" style={{marginTop:'0.5rem'}}>
+        <ul style={{paddingLeft:'1.1rem',margin:0,lineHeight:1.7,fontSize:13.5}}>
+          <li>Consumer surplus decreases after the shock — price rises and quantity falls.</li>
+          <li>Producer surplus is ambiguous — producers get a higher output price but face higher production costs.</li>
+          <li>High-nitrogen producers may see margin compression even though crop prices rose.</li>
+          <li>Producers with lower fertilizer exposure may be less harmed, or may benefit from the higher output price.</li>
+        </ul>
+      </div>
+      <div className="callout" style={{marginTop:'1.25rem'}}>
+        <p style={{fontWeight:700,margin:'0 0 5px',fontSize:14.5}}>A worked example — same price rise, opposite results</p>
+        <p style={{fontSize:13.5,margin:'0 0 12px',color:'var(--text-2)',lineHeight:1.6}}>Before the shock, corn sells for <b>$5.00 a bushel</b>. The fertilizer shock pushes the price up to <b>$6.00</b> — a <b>+$1.00</b> gain that <i>every</i> grower receives. But the higher fertilizer cost lands differently depending on how much nitrogen each grower buys:</p>
+        <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+          <div style={{flex:'1 1 220px',border:'1px solid var(--border-2)',borderRadius:'var(--radius)',padding:'11px 13px',borderLeft:'3px solid #993C1D'}}>
+            <p style={{fontWeight:700,fontSize:13.5,margin:'0 0 6px'}}>Farmer A — heavy nitrogen user</p>
+            <p style={{fontSize:13,margin:'2px 0',color:'#0F6E56'}}>+$1.00 from the higher price</p>
+            <p style={{fontSize:13,margin:'2px 0',color:'#993C1D'}}>&minus;$1.20 in extra fertilizer cost</p>
+            <p style={{fontSize:13.5,margin:'7px 0 0',fontWeight:700,color:'#993C1D'}}>&asymp; &minus;$0.20 a bushel &rarr; worse off</p>
+          </div>
+          <div style={{flex:'1 1 220px',border:'1px solid var(--border-2)',borderRadius:'var(--radius)',padding:'11px 13px',borderLeft:'3px solid #0F6E56'}}>
+            <p style={{fontWeight:700,fontSize:13.5,margin:'0 0 6px'}}>Farmer B — light nitrogen user</p>
+            <p style={{fontSize:12,margin:'0 0 6px',color:'var(--text-3)'}}>(manure, legume rotation, carryover stock)</p>
+            <p style={{fontSize:13,margin:'2px 0',color:'#0F6E56'}}>+$1.00 from the higher price</p>
+            <p style={{fontSize:13,margin:'2px 0',color:'#993C1D'}}>&minus;$0.30 in extra fertilizer cost</p>
+            <p style={{fontSize:13.5,margin:'7px 0 0',fontWeight:700,color:'#0F6E56'}}>&asymp; +$0.70 a bushel &rarr; better off</p>
+          </div>
+        </div>
+        <p style={{fontSize:13.5,margin:'12px 0 0',color:'var(--text-2)',lineHeight:1.6}}><b>The takeaway:</b> the price increase helps both growers equally — the cost increase hurts each one differently. A fertilizer shock can lift one farmer&rsquo;s surplus while shrinking another&rsquo;s, so the overall effect on producer surplus is ambiguous: it depends on who you are and how exposed your costs are.</p>
+      </div>
+      {QS.map(x=>(
+        <div key={x.key} style={{marginTop:'1rem'}}>
+          <p style={{fontSize:14,fontWeight:600,marginBottom:6}}>{x.q}</p>
+          <div className="choices">
+            {x.opts.map(([v,l])=>(
+              <button key={v} className={'cbtn'+(ans[x.key]===v?(fb[x.key]?(v===x.correct?' correct':' wrong'):''):'')} style={ans[x.key]===v&&!fb[x.key]?{borderColor:'var(--blue)',background:'var(--blue-l)'}:{}} onClick={()=>answer(x.key,v,x.correct,x.ok,x.no)}>{l}</button>
+            ))}
+          </div>
+          {fb[x.key] && <div className={'fb '+fb[x.key].t} style={{marginTop:6}}>{fb[x.key].m}</div>}
+        </div>
+      ))}
+      {allRight && !done && <button className="btn" onClick={onDone}>Task 3 complete &rarr;</button>}
+      {done && <div className="fb correct" style={{marginTop:8}}>Task 3 complete.</div>}
+    </div>
+  );
+}
+
+
+function SupplyDemandGraph({onComplete,alreadyDone}){
+  const svgRef=useRef(null);
+  const svgRef2=useRef(null);
+  // Task 1 state
+  const [supplyOffset,setSupplyOffset]=useState(0);
+  const dragRef=useRef({active:false,startX:0,startOffset:0});
+  const [gFb,setGFb]=useState(null);
+  const [task1Done,setTask1Done]=useState(()=>LS.get('sdTask1',false));
+  // Task 4 (double shift) state
+  const [supplyOffset2,setSupplyOffset2]=useState(0);
+  const [demandOffset2,setDemandOffset2]=useState(0);
+  const dragRef2=useRef({active:false,which:null,startX:0,startSupply:0,startDemand:0});
+  const [g2Fb,setG2Fb]=useState(null);
+  const [task4Done,setTask4Done]=useState(()=>LS.get('sdTask4',false));
+  const savedCaseViews=LS.get('sdCaseViews',{A:false,B:false});
+  const [viewedCaseA,setViewedCaseA]=useState(()=>LS.get('sdViewedCaseA',!!savedCaseViews.A));
+  const [viewedCaseB,setViewedCaseB]=useState(()=>LS.get('sdViewedCaseB',!!savedCaseViews.B));
+  // Double-shift questions: dsq[0..2] multiple-choice, dsq[3] written ambiguity explanation
+  const [dsq,setDsq]=useState(()=>{
+    const saved=LS.get('sdDsq',[null,null,null,'']);
+    // migrate any old 5-slot array safely
+    return [saved[0]??null,saved[1]??null,saved[2]??null,(typeof saved[3]==='string'?saved[3]:'')];
+  });
+  const [dsqFb,setDsqFb]=useState([null,null,null,null]);
+  // Task 2 (elasticity) & Task 3 (surplus) completion flags
+  const [task2Done,setTask2Done]=useState(()=>LS.get('sdTask2',false));
+  const [task3Done,setTask3Done]=useState(()=>LS.get('sdTask3',false));
+  // Synthesis written response
+  const [resp,setResp]=useState(()=>LS.get('sdResp',''));
+  const [marked,setMarked]=useState(alreadyDone);
+
+  useEffect(()=>{LS.set('sdResp',resp)},[resp]);
+  useEffect(()=>{LS.set('sdTask1',task1Done)},[task1Done]);
+  useEffect(()=>{LS.set('sdTask2',task2Done)},[task2Done]);
+  useEffect(()=>{LS.set('sdTask3',task3Done)},[task3Done]);
+  useEffect(()=>{LS.set('sdTask4',task4Done)},[task4Done]);
+  useEffect(()=>{LS.set('sdViewedCaseA',viewedCaseA)},[viewedCaseA]);
+  useEffect(()=>{LS.set('sdViewedCaseB',viewedCaseB)},[viewedCaseB]);
+  useEffect(()=>{LS.set('sdDsq',dsq)},[dsq]);
+
+  const W=440,H=290,pad=50,dataW=10,dataH=10;
+  const sx=dx=>pad+dx*(W-2*pad)/dataW;
+  const sy=dy=>H-pad-dy*(H-2*pad)/dataH;
+  const clampO=v=>Math.max(-3,Math.min(3,v));
+  function clientX(e){return e.touches?e.touches[0].clientX:e.clientX;}
+
+  function sPts(off){return [[sx(1+off),sy(1)],[sx(5.5+off),sy(9)]].map(p=>p.join(',')).join(' ');}
+  function dPts(off){return [[sx(1+off),sy(9)],[sx(9+off),sy(1)]].map(p=>p.join(',')).join(' ');}
+  function eq(soff,doff){
+    const m1=(9-1)/(5.5-1), b1=1-m1*(1+soff);
+    const m2=(1-9)/(9-1), b2=9-m2*(1+doff);
+    const xe=(b2-b1)/(m1-m2);
+    const ye=m1*xe+b1;
+    return {x:sx(xe),y:sy(ye)};
+  }
+
+  /* ---- Task 1 drag (supply only) ---- */
+  function down1(e){
+    e.preventDefault();
+    const rect=svgRef.current.getBoundingClientRect();
+    dragRef.current={active:true,startX:clientX(e)-rect.left,startOffset:supplyOffset};
+    setGFb(null);
+  }
+  useEffect(()=>{
+    function mv(e){
+      if(!dragRef.current.active)return;
+      const rect=svgRef.current.getBoundingClientRect();
+      const dxData=((clientX(e)-rect.left)-dragRef.current.startX)*dataW/(W-2*pad);
+      setSupplyOffset(clampO(dragRef.current.startOffset+dxData));
+    }
+    function up(){dragRef.current.active=false;}
+    window.addEventListener('mousemove',mv);window.addEventListener('mouseup',up);
+    window.addEventListener('touchmove',mv,{passive:true});window.addEventListener('touchend',up);
+    return()=>{window.removeEventListener('mousemove',mv);window.removeEventListener('mouseup',up);window.removeEventListener('touchmove',mv);window.removeEventListener('touchend',up);};
+  },[]);
+
+  function checkShift1(){
+    if(supplyOffset<=-1){setGFb({t:'correct',m:'Correct. You shifted supply left (S\u2080 \u2192 S\u2081), reflecting higher production costs. Equilibrium price rises and quantity falls.'});setTask1Done(true);}
+    else if(supplyOffset>=1){setGFb({t:'wrong',m:'Supply shifted right — that implies lower production costs. A fertilizer price spike raises costs, moving supply left. Try again.'});}
+    else{setGFb({t:'warn',m:'The shift is too small. Drag the supply curve further left to represent a significant cost shock.'});}
+  }
+
+  /* ---- Task 2 drag (supply + demand) ---- */
+  function down2(which,e){
+    e.preventDefault();e.stopPropagation();
+    const rect=svgRef2.current.getBoundingClientRect();
+    dragRef2.current={active:true,which,startX:clientX(e)-rect.left,startSupply:supplyOffset2,startDemand:demandOffset2};
+    setG2Fb(null);
+  }
+  useEffect(()=>{
+    function mv(e){
+      if(!dragRef2.current.active)return;
+      const rect=svgRef2.current.getBoundingClientRect();
+      const dxData=((clientX(e)-rect.left)-dragRef2.current.startX)*dataW/(W-2*pad);
+      if(dragRef2.current.which==='supply')setSupplyOffset2(clampO(dragRef2.current.startSupply+dxData));
+      else setDemandOffset2(clampO(dragRef2.current.startDemand+dxData));
+    }
+    function up(){dragRef2.current.active=false;}
+    window.addEventListener('mousemove',mv);window.addEventListener('mouseup',up);
+    window.addEventListener('touchmove',mv,{passive:true});window.addEventListener('touchend',up);
+    return()=>{window.removeEventListener('mousemove',mv);window.removeEventListener('mouseup',up);window.removeEventListener('touchmove',mv);window.removeEventListener('touchend',up);};
+  },[]);
+
+  function checkShift2(){
+    const sl=supplyOffset2<=-1, dr=demandOffset2>=1;
+    if(sl&&dr){setG2Fb({t:'correct',m:'Step 1 complete. Supply left and demand right both push price up, so price rises unambiguously. Quantity is ambiguous until you compare the dominance cases.'});setTask4Done(true);}
+    else if(!sl&&!dr){setG2Fb({t:'warn',m:'Neither curve has moved enough. Drag supply left and demand right to model the combined shock.'});}
+    else if(!sl){setG2Fb({t:'wrong',m:'Demand is moving, but supply is not shifted left enough. The fertilizer cost shock still shifts supply left — drag it further.'});}
+    else{setG2Fb({t:'wrong',m:'Supply is shifted left, but you need to shift demand right to capture the simultaneous demand increase (ethanol, exports, or feed).'});}
+  }
+
+  function showCase(which){
+    if(which==='A'){
+      setSupplyOffset2(-2.5);
+      setDemandOffset2(1);
+      setViewedCaseA(true);
+      setG2Fb({t:'correct',m:'Case A shown: the supply contraction is larger than the demand increase. Price rises and quantity falls.'});
+    }else{
+      setSupplyOffset2(-1);
+      setDemandOffset2(2.5);
+      setViewedCaseB(true);
+      setG2Fb({t:'correct',m:'Case B shown: the demand increase is larger than the supply contraction. Price rises and quantity rises.'});
+    }
+  }
+
+  function setDsqAns(i,v){setDsq(p=>{const n=[...p];n[i]=v;return n});}
+  function checkDsq(){
+    const correct=[2,1,0]; // dsq[0]=price rises unambiguously; dsq[1]=quantity ambiguous; dsq[2]=why
+    const nb=[null,null,null,null];
+    [0,1,2].forEach(i=>{ nb[i]= (dsq[i]===null||dsq[i]===undefined)?{t:'warn',m:'Select an answer.'}:(dsq[i]===correct[i]?{t:'correct',m:'Correct.'}:{t:'wrong',m:'Reconsider.'}); });
+    nb[3]= (dsq[3]||'').trim().length>60?{t:'correct',m:'Saved.'}:{t:'warn',m:'Write at least a couple of sentences explaining why quantity is ambiguous.'};
+    setDsqFb(nb);
+  }
+
+  const eq1_0=eq(0,0), eq1_1=eq(supplyOffset,0);
+  const shifted1=Math.abs(supplyOffset)>0.15;
+  const eq2_0=eq(0,0), eq2_1=eq(supplyOffset2,demandOffset2);
+  const shifted2=Math.abs(supplyOffset2)>0.15||Math.abs(demandOffset2)>0.15;
+
+  // double-shift complete: shifts shown (task4Done set on checkShift2) + 3 MC correct + written long enough
+  const dsqMcRight = [0,1,2].every(i=>dsqFb[i]&&dsqFb[i].t==='correct');
+  const dsqWritten = (dsq[3]||'').trim().length>60;
+  const dsqAllRight = dsqMcRight && dsqWritten;
+  const bothCasesViewed = viewedCaseA && viewedCaseB;
+  const doubleShiftComplete = task4Done && bothCasesViewed && dsqAllRight;
+
+  // synthesis must use the required econ terms (apostrophes/possessives normalized away)
+  const REQUIRED_TERMS=[
+    {label:'marginal cost',accept:['marginal cost']},
+    {label:'supply shift',accept:['supply shift','shift in supply','shift the supply','supply curve shift','supply shifts','supply shifting','supply moves left','supply curve left']},
+    {label:'elasticity',accept:['elasticity','elastic','inelastic']},
+    {label:'pass-through',accept:['pass-through','pass through','passthrough']},
+    {label:'consumer surplus',accept:['consumer surplus','consumers surplus']},
+    {label:'producer surplus',accept:['producer surplus','producers surplus']},
+  ];
+  const respNorm=resp.toLowerCase().replace(/[’']/g,'');  // "consumers' surplus" -> "consumers surplus"
+  const missingTerms=REQUIRED_TERMS.filter(t=>!t.accept.some(a=>respNorm.includes(a))).map(t=>t.label);
+  const synthesisOk=resp.trim().length>120 && missingTerms.length===0;
+
+  const canComplete = task1Done && task2Done && task3Done && doubleShiftComplete && synthesisOk;
+
+  const DSQ=[
+    {q:'In the double-shift case, what happens to price?',opts:['Price falls','Price is ambiguous','Price rises unambiguously']},
+    {q:'In the double-shift case, what happens to quantity?',opts:['Quantity rises unambiguously','Quantity is ambiguous','Quantity falls unambiguously']},
+    {q:'Why is quantity ambiguous?',opts:['Supply shifting left reduces quantity while demand shifting right increases it; the net depends on which shift is larger','Because price never changes','Because demand shifted left, not right']},
+  ];
+
+
+  if(marked) return <div className="card"><div className="stag">Section 4 — ~55–60 min</div><h2>Move the Market</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+
+  return (
+    <div className="card">
+      <div className="stag">Section 4 — ~55–60 min</div>
+      <h2>Move the Market</h2>
+
+      <h3 style={{marginTop:0}}>Task 1 — The fertilizer cost shock</h3>
+      <div className="callout">The Strait of Hormuz disruption raises urea and ammonia prices and adds shipping uncertainty, pushing up corn production costs for high-nitrogen operations before planting. Treat this as an input-cost shock to the corn market and drag the supply curve to show the effect.</div>
+      <div className="drag-hint">Drag the green supply curve, then click &ldquo;Check my shift.&rdquo;</div>
+      <div style={{overflowX:'auto'}}>
+        <svg ref={svgRef} width={W} height={H} role="img" aria-label="Draggable supply and demand diagram" style={{display:'block',touchAction:'none',cursor:'grab'}} onMouseDown={down1} onTouchStart={down1}>
+          <defs><marker id="arrA" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="var(--text-2)"/></marker></defs>
+          <line x1={pad} y1={H-pad} x2={W-8} y2={H-pad} stroke="var(--text-2)" strokeWidth="1" markerEnd="url(#arrA)"/>
+          <line x1={pad} y1={H-pad} x2={pad} y2="8" stroke="var(--text-2)" strokeWidth="1" markerEnd="url(#arrA)"/>
+          <text x={W-6} y={H-pad+4} fontSize="11" fill="var(--text-2)" textAnchor="middle">Q</text>
+          <text x={pad} y="12" fontSize="11" fill="var(--text-2)" textAnchor="middle">P</text>
+          <polyline points={dPts(0)} fill="none" stroke="#378ADD" strokeWidth="2"/>
+          <text x={sx(9)+5} y={sy(1)} fontSize="11" fill="#185FA5">D</text>
+          {shifted1 && <polyline points={sPts(0)} fill="none" stroke="#bbb" strokeWidth="1.5" strokeDasharray="5 3"/>}
+          {shifted1 && <text x={sx(5.5)+5} y={sy(9)-3} fontSize="11" fill="#aaa">S&#8320;</text>}
+          <polyline points={sPts(supplyOffset)} fill="none" stroke="#1D9E75" strokeWidth="2.5"/>
+          <text x={sx(5.5+supplyOffset)+5} y={sy(9)-3} fontSize="11" fill="#0F6E56">{shifted1?'S\u2081':'S\u2080  \u2190 drag'}</text>
+          {shifted1 && <g><circle cx={eq1_0.x} cy={eq1_0.y} r="4" fill="#aaa"/><text x={eq1_0.x+6} y={eq1_0.y-4} fontSize="10" fill="#999">E&#8320;</text></g>}
+          <circle cx={eq1_1.x} cy={eq1_1.y} r="5" fill="#1D9E75"/>
+          <line x1={eq1_1.x} y1={H-pad} x2={eq1_1.x} y2={eq1_1.y} stroke="#1D9E75" strokeWidth="1" strokeDasharray="3 2"/>
+          <line x1={pad} y1={eq1_1.y} x2={eq1_1.x} y2={eq1_1.y} stroke="#1D9E75" strokeWidth="1" strokeDasharray="3 2"/>
+          <text x={eq1_1.x+6} y={eq1_1.y-4} fontSize="10" fill="#0F6E56">{shifted1?'E\u2081':'E\u2080'}</text>
+          {task1Done && <g>
+            <text x={pad-4} y={eq1_1.y} fontSize="10" fill="#D85A30" textAnchor="end">P&#8321;&uarr;</text>
+            <text x={eq1_1.x} y={H-pad+14} fontSize="10" fill="#D85A30" textAnchor="middle">Q&#8321;&darr;</text>
+          </g>}
+        </svg>
+      </div>
+      <div style={{display:'flex',gap:8,marginTop:10,flexWrap:'wrap'}}>
+        <button className="btn" style={{marginTop:0}} onClick={checkShift1}>Check my shift</button>
+        <button className="btn-2" style={{marginTop:0}} onClick={()=>{setSupplyOffset(0);setGFb(null);setTask1Done(false);}}>Reset</button>
+      </div>
+      {gFb && <div className={'fb '+gFb.t} style={{marginTop:8}}>{gFb.m}</div>}
+      {task1Done && <div className="callout success" style={{marginTop:'1rem'}}>Baseline established: fertilizer price increase &rarr; marginal cost rises &rarr; corn supply shifts left &rarr; equilibrium price rises (P&#8321; &gt; P&#8320;), equilibrium quantity falls (Q&#8321; &lt; Q&#8320;).</div>}
+
+      {/* TASK 2 — ELASTICITY & PASS-THROUGH */}
+      {task1Done && <ElasticityPassThrough onDone={()=>setTask2Done(true)} done={task2Done}/>}
+
+      {/* TASK 3 — CONSUMER & PRODUCER SURPLUS */}
+      {task2Done && <SurplusViz onDone={()=>setTask3Done(true)} done={task3Done}/>}
+
+      {/* TASK 4 — DOUBLE SHIFT CHALLENGE */}
+      {task3Done && <div style={{marginTop:'2rem',borderTop:'2px solid var(--border-2)',paddingTop:'1.25rem'}}>
+        <h3 style={{marginTop:0}}>Task 4 — Double-shift challenge</h3>
+        <div className="callout warn">Now two things happen at once: the Hormuz shock raises fertilizer costs (supply shifts left) while strong global corn, feed, and ethanol demand grows (demand shifts right). First create the general double shift. Then compare two dominance cases. If the supply contraction dominates, quantity falls; if the demand increase dominates, quantity rises. Price rises in both cases.</div>
+        <h4 style={{fontSize:15,margin:'1rem 0 0.35rem'}}>Step 1 — Show the general double shift</h4>
+        <div className="drag-hint">Drag the green supply curve and the blue demand curve independently. Then click &ldquo;Check double shift.&rdquo;</div>
+        <div style={{overflowX:'auto'}}>
+          <svg ref={svgRef2} width={W} height={H} role="img" aria-label="Double-shift supply and demand diagram" style={{display:'block',touchAction:'none'}}>
+            <defs><marker id="arrB" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="var(--text-2)"/></marker></defs>
+            <line x1={pad} y1={H-pad} x2={W-8} y2={H-pad} stroke="var(--text-2)" strokeWidth="1" markerEnd="url(#arrB)"/>
+            <line x1={pad} y1={H-pad} x2={pad} y2="8" stroke="var(--text-2)" strokeWidth="1" markerEnd="url(#arrB)"/>
+            <text x={W-6} y={H-pad+4} fontSize="11" fill="var(--text-2)" textAnchor="middle">Q</text>
+            <text x={pad} y="12" fontSize="11" fill="var(--text-2)" textAnchor="middle">P</text>
+            {shifted2 && <polyline points={sPts(0)} fill="none" stroke="#bbb" strokeWidth="1.5" strokeDasharray="5 3"/>}
+            {shifted2 && <polyline points={dPts(0)} fill="none" stroke="#bbb" strokeWidth="1.5" strokeDasharray="5 3"/>}
+            <polyline points={dPts(demandOffset2)} fill="none" stroke="#378ADD" strokeWidth="2.5"/>
+            <polyline points={dPts(demandOffset2)} fill="none" stroke="transparent" strokeWidth="16" style={{cursor:'grab'}} onMouseDown={e=>down2('demand',e)} onTouchStart={e=>down2('demand',e)}/>
+            <text x={sx(9+demandOffset2)+5} y={sy(1)} fontSize="11" fill="#185FA5">{Math.abs(demandOffset2)>0.15?'D\u2081':'D\u2080'}</text>
+            <polyline points={sPts(supplyOffset2)} fill="none" stroke="#1D9E75" strokeWidth="2.5"/>
+            <polyline points={sPts(supplyOffset2)} fill="none" stroke="transparent" strokeWidth="16" style={{cursor:'grab'}} onMouseDown={e=>down2('supply',e)} onTouchStart={e=>down2('supply',e)}/>
+            <text x={sx(5.5+supplyOffset2)+5} y={sy(9)-3} fontSize="11" fill="#0F6E56">{Math.abs(supplyOffset2)>0.15?'S\u2081':'S\u2080'}</text>
+            {shifted2 && <g><circle cx={eq2_0.x} cy={eq2_0.y} r="4" fill="#aaa"/><text x={eq2_0.x+6} y={eq2_0.y+12} fontSize="10" fill="#999">E&#8320;</text></g>}
+            <circle cx={eq2_1.x} cy={eq2_1.y} r="5" fill="#534AB7"/>
+            <line x1={eq2_1.x} y1={H-pad} x2={eq2_1.x} y2={eq2_1.y} stroke="#534AB7" strokeWidth="1" strokeDasharray="3 2"/>
+            <line x1={pad} y1={eq2_1.y} x2={eq2_1.x} y2={eq2_1.y} stroke="#534AB7" strokeWidth="1" strokeDasharray="3 2"/>
+            <text x={eq2_1.x+6} y={eq2_1.y-4} fontSize="10" fill="#3C3489">{shifted2?'E\u2081':'E\u2080'}</text>
+          </svg>
+        </div>
+        <div style={{display:'flex',gap:8,marginTop:10,flexWrap:'wrap'}}>
+          <button className="btn" style={{marginTop:0}} onClick={checkShift2}>Check double shift</button>
+          <button className="btn-2" style={{marginTop:0}} onClick={()=>{setSupplyOffset2(0);setDemandOffset2(0);setG2Fb(null);setTask4Done(false);setViewedCaseA(false);setViewedCaseB(false);}}>Reset</button>
+        </div>
+        {g2Fb && <div className={'fb '+g2Fb.t} style={{marginTop:8}}>{g2Fb.m}</div>}
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:8,marginTop:10,fontSize:13}}>
+          {[['General double shift',task4Done],['Case A viewed',viewedCaseA],['Case B viewed',viewedCaseB]].map(([label,done])=>(
+            <div key={label} style={{background:'var(--surface-2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'8px 10px',display:'flex',justifyContent:'space-between',gap:8}}>
+              <span>{label}</span><strong style={{color:done?'var(--teal-d)':'var(--text-3)'}}>{done?'complete':'incomplete'}</strong>
+            </div>
+          ))}
+        </div>
+
+        {task4Done && <div style={{marginTop:'1.25rem'}}>
+          <h4 style={{fontSize:15,margin:'0 0 0.35rem'}}>Step 2 — Compare two dominance cases</h4>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:12,marginBottom:'1rem'}}>
+            <div style={{background:'var(--surface-2)',borderRadius:'var(--radius)',padding:'12px 14px'}}>
+              <div style={{fontWeight:600,marginBottom:6}}>Case A — supply contraction dominates</div>
+              <div style={{fontSize:13,color:'var(--text-2)',lineHeight:1.6}}>The leftward supply shift is larger than the rightward demand shift.<br/><strong style={{color:'var(--coral-d)'}}>Price rises</strong> &middot; <strong style={{color:'var(--coral-d)'}}>quantity falls</strong></div>
+              <button className="btn-2" style={{marginTop:10}} onClick={()=>showCase('A')}>{viewedCaseA?'Viewed Case A':'Case A: Supply contraction dominates'}</button>
+            </div>
+            <div style={{background:'var(--surface-2)',borderRadius:'var(--radius)',padding:'12px 14px'}}>
+              <div style={{fontWeight:600,marginBottom:6}}>Case B — demand increase dominates</div>
+              <div style={{fontSize:13,color:'var(--text-2)',lineHeight:1.6}}>The rightward demand shift is larger than the leftward supply shift.<br/><strong style={{color:'var(--teal-d)'}}>Price rises</strong> &middot; <strong style={{color:'var(--teal-d)'}}>quantity rises</strong></div>
+              <button className="btn-2" style={{marginTop:10}} onClick={()=>showCase('B')}>{viewedCaseB?'Viewed Case B':'Case B: Demand increase dominates'}</button>
+            </div>
+          </div>
+          {!bothCasesViewed && <div className="fb warn" style={{marginTop:8}}>View both Case A and Case B to unlock the double-shift questions.</div>}
+          {bothCasesViewed && <>
+          <p style={{fontSize:14,fontWeight:600,marginBottom:8}}>Answer the double-shift questions:</p>
+          {DSQ.map((d,i)=>(
+            <div key={i} style={{marginBottom:12}}>
+              <p style={{fontSize:14,marginBottom:6}}>{(i+1)+'. '+d.q}</p>
+              <div className="choices">
+                {d.opts.map((o,oi)=>(
+                  <button key={oi} className={'cbtn'+(dsq[i]===oi?(dsqFb[i]?(dsqFb[i].t==='correct'?' correct':' wrong'):''):'')}
+                    style={dsq[i]===oi&&!dsqFb[i]?{borderColor:'var(--blue)',background:'var(--blue-l)'}:{}}
+                    onClick={()=>setDsqAns(i,oi)}>{o}</button>
+                ))}
+              </div>
+              {dsqFb[i] && <div className={'fb '+dsqFb[i].t} style={{marginTop:6}}>{dsqFb[i].m}</div>}
+            </div>
+          ))}
+          <p style={{fontSize:14,marginBottom:6}}>4. Why is the quantity effect ambiguous? Explain in your own words.</p>
+          <textarea className="tarea" value={dsq[3]||''} onChange={e=>setDsqAns(3,e.target.value)} placeholder="Explain how the relative size of the two shifts determines whether quantity rises, falls, or stays the same."/>
+          {dsqFb[3] && <div className={'fb '+dsqFb[3].t} style={{marginTop:6}}>{dsqFb[3].m}</div>}
+          <button className="btn-2" style={{marginTop:10}} onClick={checkDsq}>Check answers</button>
+          {dsqAllRight && <div className="callout success" style={{marginTop:'1rem'}}>Conclusion: price rises unambiguously because both shifts push price upward. Quantity is ambiguous because the supply shift lowers quantity while the demand shift raises it — the net effect depends on which shift is larger (Case A vs Case B).</div>}
+          </>}
+        </div>}
+      </div>}
+
+      {/* SYNTHESIS */}
+      {doubleShiftComplete && <div style={{marginTop:'1.5rem',borderTop:'1px solid var(--border)',paddingTop:'1.25rem'}}>
+        <label style={{fontSize:14,display:'block',marginBottom:5,fontWeight:600}}>Synthesis</label>
+        <p style={{fontSize:14,color:'var(--text-2)',marginBottom:6}}>In 5–7 sentences, explain how the fertilizer price shock changes the corn market. Your answer must use the terms <strong>marginal cost</strong>, <strong>supply shift</strong>, <strong>elasticity</strong>, <strong>pass-through</strong>, <strong>consumer surplus</strong>, and <strong>producer surplus</strong>. Then explain why the quantity effect becomes ambiguous when a demand increase occurs at the same time as the supply contraction.</p>
+        <textarea className="tarea" value={resp} onChange={e=>setResp(e.target.value)} placeholder="Synthesize what you observed in the graphs above — keep it to 5–7 sentences."/>
+        {missingTerms.length>0 && resp.trim().length>0 && <div className="fb warn" style={{marginTop:6}}>Still need to use: {missingTerms.join(', ')}.</div>}
+        {canComplete&&!marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark Section 4 complete</button>}
+        {!canComplete && <div style={{fontSize:12,color:'var(--text-3)',marginTop:8}}>To complete Section 4: finish Task 1 (supply shift), Task 2 (elasticity/pass-through checks), Task 3 (CS/PS checks), Task 4 (general double shift, both dominance cases, and its four questions), and a synthesis response that uses all six required terms.</div>}
+      </div>}
+    </div>
+  );
+}
+
+/* ============================================================
+   SECTION 5 — EVERYDAY LIFE
+   ============================================================ */
+const EL_TERMS=[
+  {label:'farm share',re:/farm[- ]?share/i},
+  {label:'marketing share',re:/marketing[- ]?share/i},
+  {label:'feed',re:/\bfeed/i},
+  {label:'fertilizer',re:/\bfertili[sz]/i},
+  {label:'pass-through',re:/pass[- ]?through/i},
+  {label:'delayed',re:/\bdelay/i},
+  {label:'muted',re:/\bmute/i},
+  {label:'elasticity',re:/\belastic/i},
+];
+function EverydayLife({onComplete,alreadyDone}){
+  const [itemName,setItemName]=useState(()=>LS.get('el2Item',''));
+  const [resp,setResp]=useState(()=>LS.get('el2Resp',''));
+  const [marked,setMarked]=useState(alreadyDone);
+
+  useEffect(()=>{LS.set('el2Item',itemName)},[itemName]);
+  useEffect(()=>{LS.set('el2Resp',resp)},[resp]);
+
+  const item=itemName.trim();
+  const lenOk=resp.trim().length>=120;
+  const respLc=resp.toLowerCase();
+  const itemKeywords=item.toLowerCase().split(/\s+/).filter(w=>w.length>=4);
+  const nameOk=item.length>0 && (respLc.includes(item.toLowerCase()) || itemKeywords.some(w=>respLc.includes(w)));
+  const matched=EL_TERMS.filter(t=>t.re.test(resp));
+  const termsOk=matched.length>=2;
+  const passes=lenOk&&nameOk&&termsOk;
+
+  if(marked) return <div className="card"><div className="stag">Section 5 — ~20 min</div><h2>Why You Felt This at Home</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+
+  return (
+    <div className="card">
+      <div className="stag">Section 5 — ~20 min</div>
+      <h2>Why You Felt This at Home</h2>
+      <div className="concept-box">Use Aisle Economics to explore why some grocery items are more exposed to a fertilizer shock than others. The tool uses farm share as a starting clue, but farm share is not the same as pass-through.</div>
+      <div style={{margin:'1rem 0'}}>
+        <iframe src="aisle-economics.html" title="Aisle Economics" loading="lazy"
+          style={{width:'100%',height:'720px',border:'1px solid var(--border-2)',borderRadius:'var(--radius)',background:'var(--surface)',display:'block'}}/>
+      </div>
+      <p style={{fontSize:13,marginBottom:'1.25rem'}}><a href="aisle-economics.html" target="_blank" rel="noopener noreferrer">Open Aisle Economics in a new tab &rarr;</a></p>
+
+      <div style={{borderTop:'1px solid var(--border)',paddingTop:'1.25rem'}}>
+        <label style={{fontSize:14,fontWeight:600,display:'block',marginBottom:5}}>Reflection</label>
+        <p style={{fontSize:14,color:'var(--text-2)',marginBottom:10,lineHeight:1.6}}>Choose one item from Aisle Economics. Explain why farm share is not the same as fertilizer-shock pass-through — why the share of the retail dollar going to the farm does not tell you how much of a fertilizer cost increase actually reaches the shelf. Identify the item and its farm/feed pathway, say whether the fertilizer link is direct or indirect, and name one reason farm share might overstate or understate the actual pass-through for your item.</p>
+        <label style={{fontSize:13,color:'var(--text-2)',display:'block',marginBottom:4}}>The item you chose</label>
+        <input type="text" value={itemName} onChange={e=>setItemName(e.target.value)} placeholder="e.g., Choice beef, Strawberries, White bread"
+          style={{width:'100%',padding:'9px 12px',fontSize:14,fontFamily:'inherit',color:'var(--text)',border:'1px solid var(--border-2)',borderRadius:'var(--radius)',marginBottom:12,boxSizing:'border-box'}}/>
+        <textarea className="tarea" value={resp} onChange={e=>setResp(e.target.value)} placeholder="Name your item, then explain its farm/feed pathway, whether the fertilizer link is direct or indirect, and why the effect may be delayed or muted..."/>
+        {resp.trim().length>0 && !passes && <div className="fb warn" style={{marginTop:8}}>
+          To finish, your reflection still needs:
+          <ul style={{margin:'6px 0 0',paddingLeft:'1.2rem',lineHeight:1.6}}>
+            {!lenOk && <li>at least 120 characters (currently {resp.trim().length}).</li>}
+            {!nameOk && <li>{item.length===0?'enter the item you chose above, and refer to it in your explanation.':'refer to your chosen item ('+item+') somewhere in the explanation.'}</li>}
+            {!termsOk && <li>at least two key terms (you have used {matched.length} so far). Draw from: farm share, marketing share, feed, fertilizer, pass-through, delayed, muted, elasticity.</li>}
+          </ul>
+        </div>}
+        {passes && !marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark Section 5 complete</button>}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   SECTION 6 — SYNTHESIS ASSESSMENT
+   ============================================================ */
+function SynthesisAssessment({onComplete,alreadyDone}){
+  const [checks,setChecks]=useState(()=>LS.get('synthChecks3',new Array(14).fill(false)));
+  const [marked,setMarked]=useState(alreadyDone);
+  const [copied,setCopied]=useState(false);
+
+  useEffect(()=>{LS.set('synthChecks3',checks)},[checks]);
+  function tog(i){setChecks(p=>{const n=[...p];n[i]=!n[i];return n});}
+
+  const CL=[
+    'Labeled axes \u2014 Price (vertical) and Quantity (horizontal)',
+    'Demand curve (D) and both supply curves (S\u2080 before, S\u2081 after)',
+    'Both equilibrium points, E\u2080 and E\u2081, clearly marked',
+    'Arrows/annotations for the price and quantity change, plus a note on marginal cost',
+    'Identifies the original shock — the 2026 Strait of Hormuz disruption — and why the chokepoint matters',
+    'Explains the energy → shipping → urea/ammonia → farm fertilizer-cost transmission',
+    'Explains why the corn supply curve shifts (not demand), referencing marginal cost',
+    'States and justifies the predicted direction of the price and quantity change',
+    'Addresses elasticity and pass-through — who bears more of the cost',
+    'Discusses consumer and producer surplus (including why producer surplus is ambiguous)',
+    'Cites specific current evidence from the readings or scenario dataset',
+    'Compares the current case with the 2021–22 historical spike',
+    'Traces the shock to a specific everyday-life pathway',
+    'Addresses a policy response or a risk-management/long-run adjustment',
+  ];
+  const RUBRIC=[
+    ['Original shock identified and Hormuz relevance explained',2],
+    ['Energy, shipping, and fertilizer transmission explained',3],
+    ['Correct supply shift shown on a complete, labeled graph',3],
+    ['Equilibrium price and quantity prediction justified',2],
+    ['Elasticity and pass-through addressed',2],
+    ['Consumer and producer surplus (welfare) discussed',2],
+    ['Specific current evidence cited',2],
+    ['Historical 2021–22 comparison made',2],
+    ['Everyday-life pathway traced',1],
+    ['Policy response or risk-management addressed',1],
+  ];
+  const prompt=`Week 1 Final Submission — Strait of Hormuz and Fertilizer Markets
+Agricultural Market Shocks 495
+
+Submit two items:
+1. A 3–5 minute video explanation on camera, unless an approved accommodation applies.
+2. An uploaded annotated supply and demand graph.
+
+Your graph may be hand-drawn and photographed/scanned, or digitally drawn and annotated. Your video should use the graph as part of your explanation.
+
+Upload both items to the LMS assignment link for Week 1. This module app does not collect your video or graph directly.
+
+Your submission must cover all of the following:
+
+1. Identify the original shock — the 2026 Strait of Hormuz disruption — and explain why this shipping chokepoint matters for energy and fertilizer trade.
+2. Explain the transmission from the disruption through energy and shipping costs to urea and ammonia prices and farm-level fertilizer costs.
+3. Explain why rising fertilizer costs shift the corn SUPPLY curve rather than the demand curve. Reference marginal cost.
+4. Use your graph to show the shift from S0 to S1. Your graph must include:
+   - Labeled axes: Price (vertical) and Quantity (horizontal)
+   - Demand curve labeled D
+   - Original supply curve labeled S0
+   - New supply curve labeled S1
+   - Original equilibrium labeled E0
+   - New equilibrium labeled E1
+   - Arrows or annotations showing how equilibrium price and quantity change
+   - A brief annotation explaining what happens to marginal cost and why the supply curve moves
+5. State and justify the predicted direction of change in equilibrium price and quantity. Do not simply assert it — explain the reasoning.
+6. Address elasticity and pass-through: who bears more of the cost increase, and why.
+7. Discuss consumer and producer surplus, including why the producer-surplus effect is ambiguous.
+8. Cite at least one specific piece of current evidence from the readings or the scenario dataset (for example, a sourced urea price or a scenario figure).
+9. Compare the current Hormuz case with the 2021–22 fertilizer price spike — give one similarity and one difference.
+10. Trace the shock to a specific everyday-life pathway, and identify one policy response or risk-management / long-run adjustment.
+
+Rubric (20 points):
+- Original shock identified and Hormuz relevance explained: 2 pts
+- Energy, shipping, and fertilizer transmission explained: 3 pts
+- Correct supply shift shown on a complete, labeled graph: 3 pts
+- Equilibrium price and quantity prediction justified: 2 pts
+- Elasticity and pass-through addressed: 2 pts
+- Consumer and producer surplus (welfare) discussed: 2 pts
+- Specific current evidence cited: 2 pts
+- Historical 2021–22 comparison made: 2 pts
+- Everyday-life pathway traced: 1 pt
+- Policy response or risk-management addressed: 1 pt
+Total: 20 points`;
+
+  const allChecked=checks.every(Boolean);
+
+  if(marked) return <div className="card"><div className="stag">Section 6 — ~75 min</div><h2>Explain the Outcome</h2><div className="fb correct" style={{marginTop:'1rem'}}>Section complete.</div></div>;
+
+  return (
+    <div className="card">
+      <div className="stag">Section 6 — ~75 min</div>
+      <h2>Explain the Outcome</h2>
+
+      <div className="callout warn" style={{marginTop:'0.5rem'}}>
+        <div style={{fontWeight:600,fontSize:15,marginBottom:8}}>What you submit &amp; where</div>
+        <p style={{marginBottom:0}}>Submit <strong>two items</strong> through the <strong>LMS assignment link for Week 1</strong>. This app does not collect your video or graph.</p>
+      </div>
+
+      <h3>Your two uploads — check each item as your work covers it</h3>
+      <div style={{display:'flex',gap:14,flexWrap:'wrap',alignItems:'stretch',marginBottom:'0.5rem'}}>
+        <div style={{flex:'1 1 280px',background:'var(--surface)',borderRadius:'var(--radius)',border:'1px solid var(--border)',borderTop:'4px solid var(--teal)',padding:'14px 16px'}}>
+          <div style={{fontSize:11,fontWeight:800,letterSpacing:'0.07em',color:'var(--teal-d)',textTransform:'uppercase'}}>Upload 1</div>
+          <div style={{fontWeight:700,fontSize:16,marginBottom:3}}>Annotated graph</div>
+          <div style={{fontSize:12,color:'var(--text-2)',marginBottom:10}}>Hand-drawn &amp; photographed, or digitally drawn and annotated. Must include:</div>
+          {[0,1,2,3].map(i=>(
+            <div key={i} className="check-item" style={{alignItems:'flex-start'}}>
+              <div className={'cbox'+(checks[i]?' chk':'')} onClick={()=>tog(i)} role="checkbox" aria-checked={checks[i]} aria-label={CL[i]} tabIndex={0} onKeyDown={ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();tog(i);}}}>
+                {checks[i] && <span style={{color:'#fff',fontSize:13,fontWeight:700}}>&#10003;</span>}
+              </div>
+              <span style={{fontSize:13}}>{CL[i]}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{flex:'1 1 280px',background:'var(--surface)',borderRadius:'var(--radius)',border:'1px solid var(--border)',borderTop:'4px solid var(--coral)',padding:'14px 16px'}}>
+          <div style={{fontSize:11,fontWeight:800,letterSpacing:'0.07em',color:'var(--coral-d)',textTransform:'uppercase'}}>Upload 2</div>
+          <div style={{fontWeight:700,fontSize:16,marginBottom:3}}>Video explanation</div>
+          <div style={{fontSize:12,color:'var(--text-2)',marginBottom:10}}>3–5 minutes, on camera. Your video must:</div>
+          {[4,5,6,7,8,9,10,11,12,13].map(i=>(
+            <div key={i} className="check-item" style={{alignItems:'flex-start'}}>
+              <div className={'cbox'+(checks[i]?' chk':'')} onClick={()=>tog(i)} role="checkbox" aria-checked={checks[i]} aria-label={CL[i]} tabIndex={0} onKeyDown={ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();tog(i);}}}>
+                {checks[i] && <span style={{color:'#fff',fontSize:13,fontWeight:700}}>&#10003;</span>}
+              </div>
+              <span style={{fontSize:13}}>{CL[i]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      {!allChecked && <div className="fb warn" style={{marginTop:'0.25rem'}}>Check every item in both panels before marking complete. Each one is a required element of your submission.</div>}
+
+      <h3>Copy the full prompt for your records</h3>
+      <div className="subbox">{prompt}</div>
+      <button className="copybtn" onClick={()=>{navigator.clipboard.writeText(prompt).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000);});}}>{copied?'Copied':'Copy prompt'}</button>
+
+      <h3>Rubric — 20 points</h3>
+      {RUBRIC.map(([l,p])=><div key={l} className="rubric-row"><span>{l}</span><span className="rpts">{p+' pt'+(p>1?'s':'')}</span></div>)}
+      <div className="rubric-row" style={{fontWeight:600}}><span>Total</span><span className="rpts">20 pts</span></div>
+      {allChecked&&!marked && <button className="btn" onClick={()=>{setMarked(true);onComplete();}}>Mark complete</button>}
+    </div>
+  );
+}
+
+/* ============================================================
+   INSTRUCTOR NOTES
+   ============================================================ */
+/* INSTRUCTOR NOTES -- DO NOT RENDER IN STUDENT VERSION.
+   The InstructorNotes component below is commented out so it
+   never renders for students. Preserved for instructor reference only.
+const INSTRUCTOR_PASSCODE='ferti-2026';  // CHANGE THIS. Students must not have it \u2014 it unlocks the answer key.
+function InstructorNotes(){
+  const [open,setOpen]=useState(false);
+  const [authed,setAuthed]=useState(false);
+  const [entry,setEntry]=useState('');
+  const [err,setErr]=useState(false);
+  function tryUnlock(){ if(entry===INSTRUCTOR_PASSCODE){setAuthed(true);setErr(false);} else setErr(true); }
+  return (
+    <div className="inst-wrap">
+      <button className="itgl" onClick={()=>setOpen(o=>!o)}>{open?'\u25B2 Hide instructor area':'\u25BC Instructor area (passcode)'}</button>
+      {open && !authed && <div className="inst-body">
+        <p style={{margin:0}}>This area contains the answer key and grading benchmarks. Enter the instructor passcode to view it.</p>
+        <div style={{display:'flex',gap:8,marginTop:10,flexWrap:'wrap'}}>
+          <input className="inline-input" style={{width:200}} type="password" value={entry} onChange={e=>{setEntry(e.target.value);setErr(false);}} onKeyDown={e=>{if(e.key==='Enter')tryUnlock();}} placeholder="Passcode" aria-label="Instructor passcode"/>
+          <button className="btn-2" style={{marginTop:0}} onClick={tryUnlock}>Unlock</button>
+        </div>
+        {err && <div className="fb wrong" style={{marginTop:8}}>Incorrect passcode.</div>}
+      </div>}
+      {open && authed && <div className="inst-body">
+        <h3 style={{fontSize:15,fontWeight:600}}>Instructor notes — Week 1</h3>
+        <h4>Correct transmission chain</h4>
+        <ol>{CORRECT_CHAIN.map((s,i)=><li key={i}>{s.text}</li>)}</ol>
+        <h4>Distractors (two)</h4>
+        <p>&ldquo;Consumers buy less food because grocery prices are higher, shifting crop demand left&rdquo; is a demand-side feedback effect, not part of the supply-side chain. &ldquo;Crop yields rise immediately because fertilizer prices increased&rdquo; is backwards — higher input costs do not raise yields, and any yield response is not immediate. Students who place either in the chain may be conflating a secondary or spurious effect with the causal supply-side mechanism.</p>
+        <h4>Correct graph answer</h4>
+        <p>Supply shifts left (S&#8320; &rarr; S&#8321;). Equilibrium price rises (P&#8320; &rarr; P&#8321;). Equilibrium quantity falls (Q&#8320; &rarr; Q&#8321;). Consumer surplus falls. Producer surplus change is ambiguous — higher output price partially offsets cost increases for inframarginal producers, but high-nitrogen operations may see net margin compression.</p>
+        <h4>Quantitative benchmarks — current case (sourced urea NOLA $/st)</h4>
+        <ul>
+          <li>Pre-crisis benchmark (Feb 2026): $470/st = index 100.</li>
+          <li>Quick-reopening peak: $782/st. % increase = (782&minus;470)/470 &asymp; +66% (index &asymp; 166).</li>
+          <li>Contested-transit peak: $784/st (index &asymp; 167) — essentially the same level as quick reopening at peak.</li>
+          <li>Extended-conflict peak: $996/st. % increase = (996&minus;470)/470 &asymp; +112% (index &asymp; 212) — roughly doubles.</li>
+          <li>Ammonia, DAP/MAP, and potash index series are ILLUSTRATIVE only (nitrogen most exposed, phosphate intermediate, potash least); do not grade against them as exact data.</li>
+        </ul>
+        <h4>Quantitative benchmarks — 2021&ndash;22 historical comparison</h4>
+        <ul>
+          <li>Anhydrous ammonia peak: index near 480 (Mar 2022), an energy-and-conflict-driven supply shock that hit nitrogen hardest; used only as a historical benchmark, not the main case.</li>
+        </ul>
+        <h4>Common misconceptions — 400 level</h4>
+        <ol>
+          <li>Conflating the direction of welfare change for producers — rising output prices can partially offset cost increases.</li>
+          <li>Applying pass-through analysis without jointly conditioning on demand and supply elasticity.</li>
+          <li>Conflating short-run and long-run supply responses.</li>
+          <li>Treating all nitrogen fertilizer types as equivalent despite different price trajectories.</li>
+          <li>Omitting the natural gas &rarr; ammonia synthesis link, the key upstream mechanism.</li>
+          <li>Including the demand-side feedback as part of the primary supply-side chain.</li>
+        </ol>
+        <h4>Grading note</h4>
+        <p>At 400 level, reward mechanistic reasoning throughout. A complete answer traces the shock from energy markets through ammonia synthesis to farm-level marginal cost to the supply shift to welfare effects, names the elasticity conditions determining pass-through, and identifies a real-world mitigation. Partial answers naming only the outcome should receive partial credit.</p>
+      </div>}
+    </div>
+  );
+}
+*/
+
+/* ============================================================
+   APP
+   ============================================================ */
+function App(){
+  const [completed,setCompleted]=useState(()=>LS.get('w1comp_html',new Array(6).fill(false)));
+  const [readDone,setReadDone]=useState(()=>LS.get('readDone',false));
+  const [mapDone,setMapDone]=useState(()=>LS.get('mapDone',false));
+  function complete(i){setCompleted(prev=>{const n=[...prev];n[i]=true;LS.set('w1comp_html',n);return n;});}
+  function reset(){
+    if(!window.confirm('Reset all progress for this module? This will erase your saved responses, SmartScores, graph work, and checklist progress.'))return;
+    ['w1comp_html','readDone','mapDone','mapVisited','mapPicks','mapResp',
+     'readScore','readAnswered','readStreak','readSeen','readCov',
+     'drillScore','drillAnswered','drillStreak','drillSeen','drillCov',
+     'sdResp','sdTask1','sdTask2','sdTask3','sdTask4','sdCaseViews','sdViewedCaseA','sdViewedCaseB','sdDsq',
+     'elastCond','elastQ1','elastQ2','surpAns',
+     'el2Item','el2Resp','synthChecks2','synthChecks3','dataAnalytic','dataNitro','dataNitroOk','chainWhy','readVisited'].forEach(k=>localStorage.removeItem(k));
+    window.location.reload();
+  }
+  return (
+    <div className="app">
+      <div className="hdr" style={{padding:'1.5rem 0 0.5rem'}}>
+        <div className="hdr-tag">Agricultural Market Shocks 495 — Online Module</div>
+        <h1>Week 1: Strait of Hormuz and Fertilizer Markets</h1>
+        <p>This week traces a current geopolitical disruption through energy markets, fertilizer supply chains, crop production costs, and everyday food prices.</p>
+      </div>
+      <div id="orientation"><HowItWorks/></div>
+      <div id="map-chokepoint"><ChokepointMap onComplete={()=>{setMapDone(true);LS.set('mapDone',true);}} alreadyDone={mapDone}/></div>
+      <div id="progress"><ProgressTracker completed={completed} readDone={readDone} mapDone={mapDone} onReset={reset}/></div>
+      <div id="readings"><ReadingsCard/></div>
+      <div id="reading-check"><ReadingCheck onComplete={()=>{setReadDone(true);LS.set('readDone',true);}} alreadyDone={readDone}/></div>
+      <div id="section-1-learn"><MasteryDrill onComplete={()=>complete(0)} alreadyDone={completed[0]}/></div>
+      <div id="section-2-chain"><TransmissionChain onComplete={()=>complete(1)} alreadyDone={completed[1]}/></div>
+      <div id="section-3-data"><DataTask onComplete={()=>complete(2)} alreadyDone={completed[2]}/></div>
+      <div id="section-4-graph"><SupplyDemandGraph onComplete={()=>complete(3)} alreadyDone={completed[3]}/></div>
+      <div id="section-5-aisle"><EverydayLife onComplete={()=>complete(4)} alreadyDone={completed[4]}/></div>
+      <div id="section-6-synthesis"><SynthesisAssessment onComplete={()=>complete(5)} alreadyDone={completed[5]}/></div>
+      <div style={{height:'2rem'}}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+/* Scroll to hash anchor after React finishes rendering */
+if(window.location.hash){
+  setTimeout(function(){
+    var el=document.querySelector(window.location.hash);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },600);
+}
+</script>
+</body>
+</html>
