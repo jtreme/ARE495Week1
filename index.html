@@ -196,7 +196,7 @@
 <body>
 <div id="root"></div>
 
-<script type="text/babel" data-presets="react">
+<script type="text/plain" id="app-source">
 const {useState,useEffect,useRef}=React;
 
 /* ============================================================
@@ -2399,6 +2399,19 @@ if(window.location.hash){
     if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
   },600);
 }
+</script>
+
+<script>
+/* Transpile the app explicitly with the CLASSIC JSX runtime.
+   We do not use Babel's auto-runner because newer @babel/standalone (Babel 8)
+   defaults to the automatic runtime, which emits `import ... from "react/jsx-runtime"`
+   and fails in a classic <script> with "Cannot use import statement outside a module".
+   Forcing runtime:'classic' makes Babel emit React.createElement instead. */
+(function(){
+  var src = document.getElementById('app-source').textContent;
+  var out = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]] }).code;
+  (0, eval)(out);
+})();
 </script>
 </body>
 </html>
