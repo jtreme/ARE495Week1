@@ -7,6 +7,14 @@
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+<script>
+  /* Force the classic JSX runtime (global React.createElement). Newer @babel/standalone
+     builds default to the automatic runtime, which emits `import ... from "react/jsx-runtime"`
+     and breaks in a non-module inline script. */
+  Babel.registerPreset('react-classic', {
+    presets: [[Babel.availablePresets['react'], { runtime: 'classic' }]]
+  });
+</script>
 <style>
   :root{
     --blue:#185FA5; --blue-d:#0C447C; --blue-dd:#042C53; --blue-l:#E6F1FB; --blue-ll:#B5D4F4;
@@ -191,12 +199,26 @@
   .exp-mod{background:var(--amber-l);color:var(--amber-t)}
   .exp-mix{background:var(--blue-l);color:var(--blue-d)}
   .map-takeaway{background:var(--green-l);border-left:3px solid var(--green-d);border-radius:var(--radius);padding:12px 15px;margin:14px 0;font-size:13.5px;line-height:1.65;color:var(--green-d)}
+  /* ---- Course-site navigation bar + footer (integrates module into ARE 495 site) ---- */
+  .site-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:10px 1rem;background:rgba(255,255,255,.9);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+  @media(prefers-color-scheme:dark){.site-bar{background:rgba(23,27,34,.9)}}
+  .site-brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);font-weight:800}
+  .site-brand .sb-are{background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
+  .site-brand strong{font-size:18px}
+  .site-brand small{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
+  .site-weeks{display:flex;gap:4px;flex-wrap:wrap}
+  .site-weeks a{font-size:13px;font-weight:700;color:var(--text-2);text-decoration:none;padding:5px 11px;border-radius:20px;border:1px solid transparent}
+  .site-weeks a:hover{background:var(--surface-2);border-color:var(--border)}
+  .site-weeks a[aria-current="page"]{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue)}
+  .site-foot{max-width:900px;margin:1rem auto 0;padding:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);font-size:13px;color:var(--text-2)}
+  .site-foot a{color:var(--blue-d);font-weight:700;text-decoration:none}
+  .site-foot a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div id="root"></div>
 
-<script type="text/plain" id="app-source">
+<script type="text/babel" data-presets="react-classic">
 const {useState,useEffect,useRef}=React;
 
 /* ============================================================
@@ -229,136 +251,340 @@ const PROGRESS_ITEMS=['Reading Check',...SECTIONS];
    Level 1 Basic mechanism | Level 2 Applied corn/fertilizer reasoning
    Level 3 Elasticity/incidence/welfare | Level 4 Advanced synthesis
    tf:true marks true/false; sa:true marks short-answer (accept[] = accepted substrings). */
-const QUESTIONS=[
-  /* ---------- LEVEL 1 — Basic mechanism (10) ---------- */
-  {level:1,topic:'Supply vs demand',q:'A rise in fertilizer prices (say, after a shipping-chokepoint disruption) affects which side of the corn market first?',
-   choices:['Demand — consumers buy less corn','Supply — production costs rise for farmers','Both sides equally and simultaneously','Neither — fertilizer is a separate market'],ans:1,
-   exp:'Fertilizer is an input to corn production. A cost increase raises marginal cost and shifts supply. The demand curve — consumer willingness to pay — is not directly affected.'},
-  {level:1,topic:'Input-cost shock',q:'A fertilizer price increase is best described as what type of shock?',
-   choices:['An aggregate demand shock','A technology shock to total factor productivity','An input-cost (supply-side) shock','A monetary shock through credit markets'],ans:2,
-   exp:'Fertilizer is a variable input. A price increase raises marginal cost and shifts supply left — the textbook definition of a supply-side / input-cost shock.'},
-  {level:1,topic:'Supply shift',q:'If corn production costs rise by 20%, what happens to the corn supply curve?',
-   choices:['It rotates clockwise around the origin','It shifts leftward — less supplied at every price','It shifts rightward as producers chase revenue','It becomes perfectly inelastic'],ans:1,
-   exp:'A cost increase raises the minimum price at which producers will supply any quantity — a leftward shift. At every price, the profit-maximizing quantity falls.'},
-  {level:1,topic:'Equilibrium',q:'When supply shifts left and demand is unchanged, equilibrium price and quantity:',
-   choices:['Price rises, quantity rises','Price falls, quantity falls','Price rises, quantity falls','Price falls, quantity rises'],ans:2,
-   exp:'A leftward supply shift reduces quantity supplied at every price. Price rises until the lower quantity supplied equals quantity demanded at the new higher price.'},
-  {level:1,topic:'Marginal cost',q:'Why does a higher input price shift the supply curve rather than move along it?',
-   choices:['It changes quantity demanded','It raises marginal cost at every output level','It changes consumer tastes','It only matters in the long run'],ans:1,
-   exp:'Supply reflects marginal cost. A higher input price raises MC at every quantity, so the whole curve shifts up/left — not a movement along a fixed curve.'},
-  {level:1,topic:'Supply shift',q:'True or false: a leftward shift of supply means producers are willing to supply less at every price.',
-   tf:true,choices:['True','False'],ans:0,
-   exp:'True. A leftward (upward) supply shift means that at any given price, the quantity producers are willing to supply is lower than before.'},
-  {level:1,topic:'Equilibrium',q:'True or false: if only the supply curve shifts left, the demand curve also moves.',
-   tf:true,choices:['True','False'],ans:1,
-   exp:'False. A supply-side shock moves only the supply curve. The demand curve stays put; the equilibrium slides along the unchanged demand curve.'},
-  {level:1,topic:'Marginal cost',q:'In a competitive market, a firm\u2019s supply curve is essentially its:',
-   choices:['Average fixed cost curve','Marginal cost curve above average variable cost','Demand curve','Total revenue curve'],ans:1,
-   exp:'A competitive firm supplies where price equals marginal cost, so its supply curve is the MC curve above the shutdown point (average variable cost).'},
-  {level:1,topic:'Supply vs demand',q:'Short answer: which curve does an input-cost shock shift? (one word)',
-   sa:true,accept:['supply'],ans:0,
-   exp:'Supply. Input costs are a determinant of supply, so a cost shock shifts the supply curve, not demand.'},
-  {level:1,topic:'Equilibrium',q:'After a leftward supply shift, the new equilibrium is found where:',
-   choices:['The new supply curve crosses the unchanged demand curve','The old supply curve crosses a new demand curve','Price equals zero','Quantity is maximized'],ans:0,
-   exp:'Equilibrium is always the intersection of the operative supply and demand curves — here, the new (shifted) supply with the unchanged demand.'},
-
-  /* ---------- LEVEL 2 — Applied corn/fertilizer reasoning (10) ---------- */
-  {level:2,topic:'Corn vs soybeans',q:'Soybeans fix atmospheric nitrogen and need far less synthetic fertilizer than corn. A urea/ammonia cost shock (such as the current Hormuz disruption) most likely causes:',
-   choices:['Equal leftward shifts in corn and soybean supply','A larger leftward shift in corn supply, encouraging substitution toward soybeans','No substitution, since switching is impossible mid-season','Soybean prices to fall from extra acreage'],ans:1,
-   exp:'The differential cost impact creates planting-time incentives to substitute toward soybeans, because corn is far more nitrogen-intensive and therefore more exposed to a nitrogen-fertilizer cost shock.'},
-  {level:2,topic:'Crop switching',q:'A farmer switches 20% of acres from corn to soybeans after a fertilizer cost shock. This is best described as:',
-   choices:['A change in quantity supplied of corn','A change in corn supply from a change in the price of a related good in production','A demand-side response','An exogenous shock to soybeans'],ans:1,
-   exp:'Soybeans are a substitute in production. When fertilizer raises corn\u2019s relative cost, acreage shifts — a supply-side change driven by relative profitability.'},
-  {level:2,topic:'Nitrogen dependence',q:'Which farm type is least directly exposed to a nitrogen fertilizer price shock?',
-   choices:['Large conventional corn operations with high nitrogen rates','Certified organic farms not using synthetic nitrogen','Farms with on-site ammonia storage','Highly leveraged farms with thin margins'],ans:1,
-   exp:'Certified organic farms avoid synthetic nitrogen, so they are least directly exposed — though they may face indirect cost increases via compost, manure, labor, or fuel.'},
-  {level:2,topic:'Variable input',q:'Fertilizer is best classified as which kind of input for corn production?',
-   choices:['A fixed cost like land rent','A variable input that scales with production','A sunk cost','A complementary output'],ans:1,
-   exp:'Fertilizer use scales with planted acreage and yield goals, making it a variable input — so its price feeds directly into marginal cost.'},
-  {level:2,topic:'Short vs long run',q:'Why might the supply response to high fertilizer prices be larger in the long run than the short run?',
-   choices:['Farmers cannot change anything in the long run','In the long run farmers can switch crops, adopt efficient practices, and adjust acreage','Prices are fixed in the long run','The long run has no fertilizer'],ans:1,
-   exp:'Short-run choices are constrained by the current planting cycle. Over the long run, farmers can switch crops, adopt variable-rate application, and reallocate acreage.'},
-  {level:2,topic:'Planting decisions',q:'High and uncertain urea/ammonia prices just before planting most directly affect a farmer\u2019s decision about:',
-   choices:['Which streaming service to use','How many acres to plant in corn vs soybeans, how much N to apply, and when to commit to fertilizer purchases','The color of the tractor','Off-farm tax policy'],ans:1,
-   exp:'Pre-planting input-price risk drives the corn/soybean acreage mix, per-acre nitrogen application rates, and the timing of fertilizer purchases \u2014 the key purchasing-risk margins.'},
-  {level:2,topic:'Nitrogen dependence',q:'True or false: corn is generally more nitrogen-intensive than soybeans.',
-   tf:true,choices:['True','False'],ans:0,
-   exp:'True. Corn requires substantial applied nitrogen, while soybeans fix much of their own nitrogen biologically — a key reason corn is more exposed to N price shocks.'},
-  {level:2,topic:'Crop switching',q:'True or false: switching acreage from corn to soybeans in response to fertilizer prices is a movement along the corn supply curve, not a shift.',
-   tf:true,choices:['True','False'],ans:1,
-   exp:'False. Reallocating acreage because a related good\u2019s relative profitability changed shifts the corn supply curve; it is not a movement along it.'},
-  {level:2,topic:'Variable input',q:'Short answer: corn requires roughly how much nitrogen per bushel, in pounds? (enter a number near 0.85)',
-   sa:true,accept:['0.8','0.85','0.9','.85','.8','.9'],numericRange:[0.75,0.95],ans:0,
-   exp:'Roughly 0.85 lbs of nitrogen per bushel is a common rule of thumb, though it varies with yield goals and management.'},
-  {level:2,topic:'Short vs long run',q:'Which is a SHORT-run rather than long-run adaptation to high fertilizer prices?',
-   choices:['Building new fertilizer plants','Reducing application rates this season using soil tests','Permanently switching the farm to organic','Breeding new low-nitrogen corn varieties'],ans:1,
-   exp:'Trimming application rates with soil testing can happen within a season. New plants, organic conversion, and breeding programs are long-run responses.'},
-
-  /* ---------- LEVEL 3 — Elasticity, incidence, welfare (10) ---------- */
-  {level:3,topic:'Elasticity',q:'With a price elasticity of demand for corn of −0.3, a 10% reduction in quantity supplied raises equilibrium price by about:',
-   choices:['3%','10%','33%','0.3%'],ans:2,
-   exp:'|%ΔP| ≈ |%ΔQ| / |ε| = 10% / 0.3 ≈ 33%. Inelastic demand forces a large price move to clear the market.'},
-  {level:3,topic:'Pass-through',q:'Pass-through to consumers tends to be higher when:',
-   choices:['Demand is elastic and supply inelastic','Demand is inelastic and supply relatively elastic','Both are perfectly inelastic','The market is monopolistic'],ans:1,
-   exp:'When demand is inelastic (buyers can\u2019t cut back) and supply is elastic (producers adjust quantity), more of a cost increase is passed forward as higher prices.'},
-  {level:3,topic:'Consumer surplus',q:'After a leftward supply shift with downward-sloping demand, consumer surplus:',
-   choices:['Rises','Falls','Is unchanged','Becomes negative'],ans:1,
-   exp:'A higher equilibrium price and lower quantity shrink the area between the demand curve and price — consumer surplus falls.'},
-  {level:3,topic:'Producer surplus',q:'Why is the effect of an input-cost shock on producer surplus ambiguous?',
-   choices:['Producers always gain','Higher output price raises revenue on inframarginal units, but higher costs and lower volume cut into it','Producer surplus cannot be measured','Demand determines producer surplus'],ans:1,
-   exp:'A higher price helps on units still sold, but higher marginal cost and reduced quantity work against producers. The net effect depends on magnitudes and elasticities.'},
-  {level:3,topic:'Incidence',q:'The statutory vs economic incidence of a cost shock differ because:',
-   choices:['Whoever first pays always bears the full burden','The burden is split by relative elasticities regardless of who writes the check','Incidence is set by law','Only producers ever bear costs'],ans:1,
-   exp:'Economic incidence is governed by relative elasticities of supply and demand, not by who nominally pays first.'},
-  {level:3,topic:'Elasticity',q:'Along a linear demand curve, demand is more inelastic:',
-   choices:['At low prices / high quantities','At high prices / low quantities','It is constant everywhere','Only if income rises'],ans:0,
-   exp:'On a straight-line demand curve, elasticity falls as you move down-right toward low prices and high quantities. The lower-right region is more inelastic; the upper-left (high price, low quantity) region is more elastic.'},
-  {level:3,topic:'Burden',q:'If demand is perfectly inelastic, a supply-side cost increase is borne:',
-   choices:['Entirely by producers','Entirely by consumers through higher price','Equally by both','By neither'],ans:1,
-   exp:'With perfectly inelastic demand, quantity does not fall; price rises by the full cost increase, so consumers bear essentially all of it.'},
-  {level:3,topic:'Consumer surplus',q:'True or false: the deadweight loss from a supply contraction reflects mutually beneficial trades that no longer occur.',
-   tf:true,choices:['True','False'],ans:0,
-   exp:'True. Units that would have been produced and sold above cost but below willingness-to-pay are lost — that forgone surplus is the deadweight loss.'},
-  {level:3,topic:'Pass-through',q:'Short answer: the fraction of a cost increase passed to consumers as higher prices is called the ____ rate.',
-   sa:true,accept:['pass-through','passthrough','pass through'],ans:0,
-   exp:'Pass-through rate. It depends jointly on supply and demand elasticities and on market structure.'},
-  {level:3,topic:'Supply elasticity',q:'Holding demand fixed, a more elastic supply curve means a given leftward supply shift produces:',
-   choices:['A larger price increase','A smaller price increase and larger quantity change','No change in price','A demand shift'],ans:1,
-   exp:'More elastic (flatter) supply spreads the adjustment toward quantity, so price rises less and quantity falls more for the same shift.'},
-
-  /* ---------- LEVEL 4 — Advanced synthesis (10) ---------- */
-  {level:4,topic:'Double shift',q:'Fertilizer costs rise while ethanol demand for corn also rises. Equilibrium price:',
-   choices:['Falls unambiguously','Rises unambiguously','Is ambiguous','Stays fixed'],ans:1,
-   exp:'Supply left and demand right both push price up, so price rises unambiguously. It is quantity that becomes ambiguous.'},
-  {level:4,topic:'Relative shift size',q:'In that double shift, you observe quantity ROSE. This implies:',
-   choices:['The supply shift dominated','The demand (rightward) shift dominated','Neither curve moved','Demand shifted left'],ans:1,
-   exp:'When the demand increase outweighs the supply contraction, quantity rises even though both forces lift price.'},
-  {level:4,topic:'Relative shift size',q:'In a simultaneous supply-left, demand-right shock, you observe quantity FELL. This implies:',
-   choices:['The supply (leftward) shift dominated','The demand shift dominated','Price must have fallen','Supply shifted right'],ans:0,
-   exp:'A falling quantity with rising price means the supply contraction outweighed the demand expansion.'},
-  {level:4,topic:'Policy',q:'A per-unit input subsidy exactly equal to the fertilizer price increase would:',
-   choices:['Shift supply further left','Restore supply to its pre-shock position, restoring price and quantity','Shift demand right','Have no effect because fertilizer is global'],ans:1,
-   exp:'Offsetting the cost increase one-for-one restores the original cost structure and the pre-shock equilibrium — the standard incidence result.'},
-  {level:4,topic:'Multiple shocks',q:'A Strait of Hormuz disruption raises energy costs and the prices of urea and ammonia at the same time. This is best modeled as:',
-   choices:['A single demand shock','Multiple simultaneous supply shocks across input markets','A monetary shock','An output quota'],ans:1,
-   exp:'Several input markets are hit together, compounding the cost shock and making it more severe than any single-market disruption.'},
-  {level:4,topic:'Contracts/hedging',q:'A grain buyer locked into a fixed output price who must purchase corn on the spot market after a price spike faces:',
-   choices:['No risk','Price (basis) risk from the gap between contract and spot prices','A demand shock','A subsidy'],ans:1,
-   exp:'Fixed-price commitments against volatile spot purchases create price/basis risk — a core motivation for hedging in commodity markets.'},
-  {level:4,topic:'Long-run adaptation',q:'Which is the clearest LONG-run market adaptation to sustained high nitrogen prices?',
-   choices:['Panic-buying fertilizer this week','Investment in precision agriculture and new fertilizer capacity entry','Ignoring the price change','A one-day futures trade'],ans:1,
-   exp:'Over the long run, high prices induce efficiency-enhancing technology adoption and eventually new production capacity — genuine supply-side adjustment.'},
-  {level:4,topic:'Supply-chain pass-through',q:'Why might retail food prices rise only modestly and with a lag after a corn price spike?',
-   choices:['Corn is a large share of retail food cost','The farm value is a small share of retail price, and contracts/inventories create lags','Retailers never change prices','Demand fell'],ans:1,
-   exp:'The farm commodity is a small slice of retail food cost; processing, packaging, labor, and contracts buffer and delay pass-through to the shelf.'},
-  {level:4,topic:'Market structure',q:'True or false: with imperfectly competitive processors, pass-through of an input shock can exceed or fall short of the competitive benchmark.',
-   tf:true,choices:['True','False'],ans:0,
-   exp:'True. Market power changes pass-through; depending on demand curvature, it can be more or less than 100% relative to the competitive case.'},
-  {level:4,topic:'Double shift',q:'Short answer: when supply shifts left and demand shifts right by equal force, which variable is ambiguous — price or quantity?',
-   sa:true,accept:['quantity','q'],ans:0,
-   exp:'Quantity. Both shifts raise price (unambiguous), but they push quantity in opposite directions, so the quantity outcome depends on relative shift sizes.'},
+const QUESTIONS = [
+{
+  level: 1,
+  topic: 'Supply vs demand',
+  q: 'A rise in fertilizer prices (say, after a shipping-chokepoint disruption) affects which side of the corn market first?',
+  choices: ['Demand — consumers buy less corn', 'Supply — production costs rise for farmers', 'Both sides equally and simultaneously', 'Neither — fertilizer is a separate market'],
+  ans: 1,
+  exp: 'Fertilizer is an input to corn production. A cost increase raises marginal cost and shifts supply. The demand curve — consumer willingness to pay — is not directly affected.'
+},
+{
+  level: 1,
+  topic: 'Input-cost shock',
+  q: 'A fertilizer price increase is best described as what type of shock?',
+  choices: ['An aggregate demand shock', 'A technology shock to total factor productivity', 'An input-cost (supply-side) shock', 'A monetary shock through credit markets'],
+  ans: 2,
+  exp: 'Fertilizer is a variable input. A price increase raises marginal cost and shifts supply left — the textbook definition of a supply-side / input-cost shock.'
+},
+{
+  level: 1,
+  topic: 'Supply shift',
+  q: 'If corn production costs rise by 20%, what happens to the corn supply curve?',
+  choices: ['It rotates clockwise around the origin', 'It shifts leftward — less supplied at every price', 'It shifts rightward as producers chase revenue', 'It becomes perfectly inelastic'],
+  ans: 1,
+  exp: 'A cost increase raises the minimum price at which producers will supply any quantity — a leftward shift. At every price, the profit-maximizing quantity falls.'
+},
+{
+  level: 1,
+  topic: 'Equilibrium',
+  q: 'When supply shifts left and demand is unchanged, equilibrium price and quantity:',
+  choices: ['Price rises, quantity rises', 'Price falls, quantity falls', 'Price rises, quantity falls', 'Price falls, quantity rises'],
+  ans: 2,
+  exp: 'A leftward supply shift reduces quantity supplied at every price. Price rises until the lower quantity supplied equals quantity demanded at the new higher price.'
+},
+{
+  level: 1,
+  topic: 'Marginal cost',
+  q: 'Why does a higher input price shift the supply curve rather than move along it?',
+  choices: ['It changes quantity demanded', 'It raises marginal cost at every output level', 'It changes consumer tastes', 'It only matters in the long run'],
+  ans: 1,
+  exp: 'Supply reflects marginal cost. A higher input price raises MC at every quantity, so the whole curve shifts up/left — not a movement along a fixed curve.'
+},
+{
+  level: 1,
+  topic: 'Supply shift',
+  q: 'True or false: a leftward shift of supply means producers are willing to supply less at every price.',
+  tf: true,
+  choices: ['True', 'False'],
+  ans: 0,
+  exp: 'True. A leftward (upward) supply shift means that at any given price, the quantity producers are willing to supply is lower than before.'
+},
+{
+  level: 1,
+  topic: 'Equilibrium',
+  q: 'True or false: if only the supply curve shifts left, the demand curve also moves.',
+  tf: true,
+  choices: ['True', 'False'],
+  ans: 1,
+  exp: 'False. A supply-side shock moves only the supply curve. The demand curve stays put; the equilibrium slides along the unchanged demand curve.'
+},
+{
+  level: 1,
+  topic: 'Supply vs demand',
+  q: 'Short answer: which curve does an input-cost shock shift? (one word)',
+  sa: true,
+  accept: ['supply'],
+  ans: 0,
+  exp: 'Supply. Input costs are a determinant of supply, so a cost shock shifts the supply curve, not demand.'
+},
+{
+  level: 1,
+  topic: 'Equilibrium',
+  q: 'After a leftward supply shift, the new equilibrium is found where:',
+  choices: ['The new supply curve crosses the unchanged demand curve', 'The old supply curve crosses a new demand curve', 'Price equals zero', 'Quantity is maximized'],
+  ans: 0,
+  exp: 'Equilibrium is always the intersection of the operative supply and demand curves — here, the new (shifted) supply with the unchanged demand.'
+},
+{
+    level: 1,
+    topic: "Demand shock",
+    q: "Stronger export demand for U.S. corn affects which side of the corn market first?",
+    choices: ["Demand — buyers want more corn at each price", "Supply — it raises farmers' production costs", "Neither — exports are a separate market", "Both sides shift left together"],
+    ans: 0,
+    exp: "Export demand is a buyer-side force. More buyers wanting corn at each price shifts demand right, so price and quantity both rise — the opposite quantity effect of an input-cost supply shock."
+  },
+{
+  level: 2,
+  topic: 'Corn vs soybeans',
+  q: 'Soybeans fix atmospheric nitrogen and need far less synthetic fertilizer than corn. A urea/ammonia cost shock (such as the current Hormuz disruption) most likely causes:',
+  choices: ['Equal leftward shifts in corn and soybean supply', 'A larger leftward shift in corn supply, encouraging substitution toward soybeans', 'No substitution, since switching is impossible mid-season', 'Soybean prices to fall from extra acreage'],
+  ans: 1,
+  exp: 'The differential cost impact creates planting-time incentives to substitute toward soybeans, because corn is far more nitrogen-intensive and therefore more exposed to a nitrogen-fertilizer cost shock.'
+},
+{
+  level: 2,
+  topic: 'Crop switching',
+  q: 'A farmer switches 20% of acres from corn to soybeans after a fertilizer cost shock. This is best described as:',
+  choices: ['A change in quantity supplied of corn', 'A change in corn supply from a change in the price of a related good in production', 'A demand-side response', 'An exogenous shock to soybeans'],
+  ans: 1,
+  exp: 'Soybeans are a substitute in production. When fertilizer raises corn\u2019s relative cost, acreage shifts — a supply-side change driven by relative profitability.'
+},
+{
+  level: 2,
+  topic: 'Nitrogen dependence',
+  q: 'Which farm type is least directly exposed to a nitrogen fertilizer price shock?',
+  choices: ['Large conventional corn operations with high nitrogen rates', 'Certified organic farms not using synthetic nitrogen', 'Farms with on-site ammonia storage', 'Highly leveraged farms with thin margins'],
+  ans: 1,
+  exp: 'Certified organic farms avoid synthetic nitrogen, so they are least directly exposed — though they may face indirect cost increases via compost, manure, labor, or fuel.'
+},
+{
+  level: 2,
+  topic: 'Variable input',
+  q: 'Fertilizer is best classified as which kind of input for corn production?',
+  choices: ['A fixed cost like land rent', 'A variable input that scales with production', 'A sunk cost', 'A complementary output'],
+  ans: 1,
+  exp: 'Fertilizer use scales with planted acreage and yield goals, making it a variable input — so its price feeds directly into marginal cost.'
+},
+{
+  level: 2,
+  topic: 'Short vs long run',
+  q: 'Why might the supply response to high fertilizer prices be larger in the long run than the short run?',
+  choices: ['Farmers cannot change anything in the long run', 'In the long run farmers can switch crops, adopt efficient practices, and adjust acreage', 'Prices are fixed in the long run', 'The long run has no fertilizer'],
+  ans: 1,
+  exp: 'Short-run choices are constrained by the current planting cycle. Over the long run, farmers can switch crops, adopt variable-rate application, and reallocate acreage.'
+},
+{
+  level: 2,
+  topic: 'Planting decisions',
+  q: 'High and uncertain urea/ammonia prices just before planting most directly affect a farmer\u2019s decision about:',
+  choices: ['Which streaming service to use', 'How many acres to plant in corn vs soybeans, how much N to apply, and when to commit to fertilizer purchases', 'The color of the tractor', 'Off-farm tax policy'],
+  ans: 1,
+  exp: 'Pre-planting input-price risk drives the corn/soybean acreage mix, per-acre nitrogen application rates, and the timing of fertilizer purchases \u2014 the key purchasing-risk margins.'
+},
+{
+  level: 2,
+  topic: 'Nitrogen dependence',
+  q: 'True or false: corn is generally more nitrogen-intensive than soybeans.',
+  tf: true,
+  choices: ['True', 'False'],
+  ans: 0,
+  exp: 'True. Corn requires substantial applied nitrogen, while soybeans fix much of their own nitrogen biologically — a key reason corn is more exposed to N price shocks.'
+},
+{
+  level: 2,
+  topic: 'Crop switching',
+  q: 'True or false: switching acreage from corn to soybeans in response to fertilizer prices is a movement along the corn supply curve, not a shift.',
+  tf: true,
+  choices: ['True', 'False'],
+  ans: 1,
+  exp: 'False. Reallocating acreage because a related good\u2019s relative profitability changed shifts the corn supply curve; it is not a movement along it.'
+},
+{
+  level: 2,
+  topic: 'Variable input',
+  q: 'Short answer: corn requires roughly how much nitrogen per bushel, in pounds? (enter a number near 0.85)',
+  sa: true,
+  accept: ['0.8', '0.85', '0.9', '.85', '.8', '.9'],
+  numericRange: [0.75, 0.95],
+  ans: 0,
+  exp: 'Roughly 0.85 lbs of nitrogen per bushel is a common rule of thumb, though it varies with yield goals and management.'
+},
+{
+  level: 2,
+  topic: 'Short vs long run',
+  q: 'Which is a SHORT-run rather than long-run adaptation to high fertilizer prices?',
+  choices: ['Building new fertilizer plants', 'Reducing application rates this season using soil tests', 'Permanently switching the farm to organic', 'Breeding new low-nitrogen corn varieties'],
+  ans: 1,
+  exp: 'Trimming application rates with soil testing can happen within a season. New plants, organic conversion, and breeding programs are long-run responses.'
+},
+{
+  level: 3,
+  topic: 'Consumer surplus',
+  q: 'After a leftward supply shift with downward-sloping demand, consumer surplus:',
+  choices: ['Rises', 'Falls', 'Is unchanged', 'Becomes negative'],
+  ans: 1,
+  exp: 'A higher equilibrium price and lower quantity shrink the area between the demand curve and price — consumer surplus falls.'
+},
+{
+  level: 3,
+  topic: 'Producer surplus',
+  q: 'Why is the effect of an input-cost shock on producer surplus ambiguous?',
+  choices: ['Producers always gain', 'Higher output price raises revenue on inframarginal units, but higher costs and lower volume cut into it', 'Producer surplus cannot be measured', 'Demand determines producer surplus'],
+  ans: 1,
+  exp: 'A higher price helps on units still sold, but higher marginal cost and reduced quantity work against producers. The net effect depends on magnitudes and elasticities.'
+},
+{
+  level: 3,
+  topic: 'Consumer surplus',
+  q: 'True or false: the deadweight loss from a supply contraction reflects mutually beneficial trades that no longer occur.',
+  tf: true,
+  choices: ['True', 'False'],
+  ans: 0,
+  exp: 'True. Units that would have been produced and sold above cost but below willingness-to-pay are lost — that forgone surplus is the deadweight loss.'
+},
+{
+    level: 3,
+    topic: "Demand shock",
+    q: "A demand increase and a supply decrease can both raise price. The key difference between the two stories is:",
+    choices: ["They produce identical effects on price and quantity", "A demand increase also raises quantity, while a supply decrease lowers it", "Only a supply decrease can raise price", "A demand increase lowers price"],
+    ans: 1,
+    exp: "Both push price up, but a demand-right shift raises quantity while a supply-left shift lowers it. A higher price alone does not tell you which story occurred — ask what changed first."
+  },
+{
+    level: 3,
+    topic: "Physical vs price exposure",
+    q: "U.S. fertilizer that never physically ships through the Strait of Hormuz can still become more expensive after a disruption there. Why?",
+    choices: ["It must pass through the strait to reach U.S. farms", "Fertilizer is unaffected by global markets", "Price exposure: the disruption raises global energy and traded-ingredient prices that feed into fertilizer cost", "Only physically shipped goods can change in price"],
+    ans: 2,
+    exp: "This is price exposure, not physical exposure. Linked global energy and fertilizer-ingredient markets transmit the shock even with no direct shipment. Ask what market channel connects the shock to the product."
+  },
+{
+    level: 3,
+    topic: "Physical vs price exposure",
+    q: "True or false: a product must physically travel through a disrupted route to be affected by that disruption.",
+    tf: true,
+    choices: ["True", "False"],
+    ans: 1,
+    exp: "False. Price exposure means a product can become more expensive because related markets change, even if it never physically passes through the disrupted location."
+  },
+{
+    level: 3,
+    topic: "Producer surplus",
+    q: "Corn price rose after a fertilizer cost shock, yet corn producers are not necessarily better off because:",
+    choices: ["The price rose because their input costs rose, so the margin gain is offset", "A higher price always means higher profit", "Producers never benefit from higher prices", "Demand must have fallen"],
+    ans: 0,
+    exp: "A higher output price does not automatically help producers. Here the price rose because costs rose — ask why the price rose before concluding producers gained."
+  },
+{
+    level: 3,
+    topic: "Deadweight loss",
+    q: "Short answer: the lost mutually beneficial trades when quantity falls after a cost shock are called ____ ____ (two words).",
+    sa: true,
+    accept: ["deadweight loss", "dead weight loss", "deadweight", "dwl"],
+    ans: 0,
+    exp: "Deadweight loss — the value of trades that no longer happen because fewer units are produced and sold after costs rise."
+  },
+{
+    level: 3,
+    topic: "Reading: de-escalation",
+    q: "After news of U.S.–Iran de-escalation, fertilizer prices fell. In supply terms this is best read as:",
+    choices: ["Demand for fertilizer collapsed", "Fertilizer became an output rather than an input", "Easing supply risk relieved the upward pressure, shifting supply back toward its original position", "Corn demand rose"],
+    ans: 2,
+    exp: "The earlier disruption raised supply risk and pushed fertilizer supply left. As that risk eased, the leftward pressure relaxed and prices fell — the same supply logic in reverse."
+  },
+{
+    level: 3,
+    topic: "Reading: historical benchmark",
+    q: "Why is the 2021–22 fertilizer price spike useful when analyzing the current Hormuz episode?",
+    choices: ["It proves prices never come back down", "It is a benchmark: a prior shock where prices rose and later eased, helping gauge plausible magnitude and recovery", "It is an unrelated market", "It sets today's prices directly"],
+    ans: 1,
+    exp: "A past episode is a benchmark. Comparing the current case to 2021–22 — when prices spiked then receded — grounds expectations about size and duration."
+  },
+{
+  level: 4,
+  topic: 'Double shift',
+  q: 'Fertilizer costs rise while ethanol demand for corn also rises. Equilibrium price:',
+  choices: ['Falls unambiguously', 'Rises unambiguously', 'Is ambiguous', 'Stays fixed'],
+  ans: 1,
+  exp: 'Supply left and demand right both push price up, so price rises unambiguously. It is quantity that becomes ambiguous.'
+},
+{
+  level: 4,
+  topic: 'Relative shift size',
+  q: 'In that double shift, you observe quantity ROSE. This implies:',
+  choices: ['The supply shift dominated', 'The demand (rightward) shift dominated', 'Neither curve moved', 'Demand shifted left'],
+  ans: 1,
+  exp: 'When the demand increase outweighs the supply contraction, quantity rises even though both forces lift price.'
+},
+{
+  level: 4,
+  topic: 'Relative shift size',
+  q: 'In a simultaneous supply-left, demand-right shock, you observe quantity FELL. This implies:',
+  choices: ['The supply (leftward) shift dominated', 'The demand shift dominated', 'Price must have fallen', 'Supply shifted right'],
+  ans: 0,
+  exp: 'A falling quantity with rising price means the supply contraction outweighed the demand expansion.'
+},
+{
+  level: 4,
+  topic: 'Multiple shocks',
+  q: 'A Strait of Hormuz disruption raises energy costs and the prices of urea and ammonia at the same time. This is best modeled as:',
+  choices: ['A single demand shock', 'Multiple simultaneous supply shocks across input markets', 'A monetary shock', 'An output quota'],
+  ans: 1,
+  exp: 'Several input markets are hit together, compounding the cost shock and making it more severe than any single-market disruption.'
+},
+{
+  level: 4,
+  topic: 'Contracts/hedging',
+  q: 'A grain buyer locked into a fixed output price who must purchase corn on the spot market after a price spike faces:',
+  choices: ['No risk', 'Price (basis) risk from the gap between contract and spot prices', 'A demand shock', 'A subsidy'],
+  ans: 1,
+  exp: 'Fixed-price commitments against volatile spot purchases create price/basis risk — a core motivation for hedging in commodity markets.'
+},
+{
+  level: 4,
+  topic: 'Long-run adaptation',
+  q: 'Which is the clearest LONG-run market adaptation to sustained high nitrogen prices?',
+  choices: ['Panic-buying fertilizer this week', 'Investment in precision agriculture and new fertilizer capacity entry', 'Ignoring the price change', 'A one-day futures trade'],
+  ans: 1,
+  exp: 'Over the long run, high prices induce efficiency-enhancing technology adoption and eventually new production capacity — genuine supply-side adjustment.'
+},
+{
+  level: 4,
+  topic: 'Supply-chain pass-through',
+  q: 'Why might retail food prices rise only modestly and with a lag after a corn price spike?',
+  choices: ['Corn is a large share of retail food cost', 'The farm value is a small share of retail price, and contracts/inventories create lags', 'Retailers never change prices', 'Demand fell'],
+  ans: 1,
+  exp: 'The farm commodity is a small slice of retail food cost; processing, packaging, labor, and contracts buffer and delay pass-through to the shelf.'
+},
+{
+  level: 4,
+  topic: 'Double shift',
+  q: 'Short answer: when supply shifts left and demand shifts right by equal force, which variable is ambiguous — price or quantity?',
+  sa: true,
+  accept: ['quantity', 'q'],
+  ans: 0,
+  exp: 'Quantity. Both shifts raise price (unambiguous), but they push quantity in opposite directions, so the quantity outcome depends on relative shift sizes.'
+},
+{
+    level: 4,
+    topic: "Demand shock",
+    q: "True or false: an increase in export demand for corn raises both price and quantity, the opposite quantity effect of an input-cost supply shock.",
+    tf: true,
+    choices: ["True", "False"],
+    ans: 0,
+    exp: "True. A demand-right shift raises price and quantity; an input-cost supply-left shift raises price but lowers quantity — same price direction, opposite quantity direction."
+  },
+{
+    level: 4,
+    topic: "Reading: purchasing risk",
+    q: "Reporting that an Iran-related conflict disrupts fertilizer exports just as U.S. farmers begin planting is best understood as:",
+    choices: ["A demand shock that lowers corn prices", "Irrelevant to corn because fertilizer is an output", "A supply-side input shock whose pre-planting timing sharpens farmers' purchasing risk", "A long-run adjustment with no short-run effect"],
+    ans: 2,
+    exp: "It is a supply-side shock to a key input (nitrogen). Hitting right at planting compresses the time farmers have to adjust, which is what makes purchasing risk acute in the short run."
+  }
 ];
-
 const CORRECT_CHAIN=[
   {text:'Conflict and shipping risk disrupt transit through the Strait of Hormuz.',orig:0},
   {text:'Energy and fertilizer shipments become riskier, slower, and costlier to move.',orig:1},
@@ -626,50 +852,61 @@ const READING_QS=[
    choices:['Measurement error','How long and how severely transit and supply stay disrupted','Changes in consumer taste','The size of the U.S. corn crop'],ans:1,
    exp:'The scenario spread reflects the duration and severity of the disruption: longer, more contested transit means higher and more persistent prices.'},
 
-  /* ---------- Reuters / policy response (5) ---------- */
-  {src:'policy',topic:'Reading: Policy Response',q:'According to the Reuters reporting, how did China respond to the fertiliser crisis?',
-   choices:['It banned all fertilizer use','It allowed fresh urea exports','It seized the Strait of Hormuz','It raised tariffs on corn'],ans:1,
-   exp:'Reuters reports China allowed fresh urea exports amid the crisis — a policy lever that adds to global urea supply.'},
-  {src:'policy',topic:'Reading: Policy Response',q:'Allowing more urea exports from a major producer tends to:',
-   choices:['Reduce global urea supply','Increase global urea supply and ease upward price pressure','Have no effect on price','Raise urea prices everywhere'],ans:1,
-   exp:'Releasing export quotas adds supply to the world market, which works against the price spike — a partial offset to the disruption.'},
-  {src:'policy',topic:'Reading: Policy Response',q:'What policy did the EU adopt in response, per Reuters?',
-   choices:['A ban on farming','Suspending duties on fertilizers to ease the impact on farmers','A new fertilizer tax','Closing its ports'],ans:1,
-   exp:'The EU suspended import duties on fertilizers, lowering the landed cost to farmers to cushion the crisis.'},
-  {src:'policy',topic:'Reading: Policy Response',q:'Suspending an import duty on fertilizer is intended to:',
-   choices:['Raise the price farmers pay','Lower the effective price of imported fertilizer for farmers','Reduce fertilizer imports','Help fertilizer producers, not farmers'],ans:1,
-   exp:'Removing the duty lowers the price farmers pay for imported fertilizer, directly targeting relief at producers facing higher input costs.'},
-  {src:'policy',topic:'Reading: Policy Response',q:'True or false: the China export move and the EU duty suspension both work to offset, not amplify, the fertilizer price spike.',
-   tf:true,choices:['True','False'],ans:0,
-   exp:'True. Both are supply-easing or cost-lowering responses — they push against the disruption-driven price increase rather than adding to it.'},
+  /* ---------- Peace-deal news / market expectations (5) ---------- */
+  {src:'peace',topic:'Reading: Peace-Deal News',q:'According to the news reading, what happened to fertilizer prices once a U.S.–Iran peace deal looked likely?',
+   choices:['They rose sharply','They fell, even before any cargo had moved','They stayed exactly the same','They were unaffected by the news'],ans:1,
+   exp:'Prices fell once de-escalation looked likely — markets responded to the expectation of easing, before any physical change in shipments.'},
+  {src:'peace',topic:'Reading: Peace-Deal News',q:'How can fertilizer prices drop before any additional fertilizer physically arrives?',
+   choices:['Prices depend only on fertilizer in the warehouse today','Markets price in expectations, so credible news of easing lowers prices right away','A government agency resets prices each morning','Prices cannot move on news alone'],ans:1,
+   exp:'Commodity prices reflect expectations about future supply. News that the disruption may ease changes the expected path of supply, moving prices now — before any cargo moves.'},
+  {src:'peace',topic:'Reading: Peace-Deal News',q:'The reading notes that relief for farmers is still slow. Why?',
+   choices:['Farmers refuse the cheaper fertilizer','A backlog of ships and slow logistics mean physical supply takes time to catch up','Prices never actually fell','Fertilizer cannot be shipped at all'],ans:1,
+   exp:'Even as benchmark prices eased on the news, a backlog of vessels and slow logistics delay actual delivery — so on-farm relief lags the price signal.'},
+  {src:'peace',topic:'Reading: Peace-Deal News',q:'What does the peace-deal episode best illustrate about commodity markets?',
+   choices:['Prices ignore geopolitics','Expectations and news can move prices ahead of any physical supply change','Only an actual physical shortage can move prices','Farmers set the world price'],ans:1,
+   exp:'It shows the role of expectations: a credible shift in the geopolitical outlook moved prices before the physical flow of fertilizer changed.'},
+  {src:'peace',topic:'Reading: Peace-Deal News',q:'True or false: because prices fell on the peace-deal news, farmers paid less for fertilizer that same week.',
+   tf:true,choices:['True','False'],ans:1,
+   exp:'False. Benchmark prices eased on the news, but a shipping backlog means the lower prices reach farmers only with a lag — the relief is real but slow.'},
 
-  /* ---------- Historical comparison: 2021–22 (5) ---------- */
-  {src:'history',topic:'Reading: 2021–22 Comparison',q:'In the 2021–22 historical case, which fertilizer showed the largest reported price increase?',
-   choices:['Potash','Anhydrous ammonia','DAP','Lime'],ans:1,
-   exp:'Anhydrous ammonia rose the most in 2021–22 (an index near 335 by Dec 2021, later approaching 480), reflecting its tight link to natural gas.'},
-  {src:'history',topic:'Reading: 2021–22 Comparison',q:'What did the 2021–22 spike and the current Hormuz case have in common?',
-   choices:['Both were caused by a corn surplus','Both were energy-and-conflict-driven supply shocks that hit nitrogen fertilizers hardest','Both were demand-driven','Neither involved natural gas'],ans:1,
-   exp:'Both are supply-side shocks tied to energy prices and geopolitical conflict, and in both, energy-intensive nitrogen fertilizers were the most affected.'},
-  {src:'history',topic:'Reading: 2021–22 Comparison',q:'A key DIFFERENCE between the 2021–22 spike and the current case is:',
-   choices:['The current case is driven by a specific shipping chokepoint (Hormuz) rather than primarily a producer-country conflict','There is no difference','2021–22 involved no energy prices','The current case has no fertilizer effect'],ans:0,
-   exp:'The 2021–22 spike centered on the Russia-Ukraine conflict and gas prices; the current case centers on a maritime chokepoint disruption, though both raise nitrogen costs.'},
-  {src:'history',topic:'Reading: 2021–22 Comparison',q:'Why is the 2021–22 episode useful as a BENCHMARK for the current case?',
-   choices:['It tells us the exact future price','It shows how a comparable supply shock moved through fertilizer and crop costs, setting expectations for magnitude and timing','It proves prices never recover','It is unrelated'],ans:1,
-   exp:'The historical episode is a reference point: it shows the rough magnitude, timing, and propagation of a similar shock, helping us reason about the current one.'},
-  {src:'history',topic:'Reading: 2021–22 Comparison',q:'True or false: in 2021–22, fertilizer prices eventually came down from their peak, showing such spikes can be partly transitory.',
+  /* ---------- NPR audio: Hormuz exposure & planting timing (3) ---------- */
+  {src:'npr',topic:'Reading: NPR Audio',q:'Per the NPR piece, roughly what share of the world’s nitrogen fertilizer exports pass through the Strait of Hormuz?',
+   choices:['About 5%','About one quarter','About half','Essentially none'],ans:2,
+   exp:'Roughly half of the world’s nitrogen fertilizer exports transit Hormuz — which is why a disruption there is a global, not local, fertilizer event.'},
+  {src:'npr',topic:'Reading: NPR Audio',q:'Why is the timing of this shock especially hard for U.S. farmers?',
+   choices:['It lands in the dead of winter','It hits right as farmers begin spring planting and must commit to fertilizer','Farmers do not use fertilizer in spring','Timing has no effect on input decisions'],ans:1,
+   exp:'The disruption coincides with spring planting, when farmers must buy and apply fertilizer — leaving little room to wait out high or uncertain prices.'},
+  {src:'npr',topic:'Reading: NPR Audio',q:'True or false: a Kansas farmer can be affected even if the fertilizer they buy never physically passes through the Strait of Hormuz.',
    tf:true,choices:['True','False'],ans:0,
-   exp:'True. After peaking in 2022, fertilizer indexes fell back substantially by 2023 — a reminder that supply-shock spikes can partly reverse as conditions ease.'},
+   exp:'True. Fertilizer is globally traded; a chokepoint carrying about half of world nitrogen exports moves the world price, so U.S. farmers feel it regardless of their own cargo’s route.'},
+
+  /* ---------- USDA ERS data: 2021–22 precedent (5) ---------- */
+  {src:'data',topic:'Reading: ERS Data',q:'What does the USDA ERS chart show about fertilizer prices in late 2021?',
+   choices:['They fell steadily through the year','They spiked sharply just ahead of the 2022 planting season','They were flat all year','They moved independently of planting'],ans:1,
+   exp:'The ERS chart shows fertilizer prices spiking in the leading U.S. market in late 2021, right before the 2022 planting season — the precedent for the current case.'},
+  {src:'data',topic:'Reading: ERS Data',q:'The ERS material notes fertilizer is roughly what share of a corn farmer’s operating costs?',
+   choices:['About 3%','About one-third','About 80%','None of their costs'],ans:1,
+   exp:'Fertilizer is about a third of a corn farmer’s operating costs, so a large fertilizer price move materially changes the cost of producing corn.'},
+  {src:'data',topic:'Reading: ERS Data',q:'What did the 2021–22 spike and the current Hormuz case have in common?',
+   choices:['Both were caused by a corn surplus','Both were energy-and-supply-driven shocks that hit nitrogen fertilizers hardest','Both were demand-driven','Neither involved energy'],ans:1,
+   exp:'Both are supply-side shocks tied to energy, and in both the energy-intensive nitrogen fertilizers were the most affected.'},
+  {src:'data',topic:'Reading: ERS Data',q:'Why is the 2021–22 episode useful as a BENCHMARK for the current case?',
+   choices:['It tells us the exact future price','It shows the rough magnitude and timing of a comparable supply shock, helping set expectations','It proves prices never recover','It is unrelated to today'],ans:1,
+   exp:'The historical episode is a reference point for how large and how fast a similar fertilizer shock moved — useful for reasoning about the current one.'},
+  {src:'data',topic:'Reading: ERS Data',q:'True or false: the 2021–22 data show fertilizer prices eventually came down from their peak, so such spikes can be partly transitory.',
+   tf:true,choices:['True','False'],ans:0,
+   exp:'True. After peaking, fertilizer prices fell back substantially — a reminder that supply-shock spikes can partly reverse as conditions ease.'},
 
   /* ---------- Cross-source synthesis (5) ---------- */
   {src:'synth',topic:'Reading: Synthesis',q:'Putting the readings together, the transmission runs roughly:',
-   choices:['Consumers \u2192 grocery prices \u2192 fertilizer','Hormuz/shipping disruption \u2192 energy & fertilizer supply risk \u2192 urea/ammonia prices \u2192 crop costs \u2192 food prices','Corn yields \u2192 fertilizer \u2192 Hormuz','Fertilizer demand \u2192 conflict'],ans:1,
+   choices:['Consumers → grocery prices → fertilizer','Hormuz/shipping disruption → energy & fertilizer supply risk → urea/ammonia prices → crop costs → food prices','Corn yields → fertilizer → Hormuz','Fertilizer demand → conflict'],ans:1,
    exp:'The synthesis is a supply-side chain: the chokepoint disruption raises energy and fertilizer supply risk, lifting urea/ammonia prices, raising crop production costs, and eventually food prices.'},
   {src:'synth',topic:'Reading: Synthesis',q:'Which channel is a SUPPLY-side effect rather than a demand-side effect?',
-   choices:['Consumers buy less food because grocery prices rose','Higher fertilizer costs raise farmers\u2019 production costs','Households shift spending to cheaper goods','Restaurants face fewer diners'],ans:1,
+   choices:['Consumers buy less food because grocery prices rose','Higher fertilizer costs raise farmers’ production costs','Households shift spending to cheaper goods','Restaurants face fewer diners'],ans:1,
    exp:'Higher input (fertilizer) costs shift the supply side of the crop market. The other options describe demand-side responses by consumers.'},
-  {src:'synth',topic:'Reading: Synthesis',q:'The policy responses (China exports, EU duty cut) and the disruption itself pull crop costs in:',
-   choices:['The same direction','Opposite directions — the disruption pushes costs up, the policies push back down','No direction','Only up, always'],ans:1,
-   exp:'The disruption raises fertilizer costs while the policy responses ease them. The net effect depends on which force dominates — a key synthesis point.'},
+  {src:'synth',topic:'Reading: Synthesis',q:'The de-escalation news and the original Hormuz disruption pull fertilizer prices in:',
+   choices:['The same direction','Opposite directions — the disruption pushes prices up, the easing news pushes them back down','No particular direction','Only up, always'],ans:1,
+   exp:'The disruption raised fertilizer prices; news of de-escalation eased them. The net path depends on which force dominates — a key synthesis point.'},
   {src:'synth',topic:'Reading: Synthesis',q:'Why might the effect on everyday food prices be partial, delayed, or muted?',
    choices:['Fertilizer is a small share of some food prices, and supply chains and contracts add lags','Food prices are fixed by law','Fertilizer has no effect on food','Consumers set crop prices'],ans:0,
    exp:'Fertilizer is only one cost among many in food, and processing, retail margins, contracts, and inventories add lags — so pass-through to groceries is partial and delayed.'},
@@ -777,29 +1014,25 @@ function HowItWorks(){
    READINGS
    ============================================================ */
 const READINGS_CORE=[
-  {id:'closure',href:'https://farmdocdaily.illinois.edu/2026/03/strait-of-hormuz-closure-and-fertilizer-supply-risks-for-us-agriculture.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Closure and Fertilizer Supply Risks for U.S. Agriculture',note:'As you read, focus on why the Strait of Hormuz matters for fertilizer trade and which fertilizers are most exposed.'},
-  {id:'scenarios',href:'https://farmdocdaily.illinois.edu/2026/04/strait-of-hormuz-disruption-scenarios-and-fertilizer-purchasing-risks-for-u-s-crop-producers.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Disruption Scenarios and Fertilizer Purchasing Risks for U.S. Crop Producers',note:'As you read, focus on how the reopening, contested-transit, and extended-conflict scenarios differ for prices and purchasing decisions.'},
-  {id:'china',href:'https://www.reuters.com/world/asia-pacific/china-allows-fresh-urea-exports-amid-iran-war-fuelled-fertiliser-crisis-sources-2026-05-27/',src:'reuters.com',title:'Reuters: China allows fresh urea exports amid Iran war-fuelled fertiliser crisis, sources say',note:'As you read, focus on how China’s urea export quotas change global supply and why the timing matters.'},
-  {id:'euduty',href:'https://www.reuters.com/world/eu-suspends-duties-fertilizers-ease-impact-hormuz-crisis-farmers-2026-05-22/',src:'reuters.com',title:'Reuters: EU suspends duties on fertilizers to ease impact of Hormuz crisis on farmers',note:'As you read, focus on how a government policy response (suspending import duties) tries to cushion farmers from the price spike.'}
+  {id:'closure',href:'https://farmdocdaily.illinois.edu/2026/03/strait-of-hormuz-closure-and-fertilizer-supply-risks-for-us-agriculture.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Closure and Fertilizer Supply Risks for U.S. Agriculture',note:'Start here: why one narrow waterway can move fertilizer prices worldwide, and which nutrients — nitrogen, phosphate, potash — are most exposed.'},
+  {id:'scenarios',href:'https://farmdocdaily.illinois.edu/2026/04/strait-of-hormuz-disruption-scenarios-and-fertilizer-purchasing-risks-for-u-s-crop-producers.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Strait of Hormuz Disruption Scenarios and Fertilizer Purchasing Risks for U.S. Crop Producers',note:'How high prices could climb and how long they could stay there — and why the timing of when you buy matters more than today’s spot price.'},
+  {id:'peace',href:'https://www.agriculture.com/partners-fertilizer-prices-drop-on-u-s-iran-peace-deal-news-12000632',src:'agriculture.com',title:'Successful Farming: Fertilizer Prices Drop on U.S.–Iran Peace Deal News',note:'Where things stand now: prices fell once a peace deal looked likely — before any cargo moved — but a backlog of ships means relief is slow.'},
+  {id:'erschart',href:'https://www.ers.usda.gov/data-products/charts-of-note/103194',src:'ers.usda.gov',title:'USDA ERS: Fertilizer Prices Spike Ahead of the 2022 Planting Season',note:'The 2021–22 precedent in one chart — and a number worth remembering: fertilizer is about a third of a corn farmer’s operating costs.'},
+  {id:'npr',href:'https://www.npr.org/transcripts/g-s1-115240',src:'npr.org',title:'NPR: Iran War Disrupts Fertilizer Exports as U.S. Farmers Begin to Plant',note:'A short listen (audio + transcript): roughly half of the world’s nitrogen fertilizer exports pass through Hormuz, told through a Kansas farmer’s spring.'}
 ];
-const READINGS_HIST=[
-  {id:'erschart',href:'https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=103194',src:'ers.usda.gov',title:'USDA ERS: Fertilizer prices spike in leading U.S. market in late 2021, just ahead of 2022 planting season',note:'As you read, focus on how the 2021–22 spike compares to the current case — what is similar and what is different. (This is a recurring mechanism, not a one-off.)'},
-  {id:'ukraine',href:'https://farmdocdaily.illinois.edu/2022/04/nitrogen-fertilizer-prices-and-supply-in-light-of-the-ukraine-russia-conflict.html',src:'farmdocdaily.illinois.edu',title:'farmdoc daily: Nitrogen Fertilizer Prices and Supply in Light of the Ukraine-Russia Conflict',note:'As you read, focus on the natural gas → ammonia → nitrogen link from the 2021–22 episode that also drives the current shock.'}
-];
-const READINGS_OPT=[
-  {id:'texasam',href:'https://agrilifetoday.tamu.edu/2026/04/21/fertilizer-price-surge-squeezes-texas-producers/',src:'agrilifetoday.tamu.edu',title:'Texas A&M AgriLife: Fertilizer price surge squeezes Texas producers',note:'Optional: how the price shock hits producer timing, margins, and borrowing decisions before planting.'},
-  {id:'nextyear',href:'https://www.reuters.com/world/china/iran-war-fertiliser-squeeze-could-spell-trouble-next-years-grain-harvests-2026-04-27/',src:'reuters.com',title:'Reuters: Iran war fertiliser squeeze could spell trouble for next year’s grain harvests',note:'Optional: how a fertilizer shock today can affect future harvests through urea, sulfur, and ammonia.'},
-  {id:'worldbank',href:'https://blogs.worldbank.org/en/opendata/fertilizer-prices-surge-as-strait-of-hormuz-disruptions-tighten-',src:'blogs.worldbank.org',title:'World Bank: Fertilizer prices surge as Strait of Hormuz disruptions tighten supply',note:'Optional: a global market and data perspective, including the projected 2026 fertilizer price index.'}
-];
+const READINGS_HIST=[];
+const READINGS_OPT=[];
 function ReadingsCard(){
   const [visited,setVisited]=useState(()=>LS.get('readVisited',{}));
   useEffect(()=>{LS.set('readVisited',visited)},[visited]);
   const mark=id=>setVisited(v=>v[id]?v:Object.assign({},v,{[id]:true}));
   const hdr={fontSize:13,fontWeight:800,color:'var(--text-2)',textTransform:'uppercase',letterSpacing:'0.06em',margin:'2px 0 8px'};
-  function row(r,last){
+  const numStyle={display:'inline-flex',alignItems:'center',justifyContent:'center',width:22,height:22,borderRadius:'50%',background:'var(--blue)',color:'#fff',fontSize:12,fontWeight:800,marginRight:9,flex:'0 0 auto',verticalAlign:'middle'};
+  function row(r,last,num){
     return (
       <React.Fragment key={r.id}>
         <a className="rlink" href={r.href} target="_blank" rel="noopener noreferrer" onClick={()=>mark(r.id)}>
+          {num!=null && <span style={numStyle}>{num}</span>}
           <span className="rtitle">{r.title}</span>
           {visited[r.id] && <span className="rvisited">&#10003; opened</span>}
           <div className="rsrc">{r.src}</div>
@@ -813,20 +1046,20 @@ function ReadingsCard(){
     <div className="card">
       <div className="stag">Readings &amp; Data</div>
       <h2>Resources for this week</h2>
-      <div className="callout neutral" style={{margin:'0 0 14px',fontSize:13.5,lineHeight:1.6}}>This week&rsquo;s case is unfolding now. The required readings combine current news, applied farm economics, and one historical comparison. As you read, focus on the chain: <strong>Hormuz disruption &rarr; energy/shipping/fertilizer markets &rarr; farm input costs &rarr; crop supply decisions &rarr; food and grocery pass-through.</strong></div>
+      <div className="callout neutral" style={{margin:'0 0 14px',fontSize:13.5,lineHeight:1.6}}>This week&rsquo;s case is unfolding now. The required readings combine current news, applied farm economics, and data. As you read, focus on the chain: <strong>Hormuz disruption &rarr; energy/shipping/fertilizer markets &rarr; farm input costs &rarr; crop supply decisions &rarr; food and grocery pass-through.</strong></div>
 
-      <div style={hdr}>Required core readings &mdash; 2026 Strait of Hormuz disruption</div>
-      {READINGS_CORE.map((r,i)=>row(r,i===READINGS_CORE.length-1?'14px':'10px'))}
+      <div style={hdr}>Required readings &mdash; 2026 Strait of Hormuz disruption</div>
+      {READINGS_CORE.map((r,i)=>row(r,i===READINGS_CORE.length-1?'14px':'10px',i+1))}
 
-      <div style={hdr}>Historical comparison &mdash; required (read one)</div>
+      {READINGS_HIST.length>0 && <div style={hdr}>Historical comparison &mdash; required (read one)</div>}
       {READINGS_HIST.map((r,i)=>row(r,i===READINGS_HIST.length-1?'14px':'10px'))}
 
-      <details className="optdrop">
+      {READINGS_OPT.length>0 && <details className="optdrop">
         <summary>Optional / current update &mdash; not required ({optDone}/{READINGS_OPT.length} opened)</summary>
         <div style={{marginTop:8}}>
           {READINGS_OPT.map((r,i)=>row(r,i===READINGS_OPT.length-1?'0':'10px'))}
         </div>
-      </details>
+      </details>}
     </div>
   );
 }
@@ -845,7 +1078,7 @@ function ReadingCheck({onComplete,alreadyDone}){
 
   const item=bank.item;
   // completion: score>=target, >=minQ attempted, >=1 from each of the five source groups
-  const SRC_TAGS=['supply','scenario','policy','history','synth'];
+  const SRC_TAGS=['supply','scenario','peace','npr','data','synth'];
   const srcSeen=SRC_TAGS.filter(s=>(bank.coverage['srcSeen_'+s]||0)>0).length;
   const reached = bank.score>=cfg.target && bank.answered>=cfg.minQuestions && srcSeen>=SRC_TAGS.length;
 
@@ -866,14 +1099,14 @@ function ReadingCheck({onComplete,alreadyDone}){
   if(marked) return <div className="card"><div className="stag">Reading check — ~15 min</div><h2>Reading and Data Check — Current Case</h2><div className="fb correct" style={{marginTop:'1rem'}}>Reading check complete.</div></div>;
   if(!item) return <div className="card"><div className="stag">Reading check</div><h2>Loading…</h2></div>;
 
-  const SRC_LABEL={supply:'Hormuz supply risk',scenario:'Hormuz scenarios',policy:'Policy response',history:'2021–22 comparison',synth:'Synthesis'};
-  const SRC_SHORT={supply:'Supply risk',scenario:'Scenarios',policy:'Policy',history:'2021–22',synth:'Synthesis'};
+  const SRC_LABEL={supply:'Hormuz supply risk',scenario:'Hormuz scenarios',peace:'Peace-deal news',npr:'NPR audio',data:'ERS data (2021–22)',synth:'Synthesis'};
+  const SRC_SHORT={supply:'Supply risk',scenario:'Scenarios',peace:'Peace deal',npr:'NPR',data:'ERS data',synth:'Synthesis'};
   const srcLabel=SRC_LABEL[item.src];
   return (
     <div className="card">
       <div className="stag">Reading check — ~15 min</div>
       <h2>Reading and Data Check — Current Case</h2>
-      <p style={{fontSize:14,color:'var(--text-2)',margin:'6px 0 1rem'}}>Targeted questions drawn from this week&rsquo;s readings — the current Hormuz case and the 2021&ndash;22 historical comparison. The bank is adaptive: miss a question and you get another from the same source group. Reach {cfg.target}, attempt at least {cfg.minQuestions}, and answer at least one question from each source group to complete.</p>
+      <p style={{fontSize:14,color:'var(--text-2)',margin:'6px 0 1rem'}}>Targeted questions drawn from this week&rsquo;s five readings — the Hormuz supply-risk and scenario analyses, the peace-deal news, the NPR report, and the USDA ERS data. The bank is adaptive: miss a question and you get another from the same source group. Reach {cfg.target}, attempt at least {cfg.minQuestions}, and answer at least one question from each source group to complete.</p>
       <SmartScoreMeter score={bank.score} target={cfg.target} answered={bank.answered} minQ={cfg.minQuestions} streak={bank.streak} topic={item.topic}/>
       <div style={{fontSize:12,color:'var(--text-2)',marginBottom:10}}>Source coverage: {SRC_TAGS.map(s=>{
         const got=(bank.coverage['srcSeen_'+s]||0)>0;
@@ -2352,6 +2585,66 @@ function InstructorNotes(){
 /* ============================================================
    APP
    ============================================================ */
+/* ============================================================
+   MOVE-THE-MARKET WARM-UP — predict the shift before drawing
+   ============================================================ */
+function ShiftWarmup(){
+  const PROMPTS=[
+    {s:'Nitrogen fertilizer costs rise sharply right before planting.',
+     subs:[
+       {q:'Which curve moves, and which way?',c:['Supply shifts left','Supply shifts right','Demand shifts left','Demand shifts right'],a:0,e:'Fertilizer is an input to growing corn. A higher input cost raises marginal cost, so supply shifts left — not a demand change.'},
+       {q:'At the new equilibrium, price and quantity:',c:['P rises, Q rises','P rises, Q falls','P falls, Q rises','P falls, Q falls'],a:1,e:'A leftward supply shift with demand unchanged raises price and lowers quantity.'}
+     ]},
+    {s:'Export demand for U.S. corn strengthens.',
+     subs:[
+       {q:'Which curve moves, and which way?',c:['Demand shifts right','Demand shifts left','Supply shifts right','Supply shifts left'],a:0,e:'Buyers want more corn at each price, so demand shifts right. Nothing changed about production costs.'},
+       {q:'At the new equilibrium, price and quantity:',c:['P rises, Q rises','P rises, Q falls','P falls, Q rises','P falls, Q falls'],a:0,e:'A rightward demand shift raises both price and quantity.'}
+     ]},
+    {s:'Both happen at once: fertilizer costs rise AND export demand rises.',
+     subs:[
+       {q:'Equilibrium price will:',c:['Rise — unambiguous','Fall — unambiguous','Be ambiguous','Stay the same'],a:0,e:'Supply-left and demand-right both push price up, so price rises unambiguously.'},
+       {q:'Equilibrium quantity will:',c:['Rise','Fall','Be ambiguous — depends on which shift is larger','Stay the same'],a:2,e:'The two shifts push quantity in opposite directions, so quantity is ambiguous — exactly what you will test on the graph below.'}
+     ]}
+  ];
+  const [ans,setAns]=useState(()=>LS.get('warmupAns',{}));
+  useEffect(()=>{LS.set('warmupAns',ans)},[ans]);
+  const key=(p,s)=>p+'-'+s;
+  function pick(p,s,ci){const k=key(p,s);if(ans[k]&&ans[k].correct)return;setAns(a=>Object.assign({},a,{[k]:{choice:ci,correct:ci===PROMPTS[p].subs[s].a}}));}
+  const total=PROMPTS.reduce((n,p)=>n+p.subs.length,0);
+  const correct=Object.keys(ans).filter(k=>ans[k]&&ans[k].correct).length;
+  const allDone=correct===total;
+  return (
+    <div className="card">
+      <div className="stag">Warm-up &middot; before you draw</div>
+      <h2>Predict the shift</h2>
+      <p style={{fontSize:14.5,lineHeight:1.6,color:'var(--text-2)',margin:'0 0 1rem'}}>Before you move the graph, predict each case in words: <strong>name the curve, name the direction, then name what happens to price (P) and quantity (Q).</strong> Start from <em>what changed first</em>, not from the price (see the Market Shock Toolkit).</p>
+      {PROMPTS.map((p,pi)=>(
+        <div key={pi} style={{margin:'0 0 1.1rem',padding:'12px 14px',background:'var(--surface-2)',borderRadius:'var(--radius)'}}>
+          <div style={{fontWeight:700,marginBottom:10}}>{(pi+1)+'. '+p.s}</div>
+          {p.subs.map((sub,si)=>{
+            const k=key(pi,si);const st=ans[k];
+            return (
+              <div key={si} style={{marginBottom:si<p.subs.length-1?12:0}}>
+                <div className="q-text" style={{fontSize:14}}>{sub.q}</div>
+                <div className="choices">
+                  {sub.c.map((ch,ci)=>{
+                    let cls='cbtn';
+                    if(st){if(ci===sub.a)cls+=' correct';else if(ci===st.choice)cls+=' wrong';}
+                    return <button key={ci} className={cls} disabled={!!(st&&st.correct)} onClick={()=>pick(pi,si,ci)}>{ch}</button>;
+                  })}
+                </div>
+                {st && <div className={'fb '+(st.correct?'correct':'wrong')}>{st.correct?('Correct. '+sub.e):'Not quite — look at what changed first, then try again.'}</div>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      {allDone
+        ? <div className="callout success">Nice — you predicted all three. Now build each one on the graph below and check your prediction against the curves.</div>
+        : <div className="callout neutral">Answer each prediction ({correct}/{total} correct). Get one right and its explanation unlocks; then build the cases on the graph below.</div>}
+    </div>
+  );
+}
 function App(){
   const [completed,setCompleted]=useState(()=>LS.get('w1comp_html',new Array(6).fill(false)));
   const [readDone,setReadDone]=useState(()=>LS.get('readDone',false));
@@ -2374,44 +2667,30 @@ function App(){
         <h1>Week 1: Strait of Hormuz and Fertilizer Markets</h1>
         <p>This week traces a current geopolitical disruption through energy markets, fertilizer supply chains, crop production costs, and everyday food prices.</p>
       </div>
-      <div id="orientation"><HowItWorks/></div>
-      <div id="map-chokepoint"><ChokepointMap onComplete={()=>{setMapDone(true);LS.set('mapDone',true);}} alreadyDone={mapDone}/></div>
-      <div id="progress"><ProgressTracker completed={completed} readDone={readDone} mapDone={mapDone} onReset={reset}/></div>
-      <div id="readings"><ReadingsCard/></div>
-      <div id="reading-check"><ReadingCheck onComplete={()=>{setReadDone(true);LS.set('readDone',true);}} alreadyDone={readDone}/></div>
-      <div id="section-1-learn"><MasteryDrill onComplete={()=>complete(0)} alreadyDone={completed[0]}/></div>
-      <div id="section-2-chain"><TransmissionChain onComplete={()=>complete(1)} alreadyDone={completed[1]}/></div>
-      <div id="section-3-data"><DataTask onComplete={()=>complete(2)} alreadyDone={completed[2]}/></div>
-      <div id="section-4-graph"><SupplyDemandGraph onComplete={()=>complete(3)} alreadyDone={completed[3]}/></div>
-      <div id="section-5-aisle"><EverydayLife onComplete={()=>complete(4)} alreadyDone={completed[4]}/></div>
-      <div id="section-6-synthesis"><SynthesisAssessment onComplete={()=>complete(5)} alreadyDone={completed[5]}/></div>
+      <HowItWorks/>
+      <ChokepointMap onComplete={()=>{setMapDone(true);LS.set('mapDone',true);}} alreadyDone={mapDone}/>
+      <ProgressTracker completed={completed} readDone={readDone} mapDone={mapDone} onReset={reset}/>
+      <ReadingsCard/>
+      <ReadingCheck onComplete={()=>{setReadDone(true);LS.set('readDone',true);}} alreadyDone={readDone}/>
+      <div className="card">
+        <div className="stag">Reference &middot; read before the drill</div>
+        <h2>Market Shock Toolkit</h2>
+        <p style={{fontSize:14.5,lineHeight:1.6,color:'var(--text-2)',margin:'0 0 1rem'}}>A short guide for <strong>Learn the Tool</strong>. It walks through the reasoning the drill rewards: what changed first, which side of the market moved (supply vs demand), why input costs shift supply, fertilizer as an input, corn vs soybeans, short vs long run, margins, pass-through, physical vs price exposure, double shifts, and welfare. Skim it before you start, and keep it open as a reference while you practice.</p>
+        <a className="btn" href="downloads/market_shock_toolkit.pdf" target="_blank" rel="noopener noreferrer" style={{display:'inline-block',textDecoration:'none'}}>Open the Toolkit (PDF) &rarr;</a>
+      </div>
+      <MasteryDrill onComplete={()=>complete(0)} alreadyDone={completed[0]}/>
+      <TransmissionChain onComplete={()=>complete(1)} alreadyDone={completed[1]}/>
+      <DataTask onComplete={()=>complete(2)} alreadyDone={completed[2]}/>
+      <ShiftWarmup/>
+      <SupplyDemandGraph onComplete={()=>complete(3)} alreadyDone={completed[3]}/>
+      <EverydayLife onComplete={()=>complete(4)} alreadyDone={completed[4]}/>
+      <SynthesisAssessment onComplete={()=>complete(5)} alreadyDone={completed[5]}/>
       <div style={{height:'2rem'}}/>
     </div>
   );
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-
-/* Scroll to hash anchor after React finishes rendering */
-if(window.location.hash){
-  setTimeout(function(){
-    var el=document.querySelector(window.location.hash);
-    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
-  },600);
-}
-</script>
-
-<script>
-/* Transpile the app explicitly with the CLASSIC JSX runtime.
-   We do not use Babel's auto-runner because newer @babel/standalone (Babel 8)
-   defaults to the automatic runtime, which emits `import ... from "react/jsx-runtime"`
-   and fails in a classic <script> with "Cannot use import statement outside a module".
-   Forcing runtime:'classic' makes Babel emit React.createElement instead. */
-(function(){
-  var src = document.getElementById('app-source').textContent;
-  var out = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]] }).code;
-  (0, eval)(out);
-})();
 </script>
 </body>
 </html>
